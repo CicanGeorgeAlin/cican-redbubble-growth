@@ -175,3 +175,12 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - A Playwright test verifies the actual export still returns a non-empty PNG and the source canvas is reset to zero dimensions after export.
 - GitHub Actions run `46497391403` passed (24 tests: 9 browser, 10 source smoke and 5 ZIP/metrics), and Pages deployment run `46497390326` succeeded.
 - This improves resource-release hygiene but does not measure peak memory or certify Android memory behaviour. Pixel 6 testing and representative memory measurement remain Phase 1 gates.
+
+
+## V49 — Canvas resource release and device acceptance
+- The production export path releases its full-resolution canvas after PNG encoding, including error paths; product preview generation also releases its full-size intermediate canvas.
+- A Playwright regression test confirms the actual PNG export returns bytes and resets the source canvas dimensions.
+- GitHub Actions run `46497391403` passed (24 tests: 9 browser, 10 source smoke and 5 ZIP/metrics), and Pages deployment run `46497390326` succeeded.
+- The user subsequently tested the live workflow on Pixel 6 and confirmed it **works perfectly**. This closes current-device acceptance.
+- Representative complex-art peak-memory profiling remains unmeasured; do not claim a certified memory ceiling. It is carried as a pre-beta stress-test requirement.
+- Phase 1 is closed with this limitation recorded. Phase 2 will build an isolated SaaS foundation while the GitHub Pages prototype remains live and recoverable. No external service or live billing is activated without approval.
