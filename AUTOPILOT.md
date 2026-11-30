@@ -11,11 +11,35 @@ The user resumes work by typing **CONTINUE**. On each continuation:
 7. Report the exact commit, tests, limitations and next milestone.
 Do not claim work is complete unless it has been implemented and verified. Ask the user only for decisions, credentials, approvals or account access that cannot be safely supplied by the assistant.
 
+
+## USER DECISION — ZERO-COST WEBSITE FIRST (30 NOVEMBER 2026)
+This section supersedes earlier SaaS, subscription, hosting, database, app and pricing assumptions wherever they conflict.
+
+- The user's hard constraint is **€0 out-of-pocket**. Do not introduce paid hosting, paid APIs, paid AI, paid databases, domains, subscriptions or other charges. Do not ask the user to buy or subscribe to services.
+- Build and finish the **website first**. The current public GitHub Pages website remains the primary product and delivery target.
+- Do not develop or launch a native Android/mobile app until the website is complete, publicly deployed, tested and explicitly accepted by the user. The website must be mobile-friendly and usable in Android Chrome in the meantime.
+- Initial architecture must remain compatible with free static hosting on GitHub Pages. Prioritise browser-side processing, local storage, and user-controlled JSON/file exports and imports. No mandatory account, server, cloud sync, backend, or external paid API.
+- The Next.js/Supabase SaaS scaffold is a separate experiment and is **paused**. Do not make it the active product path, deploy it as a required service, connect hosted Supabase, or apply its migrations. Revisit only if the user later explicitly changes the zero-cost constraint and approves the architecture.
+- Supabase free tier is not a guarantee of permanent zero cost or uninterrupted service; therefore it is not a dependency for the zero-cost website. Same applies to any third-party free tier with quotas, pauses, or possible future pricing changes.
+- No Stripe, subscription checkout, payment collection, Pro tier or paid pricing page in the current scope. Do not present the old €7.99/month proposal as approved.
+- Product goal remains the four connected website stages: Discover → Create → Optimize → Grow. Finish the end-to-end website experience before considering an app.
+- Keep the current working Pages prototype available. Make changes incrementally, preserve working functionality and backups, and deploy only after automated tests pass.
+- If a requested feature cannot be delivered reliably at €0 using the static website, explain the limitation and propose a genuinely no-cost alternative before implementation. Never silently add a paid dependency.
+
+## Updated delivery roadmap — website first
+1. **Website audit and stabilisation:** verify the live Pages build and current feature set; fix regression failures; preserve local backup/restore.
+2. **Website experience:** consolidate navigation and visual identity around Discover, Create, Optimize and Grow; make the four stages clear and usable on mobile.
+3. **Create completion:** artwork inspection, transparent PNG/JPEG/WebP handling where feasible in-browser, product-specific canvas preparation, quality checks and ZIP exports.
+4. **Optimize completion:** listing title, tags and description assistance; relevance, duplicate and unsupported-claim checks; clearly label generated suggestions.
+5. **Grow completion:** manual performance logging, comparisons and evidence-based next steps without pretending to have live Redbubble analytics.
+6. **Website acceptance:** end-to-end tests, mobile browser checks, backup/restore checks, accessibility and performance review; deploy the completed website on GitHub Pages and obtain user acceptance.
+7. **App discussion only after acceptance:** assess whether a separate app adds value. Do not begin app development before the user explicitly asks.
+
 ## Product direction — locked
-- Product: **CICAN GROWTH**, a specialist Redbubble creator subscription workspace.
+- Product: **CICAN GROWTH**, a free-to-use Redbubble creator website. No subscription or paid tier is currently approved.
 - Positioning: Discover opportunities, create product-fit artwork packs, optimize listings, learn from actual creator results.
 - Brand: CICAN. Dark, minimal, mobile-first interface with bright white typography and Redbubble-red accents.
-- Proposed Pro price: €7.99/month, subject to validation. Do not activate charges or represent pricing as live until billing is implemented and approved.
+- Pricing: none in the current scope. The user requires €0 out-of-pocket; do not build or activate billing.
 - No promise of sales, rankings or marketplace demand.
 - No unauthorised scraping, automated Redbubble uploads, account manipulation or unsupported account integrations.
 
@@ -31,8 +55,9 @@ Do not claim work is complete unless it has been implemented and verified. Ask t
 - Existing persistence is localStorage. There is no customer account system, cloud project storage, subscription entitlement enforcement or production Stripe billing.
 - worker/worker.js is an experimental image-generation gateway. It is not a production customer authentication, billing, rate-limiting or subscription service. Never embed API keys or a shared secret in browser code.
 
-## Architecture target
-- Frontend: Next.js + TypeScript, responsive mobile-first UI.
+## Previous architecture proposal (PAUSED by zero-cost website-first decision)
+- The Next.js/Supabase/Stripe architecture below is not the active delivery target. The user has prioritised a free static website first.
+- Frontend proposal (paused): Next.js + TypeScript, responsive mobile-first UI.
 - Database/auth: Supabase PostgreSQL + Supabase Auth with row-level security.
 - File storage (initial MVP): Supabase Storage private bucket with owner-folder RLS, matching the Supabase Auth/PostgreSQL identity boundary. Cloudflare R2 is deferred unless measured cost, scale or delivery requirements justify a later migration.
 - Billing: Stripe Billing (hosted checkout/customer portal, verified webhooks, subscription state and cancellation).
