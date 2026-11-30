@@ -34,7 +34,7 @@ Do not claim work is complete unless it has been implemented and verified. Ask t
 ## Architecture target
 - Frontend: Next.js + TypeScript, responsive mobile-first UI.
 - Database/auth: Supabase PostgreSQL + Supabase Auth with row-level security.
-- File storage: Cloudflare R2 (private object storage, signed access, retention and size limits).
+- File storage (initial MVP): Supabase Storage private bucket with owner-folder RLS, matching the Supabase Auth/PostgreSQL identity boundary. Cloudflare R2 is deferred unless measured cost, scale or delivery requirements justify a later migration.
 - Billing: Stripe Billing (hosted checkout/customer portal, verified webhooks, subscription state and cancellation).
 - Server layer: authenticated server routes/functions for authorization, quotas, image processing, billing webhooks and audit events.
 - AI: provider calls only through server-side secrets; usage metering, cost controls and clear failure handling.
@@ -114,7 +114,7 @@ Exit gate: users repeatedly complete valuable workflows and the service can be s
 
 ## Current blockers / approvals eventually required
 - Supabase project creation/connection and credentials.
-- Cloudflare R2 bucket/account and credentials.
+- Supabase project credentials and approval to apply the reviewed migrations. No hosted project is connected yet.
 - Stripe account, verified business details, tax/VAT decisions and live-mode approval.
 - Any paid AI provider or usage budget.
 Do not block Phase 1 on these. Build and test with local fixtures and test environments first.
@@ -327,3 +327,13 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 ## PostgreSQL integration test harness correction
 - Reviewed the two-user test's transaction flow before accepting it. PostgreSQL marks a transaction failed after a rejected statement, so the test now uses a savepoint and rolls back to it before checking that the valid owner's insert still succeeds. This is a test-harness correction, not a production schema change.
 - The final CI run after this correction must complete the migration-application and two-user assertions before the local database checkpoint is considered passed.
+
+
+### Private artwork storage and project workspace — 30 November 2026
+- Added migration `0002_private_artwork_storage.sql` defining a private `cican-artwork` bucket, 50 MiB per-object cap, PNG/JPEG/WebP allowlist and owner-folder access policies. The expected object key starts with the authenticated user ID, followed by project ID and filename.
+- Extended the disposable PostgreSQL 16 integration harness to execute both workspace and storage migrations and check bucket configuration, owner-only object visibility and rejection of cross-owner object writes.
+- The first CI attempt found a test-harness quoting error in its mock `storage.foldername()` function. Fixed in commit `05907b3`; root checks subsequently passed in run [46525051093](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46525051093). SaaS build run [46524600546](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46524600546) and Pages deployment run [46524599248](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46524599248) also passed for the preceding storage migration commit.
+- Chose Supabase Storage for the initial MVP so object authorization uses the same Supabase identity and RLS boundary as project metadata. R2 remains a possible later migration, not an active parallel storage target.
+- Added authenticated project creation and project listing to the isolated `/workspace` app. Both operations use the signed-in Supabase SSR client and rely on database RLS; project creation derives `owner_id` from `auth.getUser()`, validates a 1–120 character name, and never accepts a caller-supplied owner ID. The page shows an empty state and scoped project cards.
+- Added source-level regression coverage for the project ownership boundary. The project UI has not been exercised against a hosted Supabase account because credentials are not connected.
+- No migration has been applied to a live Supabase project. Artwork upload is not yet implemented; server-side file signature and dimension validation remain the next storage milestone.
