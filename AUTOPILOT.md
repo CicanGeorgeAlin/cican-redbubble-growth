@@ -39,9 +39,13 @@ Trend Radar Research Lab lets a seller record:
 
 Score weights: demand 30%, competition opportunity 25%, creative fit 30%, evergreen potential 15%. All values are entered by the user. The score is a prioritisation aid, not a sales or ranking prediction. Records use browser local storage and can be exported as JSON. Saved research displays observation notes and validated HTTP(S) evidence links. Sellers can select and compare up to four saved niche research assessments side by side. Repeated niche assessments are retained as history.
 
+## Current V3 feature
+Listing Doctor now checks for a clear title, a suggested editorial title length, repeated meaningful title words, a sufficiently detailed description, a named niche and enough distinct relevant terms. Sellers can enter priority keyword phrases; tag ideas are drawn from those phrases and their own artwork description. The 100-point checklist weights are visible in code (20/15/15/20/15/15) and are editorial guidance only, not Redbubble ranking factors.
+
 ## Next milestones
-1. Improve Listing Doctor with more useful listing-quality checks.
-2. Add research import/export validation and optional CSV workflows.
+1. Add robust saved listing drafts and editable re-analysis.
+2. Add import/export validation and optional CSV workflows.
+3. Begin user-provided sales history and performance tracking.
 4. Add importable user-provided sales data and simple performance history.
 5. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
