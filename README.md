@@ -281,3 +281,7 @@ These upload controls are not yet connected to a hosted Supabase project. The bu
 
 
 Storage access is additionally constrained by the project folder: each private object policy checks that the second path segment is an existing project owned by the authenticated user. Artwork metadata also has a database-level 100-megapixel ceiling. These protections are exercised in the disposable PostgreSQL CI harness; hosted Supabase acceptance is still outstanding.
+
+
+### Private artwork previews
+The signed-in workspace can show private artwork previews using short-lived (60-second) signed URLs. The Supabase Storage bucket remains private; public object URLs are not used. Live signed-URL delivery still requires a connected Supabase project and applied migrations.
