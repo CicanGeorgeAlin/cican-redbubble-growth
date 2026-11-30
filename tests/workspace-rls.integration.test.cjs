@@ -23,7 +23,7 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     await client.query("create table storage.buckets (id text primary key, name text not null, public boolean not null default false, file_size_limit bigint, allowed_mime_types text[]);");
     await client.query("create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text not null references storage.buckets(id), name text not null);");
     await client.query('alter table storage.objects enable row level security;');
-    await client.query("create or replace function storage.foldername(object_name text) returns text[] language sql immutable as $ select (string_to_array(object_name, '/'))[1:array_length(string_to_array(object_name, '/'), 1)-1] $;");
+    await client.query("create or replace function storage.foldername(object_name text) returns text[] language sql immutable as $$ select (string_to_array(object_name, '/'))[1:array_length(string_to_array(object_name, '/'), 1)-1] $$;");
     await client.query('grant usage on schema storage to anon, authenticated; grant execute on function storage.foldername(text) to authenticated; grant select, insert, update, delete on storage.objects to authenticated;');
     const storageMigration = fs.readFileSync(path.join(__dirname, '..', 'app', 'supabase', 'migrations', '0002_private_artwork_storage.sql'), 'utf8');
     await client.query(storageMigration);
