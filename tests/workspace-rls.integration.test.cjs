@@ -18,11 +18,29 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     const migration = fs.readFileSync(path.join(__dirname, '..', 'app', 'supabase', 'migrations', '0001_workspace.sql'), 'utf8');
     await client.query(migration);
 
+    // Minimal Supabase Storage schema simulation for the private-bucket policy migration.
+    await client.query('create schema storage;');
+    await client.query("create table storage.buckets (id text primary key, name text not null, public boolean not null default false, file_size_limit bigint, allowed_mime_types text[]);");
+    await client.query("create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text not null references storage.buckets(id), name text not null);");
+    await client.query('alter table storage.objects enable row level security;');
+    await client.query("create or replace function storage.foldername(object_name text) returns text[] language sql immutable as $ select (string_to_array(object_name, '/'))[1:array_length(string_to_array(object_name, '/'), 1)-1] $;");
+    await client.query('grant usage on schema storage to anon, authenticated; grant execute on function storage.foldername(text) to authenticated; grant select, insert, update, delete on storage.objects to authenticated;');
+    const storageMigration = fs.readFileSync(path.join(__dirname, '..', 'app', 'supabase', 'migrations', '0002_private_artwork_storage.sql'), 'utf8');
+    await client.query(storageMigration);
+
     const userA = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
     const userB = 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
     await client.query('insert into auth.users(id) values ($1), ($2)', [userA, userB]);
+    const bucket = await client.query("select id, public, file_size_limit, allowed_mime_types from storage.buckets where id = 'cican-artwork'");
+    assert.equal(bucket.rows.length, 1);
+    assert.equal(bucket.rows[0].public, false);
+    assert.equal(Number(bucket.rows[0].file_size_limit), 52428800);
+    assert.deepEqual(bucket.rows[0].allowed_mime_types.sort(), ['image/jpeg','image/png','image/webp']);
+
     const projectA = '11111111-1111-4111-8111-111111111111';
     const projectB = '22222222-2222-4222-8222-222222222222';
+    await client.query("insert into storage.objects(bucket_id,name) values ('cican-artwork',$1),('cican-artwork',$2)", [userA+'/'+projectA+'/a.png', userB+'/'+projectB+'/b.png']);
+
     await client.query('insert into public.projects(id, owner_id, name) values ($1, $2, $3), ($4, $5, $6)', [projectA,userA,'A project',projectB,userB,'B project']);
 
     await client.query('begin');
@@ -128,6 +146,30 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     assert.deepEqual(bArtwork.rows.map(row => row.storage_key), ['b/own.png']);
     const bAudit = await client.query('select owner_id from public.audit_events');
     assert.deepEqual(bAudit.rows.map(row => row.owner_id), [userB]);
+    await client.query('rollback');
+
+    // The private Storage bucket only exposes objects under the authenticated user's first path segment.
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userA]);
+    const aObjects = await client.query("select name from storage.objects where bucket_id = 'cican-artwork'");
+    assert.deepEqual(aObjects.rows.map(row => row.name), [userA+'/'+projectA+'/a.png']);
+    await client.query('savepoint reject_foreign_storage_path');
+    await assert.rejects(
+      client.query("insert into storage.objects(bucket_id,name) values ('cican-artwork',$1)", [userB+'/'+projectB+'/spoof.png']),
+      error => error.code === '42501'
+    );
+    await client.query('rollback to savepoint reject_foreign_storage_path');
+    await client.query("insert into storage.objects(bucket_id,name) values ('cican-artwork',$1)", [userA+'/'+projectA+'/new.png']);
+    const ownObjectCount = await client.query("select count(*)::int as count from storage.objects where bucket_id = 'cican-artwork'");
+    assert.equal(ownObjectCount.rows[0].count, 2);
+    await client.query('rollback');
+
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userB]);
+    const bObjects = await client.query("select name from storage.objects where bucket_id = 'cican-artwork'");
+    assert.deepEqual(bObjects.rows.map(row => row.name), [userB+'/'+projectB+'/b.png']);
     await client.query('rollback');
   } finally {
     await client.end();
