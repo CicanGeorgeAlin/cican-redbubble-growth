@@ -89,6 +89,9 @@ Saved Research now groups repeated niche assessments by normalized title. Seller
 ## Current V15 feature
 Saved niche-research cards now offer a direct handoff into Listing Doctor. The handoff prefills the niche, observation notes and evidence summary, plus keyword seeds derived from the niche title and source hostnames. When the seller saves the listing draft, it retains the originating research title, score, evidence type, confidence, source URLs and notes. This is a one-way provenance link; it does not claim the research proves listing demand or performance. Clearing the Listing Doctor form clears the active research link.
 
+## Current V16 feature
+Listing Intelligence now includes a Listing Portfolio. It lists saved Listing Doctor drafts and joins manually entered performance records using stable listing IDs; legacy drafts without an ID fall back to normalized title matching. Each card shows saved niche/style, research provenance (when carried forward), evidence type, confidence and source count, plus views/sales/earnings and record dates for the selected analysis window. Drafts without matching records explicitly say performance is not recorded; they are not treated as zero-performing listings. All figures remain seller-entered and are not fetched from Redbubble.
+
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
