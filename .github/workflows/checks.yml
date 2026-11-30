@@ -17,7 +17,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run application smoke tests
+      - name: Install browser test runtime
+        run: npm install --no-save playwright
+      - name: Install Chromium for browser regression tests
+        run: npx playwright install --with-deps chromium
+      - name: Run application and browser regression tests
         run: npm test
       - name: Check Worker module syntax
         run: cp worker/worker.js /tmp/cican-worker.mjs && node --check /tmp/cican-worker.mjs
