@@ -10,6 +10,21 @@ create table if not exists public.projects (
  unique (id, owner_id)
 );
 create index if not exists projects_owner_updated_idx on public.projects(owner_id, updated_at desc);
+
+create or replace function public.cican_set_updated_at()
+returns trigger
+language plpgsql
+set search_path = ''
+as $
+begin
+ new.updated_at = now();
+ return new;
+end;
+$;
+revoke all on function public.cican_set_updated_at() from public, anon, authenticated;
+create trigger projects_set_updated_at
+ before update on public.projects
+ for each row execute function public.cican_set_updated_at();
 create table if not exists public.artwork_assets (
  id uuid primary key default gen_random_uuid(),
  owner_id uuid not null references auth.users(id) on delete cascade,
@@ -41,6 +56,8 @@ create policy "owners manage their projects" on public.projects for all using (a
 create policy "owners manage their artwork metadata" on public.artwork_assets for all using (auth.uid() = owner_id) with check (auth.uid() = owner_id and exists (select 1 from public.projects p where p.id = project_id and p.owner_id = auth.uid()));
 create policy "owners read their audit events" on public.audit_events for select using (auth.uid() = owner_id);
 create policy "owners create their audit events" on public.audit_events for insert with check (auth.uid() = owner_id);
+-- Explicitly remove inherited/default access before granting the minimum app role.
+revoke all on public.projects, public.artwork_assets, public.audit_events from public, anon, authenticated;
 grant select, insert, update, delete on public.projects to authenticated;
 grant select, insert, update, delete on public.artwork_assets to authenticated;
 grant select, insert on public.audit_events to authenticated;
