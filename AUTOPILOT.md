@@ -322,3 +322,8 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The integration test also checks that a user cannot insert a project for another owner and that artwork metadata cannot be attached to another user's project. The test is skipped when `TEST_DATABASE_URL` is absent, so local/root test runs without PostgreSQL do not fail.
 - Updated `.github/workflows/checks.yml` to start a disposable PostgreSQL 16 service and install the `pg` test driver alongside Playwright. No external Supabase account, credential or paid service is used.
 - This is a local PostgreSQL simulation of the relevant RLS behaviour, not a substitute for testing the hosted Supabase configuration. The migration remains unapplied to any user project. CI must complete before this checkpoint is accepted.
+
+
+## PostgreSQL integration test harness correction
+- Reviewed the two-user test's transaction flow before accepting it. PostgreSQL marks a transaction failed after a rejected statement, so the test now uses a savepoint and rolls back to it before checking that the valid owner's insert still succeeds. This is a test-harness correction, not a production schema change.
+- The final CI run after this correction must complete the migration-application and two-user assertions before the local database checkpoint is considered passed.
