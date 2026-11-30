@@ -169,21 +169,25 @@ test('complete multi-product UI workflow exports every recommended PNG in one va
   const productIds = await page.locator('#variantUploads [data-vfile]').evaluateAll(nodes => nodes.map(node => node.dataset.vfile));
   assert.ok(productIds.length >= 3 && productIds.length <= 5, 'the design should have its complete tailored product range');
 
-  // A tiny browser-generated source is expanded by the real production renderer.
-  const fixture = await page.evaluate(async () => {
-    const canvas = document.createElement('canvas');
-    canvas.width = 32; canvas.height = 32;
-    const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#e34b28';
-    ctx.fillRect(6, 6, 20, 20);
-    return canvas.toDataURL('image/png').split(',')[1];
-  });
-  const buffer = Buffer.from(fixture, 'base64');
+  // Match each source fixture to the target product ratio so the real crop guard
+  // tests the ZIP workflow rather than rejecting an intentionally mismatched square.
   for (const id of productIds) {
+    const fixture = await page.evaluate(productId => {
+      const [width, height] = productProfiles[productId].dims
+        .split('×').map(value => Number(value.replace(/[^0-9]/g, '')));
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = Math.max(1, Math.round(320 * height / width));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#e34b28';
+      ctx.fillRect(Math.round(canvas.width * 0.2), Math.round(canvas.height * 0.2),
+        Math.round(canvas.width * 0.6), Math.round(canvas.height * 0.6));
+      return canvas.toDataURL('image/png').split(',')[1];
+    }, id);
     await page.locator('[data-vfile="' + id + '"]').setInputFiles({
       name: id + '-fixture.png',
       mimeType: 'image/png',
-      buffer
+      buffer: Buffer.from(fixture, 'base64')
     });
   }
 
