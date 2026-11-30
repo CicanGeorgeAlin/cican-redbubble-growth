@@ -200,3 +200,12 @@ A separate Next.js / TypeScript application is being built in `app/`. The existi
 The new SaaS foundation includes a local-only import/export preview for the original V42/V49 JSON backup format. It validates the four existing workspace collections (ideas, prepared design IDs, saved listing packs and performance records), preserves record fields, and writes a versioned transfer envelope. It does not upload anything or connect an account.
 
 **Important:** the original browser JSON backup stores workspace records only. Uploaded artwork image files are not included in that JSON export and must be kept separately. The transfer preview does not pretend to migrate image binaries.
+
+
+## SaaS foundation preview — Phase 2
+
+A separate Next.js + TypeScript application is being built under `/app`; the existing GitHub Pages prototype remains the stable production reference. The preview currently shows the Discover, Create, Optimize and Grow module direction and includes a **local-only** V42/V49 workspace backup validator/exporter. It does not yet provide accounts, cloud sync, cloud file storage or persistent server-side projects.
+
+The legacy JSON backup carries workspace records, not the original uploaded artwork binaries. Keep original artwork files separately during migration. The initial Supabase schema is a reviewed migration scaffold only and has not been applied to a live project.
+
+The dedicated SaaS CI workflow runs TypeScript, ESLint and a production build. A lint failure caused by internal raw-anchor navigation was corrected with Next.js Link in commit `7a654a77733727f8ab970f0bbc79545249db961b`; the corrected workflow result is pending verification.
