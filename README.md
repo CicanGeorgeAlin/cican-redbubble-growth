@@ -12,6 +12,7 @@ Research smarter. Create strategically. Grow with intention.
 - **Listing Intelligence:** rank your own listings by recorded earnings, identify listings with views but no recorded sales, and compare views, sales and earnings across equal-length 30- or 90-day periods.
 - **Action Centre:** create review prompts for listings with recorded views but zero recorded sales, supported sales/earnings declines versus the previous equal-length period, and historical listings with no recent entry. Missing data is never treated as zero performance.
 - **Performance Trends:** view a selected listing or the whole shop across 12 rolling seven-day periods, with views, sales or earnings bars and an exact weekly breakdown. Empty weeks are explicitly labelled as missing entries, not zero results.
+- **Guided onboarding:** a three-step route from niche research to listing draft to performance tracking, with optional examples that only prefill forms. Examples are not saved and never add fake sales data. Step progress is based on actual locally saved work.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step, dependencies, API keys or paid services.
