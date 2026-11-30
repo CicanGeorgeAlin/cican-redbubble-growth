@@ -212,7 +212,7 @@ function productCanvasMetrics(srcW,srcH,dstW,dstH,mode){
  return {scale:Math.max(dstW/srcW,dstH/srcH),cropAxis:"vertical",cropPercent:Math.max(0,(1-sr/dr)*100)};
 }
 async function renderProductCanvas(file,id){
- const p=productProfiles[id],dims=p.dims.match(/(\\d+)\\s*×\\s*(\\d+)/);
+ const p=productProfiles[id],dims=p.dims.match(/(\d+)\s*×\s*(\d+)/);
  if(!dims)throw Error("Missing pixel dimensions for "+p.label);
  const w=+dims[1],h=+dims[2],img=await createImageBitmap(file);
  const source={width:img.width,height:img.height},canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
