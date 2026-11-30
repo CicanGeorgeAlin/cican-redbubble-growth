@@ -27,7 +27,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
-- Current build: Trend Radar V2 Research Lab.
+- Current build: Research + Listing tools + AI Design Studio prompt beta (V20).
 
 ## Continue cycle
 1. Inspect the current repository and latest deployed experience where possible.
@@ -101,10 +101,14 @@ The Action Centre includes an Improvement Tasks workspace. Tasks can be created 
 ## Current V17 feature
 The Listing Portfolio now classifies each saved draft using its selected-period performance records: no performance recorded; views with no recorded sales; recorded sales; or records present with neither views nor sales. It sorts cards to surface missing data and review cases, then sales-backed listings. Each state includes a proportionate next-step prompt. These are workflow prompts based on seller-entered records, not diagnoses or sales predictions. A genuinely recorded zero-sales row remains distinct from an absent performance record.
 
+## Current V20 feature — AI Design Studio first beta
+The website now includes an AI Design Studio prompt workflow. A seller can optionally connect a saved niche-research assessment, enter a concept and audience, choose art style, composition, palette and product direction, and build a structured original-art prompt with production constraints. The prompt can be copied, saved as a local design brief, exported separately, or handed to Listing Doctor to prepare an editable listing draft. A starter title, description and tag list are generated from the seller's own brief and must be reviewed for accuracy. Saved design briefs are included in full workspace JSON backup/restore and the Data & Privacy Centre count/delete controls. This release makes no paid API calls and does not generate images. Direct image generation remains a separate milestone requiring a secure server-side API connection, protected credentials, explicit usage limits and cost visibility. Redbubble publishing remains a manual seller-controlled step; no automated uploader is included.
+
 ## Next milestones
-1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
-2. Add configurable review thresholds without presenting them as marketplace benchmarks.
-3. Validate the complete workflow with CICAN ART before considering subscriptions, authentication or paid infrastructure.
+1. Founder tests the prompt builder with real CICAN ART concepts and checks prompt quality and listing pack usefulness.
+2. Add secure image generation and revision workflow only after backend and cost controls are designed.
+3. Add artwork library, production export and product-specific checks.
+4. Validate repeat usage and operating costs before authentication, subscriptions or paid infrastructure.
 
 ## Deployment
 GitHub Pages should publish commits pushed to the configured source branch. Check repository Settings → Pages and the Pages deployment workflow if a commit does not appear on the public site. Never claim a deployment is live solely because a Git commit succeeded.
