@@ -143,3 +143,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - GitHub Actions run **46466202668** passed: **21/21 tests** (6 browser, 10 source smoke, 5 ZIP/metrics), plus the Worker ES-module syntax check.
 - GitHub Pages build and deployment also succeeded for commit `e8ffff1e0691209eb8f820bf69679759d113f9dd` (run **46466201286**).
 - Remaining Phase 1 acceptance work: full multi-product ZIP UI regression, representative high-resolution memory profiling, and physical Android-device testing. CI uses headless Chromium and does not claim physical-device validation.
+
+
+## V47 — Complete multi-product ZIP workflow verification
+
+- Adds an end-to-end Playwright test that generates a design batch, selects a design, supplies product-ratio-matched PNG fixtures for every recommended product, and triggers the real production ZIP export.
+- Parses the downloaded ZIP and checks every product has a unique PNG entry with valid ZIP directory/local headers, PNG signature and positive image dimensions.
+- The test fixtures are matched to each product's configured aspect ratio, so the existing crop-protection logic remains active and is not bypassed.
+- GitHub Actions run **46480038785** passed on 30 November 2026: **22/22 tests passed** (7 browser tests, 10 source smoke tests and 5 ZIP/metrics tests), plus the Worker syntax check.
+- GitHub Pages deployment succeeded: run **46480038091**.
+- This is controlled-fixture functional verification, not high-resolution memory profiling or physical Android-device testing. Both remain Phase 1 acceptance work.
