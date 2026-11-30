@@ -34,6 +34,11 @@ function readU32(bytes, offset) {
     (bytes[offset + 2] << 16) | (bytes[offset + 3] << 24)) >>> 0;
 }
 
+function readPngU32(bytes, offset) {
+  return ((bytes[offset] * 0x1000000) + (bytes[offset + 1] << 16) +
+    (bytes[offset + 2] << 8) + bytes[offset + 3]) >>> 0;
+}
+
 function inspectZip(bytes) {
   let eocd = -1;
   for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
@@ -95,8 +100,8 @@ test('ZIP export preserves PNG signature, dimensions and alpha-capable colour ty
   const blob = productionHelpers.makeZip([{ name: 'artwork.png', data: transparentPng }]);
   const [entry] = inspectZip(new Uint8Array(await blob.arrayBuffer()));
   assert.deepEqual([...entry.data.slice(0, 8)], [137, 80, 78, 71, 13, 10, 26, 10]);
-  assert.equal(readU32(entry.data, 16), 1, 'fixture PNG width');
-  assert.equal(readU32(entry.data, 20), 1, 'fixture PNG height');
+  assert.equal(readPngU32(entry.data, 16), 1, 'fixture PNG width');
+  assert.equal(readPngU32(entry.data, 20), 1, 'fixture PNG height');
   assert.equal(entry.data[25], 6, 'fixture PNG uses RGBA colour type');
 });
 
