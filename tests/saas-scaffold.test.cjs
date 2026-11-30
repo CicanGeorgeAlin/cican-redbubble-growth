@@ -19,7 +19,7 @@ test('server secrets are protected by a server-only module boundary', () => {
   assert.match(env, /SUPABASE_ANON_KEY/);
   assert.doesNotMatch(env.slice(env.indexOf('export function getSupabaseServerConfig'), env.indexOf('/** Privileged key accessor')), /SERVICE_ROLE/);
   assert.match(env, /export function getSupabaseServiceRoleKey/);
-  assert.match(env, /required\\(\"SUPABASE_SERVICE_ROLE_KEY\"\\)/);
+  assert.ok(env.includes('return required("SUPABASE_SERVICE_ROLE_KEY");'));
   assert.doesNotMatch(read('app/page.tsx'), /SUPABASE_|SERVICE_ROLE|process\.env/);
   assert.doesNotMatch(read('app/globals.css'), /SUPABASE_SERVICE_ROLE_KEY/);
 });
