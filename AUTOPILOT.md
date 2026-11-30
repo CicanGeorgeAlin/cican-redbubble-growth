@@ -18,6 +18,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V4 recovery branch: `v4-baseline-2026-11-30`
 - V5 recovery branch: `v5-baseline-2026-11-30`
 - V6 recovery branch: `v6-baseline-2026-11-30`
+- V7 recovery branch: `v7-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -55,6 +56,9 @@ Performance Tracker filters records by all dates, last 30 days or last 90 days a
 
 ## Current V6 feature
 The Saved Research workspace now exports a versioned full backup containing research and performance records. Restore validates the complete file before writing, supports merge (skipping matching entries) or replace (with explicit confirmation), and does not upload data to a server. Backups are JSON files controlled by the seller. The supported schema version is 1.
+
+## Current V7 feature
+Listing Doctor saves drafts with a unique local listing ID. Performance Tracker offers a saved-listing selector, quick navigation from a saved draft to its performance form, and stores the ID on each linked record. Design aggregates use listing identity when present; manually entered and older unlinked records continue to group by normalized design name. CSV export/import and full-workspace backups preserve the optional listing ID. No Redbubble account connection or scraping was added.
 
 ## Next milestones
 1. Add date-range summaries and per-design trend comparisons.
