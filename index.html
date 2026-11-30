@@ -19,7 +19,7 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
 <body><div class="shell">
 <header class="top"><div class="brand"><div class="mark">C</div><div>CICAN GROWTH<small>SELLER INTELLIGENCE</small></div></div><div class="status"><i></i> V1 · LOCAL WORKSPACE</div></header>
 <section class="hero"><div><div class="eyebrow">Independent seller toolkit</div><h1>Make smarter moves.<br><span>Grow with intention.</span></h1><p>Research niches, improve product listings and evaluate ideas with practical tools built for Redbubble artists. No sales promises. Just clearer decisions.</p></div><div class="hero-note"><div class="eyebrow">Your workspace</div><strong id="savedCount">0 saved ideas</strong><small>Research is stored in this browser on this device.</small></div></section>
-<nav class="tabs" aria-label="Main tools"><button class="tab active" data-tab="radar">Trend Radar</button><button class="tab" data-tab="doctor">Listing Doctor</button><button class="tab" data-tab="finder">Opportunity Finder</button><button class="tab" data-tab="saved">Saved Research</button><button class="tab" data-tab="performance">Performance Tracker</button><button class="tab" data-tab="intelligence">Listing Intelligence</button></nav>
+<nav class="tabs" aria-label="Main tools"><button class="tab active" data-tab="radar">Trend Radar</button><button class="tab" data-tab="doctor">Listing Doctor</button><button class="tab" data-tab="finder">Opportunity Finder</button><button class="tab" data-tab="saved">Saved Research</button><button class="tab" data-tab="performance">Performance Tracker</button><button class="tab" data-tab="intelligence">Listing Intelligence</button><button class="tab" data-tab="actions">Action Centre</button></nav>
 <main>
 <section id="radar" class="view"><div class="section-head"><div><div class="eyebrow">01 / Explore</div><h2>Trend Radar</h2><p>Research prompts to help you spot ideas worth validating.</p></div><a class="btn secondary small" href="https://trends.google.com/trends/" target="_blank" rel="noopener">Open Google Trends ↗</a></div><div class="grid" id="trendCards"></div>
 <div class="panel" id="researchLab">
@@ -53,7 +53,17 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
  </div>
  <div class="panel"><div class="eyebrow">Period comparison</div><h3>Current vs previous period</h3><div id="intelligenceChange" class="list"></div><p class="notice">The comparison uses equal-length calendar periods and only records entered in this browser. It is not a forecast and does not establish why performance changed.</p></div>
  <div class="notice">Signals are descriptive, not guarantees. A listing with views and no recorded sales may need more data, time or review; it is not automatically a poor listing.</div>
-</section></main><footer class="footer"><span>© CICAN GROWTH · Independent research toolkit</span><span>Not affiliated with or endorsed by Redbubble.</span></footer>
+</section>
+<section id="actions" class="view hidden">
+ <div class="section-head"><div><div class="eyebrow">07 / Take action</div><h2>Action Centre</h2><p>Evidence-based review prompts from your own listing records.</p></div></div>
+ <div class="panel"><div class="form-grid"><div class="field"><label for="actionSearch">Find a listing</label><input id="actionSearch" placeholder="Search listing name"></div><div class="field"><label for="actionPeriod">Comparison window</label><select id="actionPeriod"><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></div></div><p class="muted" id="actionPeriodNote">Signals are based only on records saved in this browser.</p></div>
+ <div class="grid"><article class="card"><div class="eyebrow">Review signals</div><div class="score" id="actionReviewCount">0</div><div class="score-label">Views, no recorded sales</div></article><article class="card"><div class="eyebrow">Decline signals</div><div class="score" id="actionDeclineCount">0</div><div class="score-label">Sales or earnings below previous period</div></article><article class="card"><div class="eyebrow">Data gaps</div><div class="score" id="actionGapCount">0</div><div class="score-label">No entry in selected period</div></article></div>
+ <div class="panel"><div class="eyebrow">Priority 01</div><h3>Views but no recorded sales</h3><div id="actionNoSales" class="list"></div></div>
+ <div class="panel"><div class="eyebrow">Priority 02</div><h3>Performance declined</h3><div id="actionDeclines" class="list"></div></div>
+ <div class="panel"><div class="eyebrow">Priority 03</div><h3>No recent performance entry</h3><div id="actionGaps" class="list"></div></div>
+ <div class="notice">These are prompts to review your own records, not diagnoses or predictions. Zero recorded sales does not prove a listing made no sales; missing entries mean missing data, not zero performance. Declines are shown only when both equal-length periods have records and the previous value is above zero.</div>
+</section>
+</main><footer class="footer"><span>© CICAN GROWTH · Independent research toolkit</span><span>Not affiliated with or endorsed by Redbubble.</span></footer>
 </div>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -195,7 +205,7 @@ $('#importPerformance').addEventListener('change',async e=>{
  }catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}
 });
 
-$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();$('#perfDate').value=new Date().toISOString().slice(0,10);
+$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();$('#perfDate').value=new Date().toISOString().slice(0,10);
 
 function makeFullBackup(){return{app:'CICAN GROWTH',schemaVersion:1,exportedAt:new Date().toISOString(),research:getSaved(),performance:getPerformance()}}
 function researchFingerprint(x){return [String(x.title||'').trim().toLowerCase(),String(x.kind||''),String(x.savedAt||''),String(x.detail||'')].join('¦')}
@@ -246,5 +256,43 @@ function renderIntelligence(){
  $('#intelligencePeriodNote').textContent=days?'Current period: '+start.toISOString().slice(0,10)+' to '+today.toISOString().slice(0,10)+'. Search filters all comparisons.':'Showing all dated records up to today. Select 30 or 90 days for a previous-period comparison.';
 }
 $('#intelligenceRange').addEventListener('change',renderIntelligence);
+
 $('#intelligenceSearch').addEventListener('input',renderIntelligence);
+function actionPeriodRows(rows,start,end){return rows.filter(x=>x.date>=start&&x.date<=end)}
+function actionMetrics(rows){return{views:rows.reduce((n,x)=>n+(Number(x.views)||0),0),sales:rows.reduce((n,x)=>n+(Number(x.sales)||0),0),earnings:rows.reduce((n,x)=>n+(Number(x.earnings)||0),0),records:rows.length}}
+function buildActionSignals(all,days,today,needle=''){
+ const currentStart=new Date(today.getTime()-(days-1)*86400000),previousStart=new Date(today.getTime()-(days*2-1)*86400000),previousEnd=new Date(currentStart.getTime()-86400000);
+ const date=x=>x.toISOString().slice(0,10),filtered=all.filter(x=>!needle||String(x.design).toLowerCase().includes(needle)),groups=aggregateListingRows(filtered);
+ const signals={noSales:[],declines:[],gaps:[]};
+ groups.forEach(g=>{
+  const rows=filtered.filter(x=>listingGroupKey(x)===g.key),cur=actionMetrics(actionPeriodRows(rows,date(currentStart),date(today))),prev=actionMetrics(actionPeriodRows(rows,date(previousStart),date(previousEnd)));
+  if(cur.records&&cur.views>0&&cur.sales===0)signals.noSales.push({...g,current:cur});
+  if(cur.records&&prev.records){
+   const falling=[];
+   if(prev.sales>0&&cur.sales<prev.sales)falling.push('sales '+prev.sales+' → '+cur.sales);
+   if(prev.earnings>0&&cur.earnings<prev.earnings)falling.push('earnings '+money(prev.earnings)+' → '+money(cur.earnings));
+   if(falling.length)signals.declines.push({...g,current:cur,previous:prev,falling});
+  }
+  if(!cur.records)signals.gaps.push({...g});
+ });
+ signals.noSales.sort((a,b)=>b.current.views-a.current.views);
+ signals.declines.sort((a,b)=>(a.current.earnings-a.previous.earnings)-(b.current.earnings-b.previous.earnings));
+ signals.gaps.sort((a,b)=>b.records-a.records);
+ return{...signals,currentStart:date(currentStart),previousStart:date(previousStart),previousEnd:date(previousEnd),currentEnd:date(today)};
+}
+function renderActionCentre(){
+ const all=getPerformance(),days=Number($('#actionPeriod')?.value||30),needle=($('#actionSearch')?.value||'').trim().toLowerCase(),today=new Date();today.setHours(0,0,0,0);
+ const data=buildActionSignals(all,days,today,needle);
+ $('#actionReviewCount').textContent=data.noSales.length;$('#actionDeclineCount').textContent=data.declines.length;$('#actionGapCount').textContent=data.gaps.length;
+ const noSales=data.noSales.map(g=>'<article class="card"><strong>'+esc(g.design)+'</strong><div class="muted">'+g.current.views+' recorded views · 0 recorded sales · '+g.current.records+' entries</div><div class="score-label">Review the listing and confirm the reporting period is complete</div></article>').join('');
+ const declines=data.declines.map(g=>'<article class="card"><strong>'+esc(g.design)+'</strong><div class="muted">'+g.falling.map(esc).join(' · ')+'</div><div class="score-label">Previous '+data.previousStart+'–'+data.previousEnd+' · Current '+data.currentStart+'–'+data.currentEnd+'</div></article>').join('');
+ const gaps=data.gaps.map(g=>'<article class="card"><strong>'+esc(g.design)+'</strong><div class="muted">'+g.records+' historical entr'+(g.records===1?'y':'ies')+' · no entry in the selected '+days+'-day period</div><div class="score-label">Add a current record before judging performance</div></article>').join('');
+ $('#actionNoSales').innerHTML=noSales||'<div class="saved-empty">No matching listings with recorded views and zero recorded sales.</div>';
+ $('#actionDeclines').innerHTML=declines||'<div class="saved-empty">No supported declines found for listings with records in both periods.</div>';
+ $('#actionGaps').innerHTML=gaps||'<div class="saved-empty">No historical listings are missing a recent entry.</div>';
+ $('#actionPeriodNote').textContent='Current: '+data.currentStart+' to '+data.currentEnd+' · Previous: '+data.previousStart+' to '+data.previousEnd+'. Search filters all groups.';
+}
+$('#actionPeriod').addEventListener('change',renderActionCentre);
+$('#actionSearch').addEventListener('input',renderActionCentre);
+
 </script></body></html>
