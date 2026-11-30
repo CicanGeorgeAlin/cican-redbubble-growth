@@ -7,7 +7,7 @@ Research smarter. Create strategically. Grow with intention.
 - **Trend Radar:** curated research prompts plus a structured Research Lab for recording demand signals, competition opportunity, creative fit, evergreen potential, source links and observation notes. The score is a transparent prioritisation aid, not live marketplace data.
 - **Listing Doctor:** a browser-side listing completeness checklist and tag brainstorming helper.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
-- **Saved Research:** local browser storage and JSON export.
+- **Saved Research:** local browser history, observation notes, evidence links, JSON export and side-by-side comparison of up to four saved niche assessments.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step, dependencies, API keys or paid services.
