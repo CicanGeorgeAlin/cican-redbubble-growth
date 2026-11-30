@@ -20,6 +20,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V6 recovery branch: `v6-baseline-2026-11-30`
 - V7 recovery branch: `v7-baseline-2026-11-30`
 - V8 recovery branch: `v8-baseline-2026-11-30`
+- V9 recovery branch: `v9-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -64,12 +65,13 @@ Listing Doctor saves drafts with a unique local listing ID. Performance Tracker 
 ## Current V8 feature
 Listing Intelligence aggregates seller-entered performance by listing identity (or normalized name for legacy unlinked rows), ranks recorded earnings, highlights listings with views and zero recorded sales, and compares views, sales and earnings across equal-length current and previous 30- or 90-day periods. Search and period filters update the dashboard. It does not infer demand, ranking, causes or future sales.
 
+## Current V9 feature
+Action Centre groups records by stable listing identity (or normalized name for older unlinked entries) and creates three transparent review queues: listings with views but zero recorded sales in the selected current period; listings whose recorded sales and/or earnings are lower than the previous equal-length period, only when both periods have entries and the previous metric is above zero; and historical listings with no record in the selected current period. The last category is labelled as a data gap, never as zero sales. All queues can be searched and use seller-entered records only. They are review prompts, not diagnoses or forecasts.
+
 ## Next milestones
-1. Add date-range summaries and per-design trend comparisons.
-2. Improve data backup/restore and duplicate-import protection.
-3. Add a practical workflow linking saved listing drafts to performance records.
-4. Add importable user-provided sales data and simple performance history.
-5. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
+1. Add clearer per-listing time-series visualisations and configurable review thresholds.
+2. Improve the seller onboarding and first-run sample workflow.
+3. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
 ## Deployment
 GitHub Pages should publish commits pushed to the configured source branch. Check repository Settings → Pages and the Pages deployment workflow if a commit does not appear on the public site. Never claim a deployment is live solely because a Git commit succeeded.
