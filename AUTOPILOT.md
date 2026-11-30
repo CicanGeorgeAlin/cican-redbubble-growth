@@ -287,3 +287,10 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added static regression assertions for the revocations, minimum grants, timestamp trigger and existing ownership/RLS constraints.
 - This is a source-level security hardening pass only. The SQL has not been executed against Supabase/PostgreSQL, and a real two-user isolation test, storage bucket policy design, auth/session integration and independent SQL review remain required before production.
 - The first Chromium CI attempt now passes TypeScript, lint and production build and has reached the browser test step; the job has not yet reported a terminal result. Root checks for the prior commit passed. The newest SQL/security changes are running through CI.
+
+
+## CI assertion correction — 30 November 2026
+- The latest root regression runs on the documentation commits failed one static SQL assertion; 36 of 37 tests passed. The database migration itself contained the expected `REVOKE` and `GRANT` statements. The test regex had over-escaped literal dots and parentheses, so it was looking for backslashes that were not present in the SQL.
+- Corrected the assertion patterns only in `tests/saas-scaffold.test.cjs` (commit `11804b895292fcf48c08b3e140dc4b1c8ab7e2c6`). No production application or SQL migration code was changed.
+- The root CI rerun for this correction must be checked before treating the fix as verified. The dedicated SaaS build workflow for the migration is still running its production Chromium transfer test as of this note.
+- Latest database migration static test status: the 36 other root tests passed; the corrected regex awaits CI confirmation. Live Supabase execution and two-user isolation remain untested because no project is connected.
