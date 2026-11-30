@@ -214,3 +214,8 @@ The dedicated SaaS CI workflow runs TypeScript, ESLint and a production build. A
 ### Phase 2 build verification
 
 The isolated Next.js application has passed its dedicated GitHub Actions workflow: TypeScript type-check, ESLint and production build all succeeded without cloud credentials (run [46518985312](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46518985312)). This is a build validation only; authentication, cloud persistence and live deployment are not connected. The transfer panel currently validates locally and retains data only in the current page state; it is not yet a durable cloud migration.
+
+
+### Safer local migration review
+
+The new preview stages a valid backup and displays its source version and record counts before replacing the current in-page preview. The user must explicitly confirm or discard the staged import. Four unit tests cover the review/confirmation boundary. This remains a local-only preview; no account or cloud persistence is connected.
