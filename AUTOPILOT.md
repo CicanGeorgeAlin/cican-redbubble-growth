@@ -132,3 +132,14 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - Evidence rule: no claims of private competitor sales data, private search volume or guaranteed ranking. Public marketplace observations, external demand indicators and the user's own Redbubble analytics must remain distinct.
 - Redbubble tag guidance: maximum 15 tags, 50 characters each, accurate and relevant. The exact one-primary-plus-fourteen-secondary listing pack is a planned next implementation stage, not yet complete in V22.
 - Validation: JavaScript syntax parsed successfully. Live browser testing and Pages deployment are still outstanding.
+
+
+## V23 development cycle — Redbubble SEO Listing Engine
+- Recovery baseline: `v23-seo-listing-engine-2026-11-30`
+- Added Listing Doctor SEO pack workspace: one title, one primary tag, fourteen secondary tags and one description.
+- Generates initial candidate tags from user-provided artwork title, niche, description, style and priority phrases; editable before copying or saving.
+- Validation checks exact secondary-tag count, duplicates, primary/secondary overlap, 50-character tag limit, title presence and description quality.
+- Copy complete listing pack and save validated listing pack into local listing portfolio.
+- No claims of private keyword volumes, competitor sales or guaranteed ranking. Tag relevance must be manually reviewed.
+- Validation completed: JS syntax parse and tag helper tests for duplicate handling, 14 unique tags and >50-character detection.
+- Browser/mobile interaction and live Pages deployment remain unverified.
