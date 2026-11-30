@@ -19,6 +19,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V5 recovery branch: `v5-baseline-2026-11-30`
 - V6 recovery branch: `v6-baseline-2026-11-30`
 - V7 recovery branch: `v7-baseline-2026-11-30`
+- V8 recovery branch: `v8-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -59,6 +60,9 @@ The Saved Research workspace now exports a versioned full backup containing rese
 
 ## Current V7 feature
 Listing Doctor saves drafts with a unique local listing ID. Performance Tracker offers a saved-listing selector, quick navigation from a saved draft to its performance form, and stores the ID on each linked record. Design aggregates use listing identity when present; manually entered and older unlinked records continue to group by normalized design name. CSV export/import and full-workspace backups preserve the optional listing ID. No Redbubble account connection or scraping was added.
+
+## Current V8 feature
+Listing Intelligence aggregates seller-entered performance by listing identity (or normalized name for legacy unlinked rows), ranks recorded earnings, highlights listings with views and zero recorded sales, and compares views, sales and earnings across equal-length current and previous 30- or 90-day periods. Search and period filters update the dashboard. It does not infer demand, ranking, causes or future sales.
 
 ## Next milestones
 1. Add date-range summaries and per-design trend comparisons.
