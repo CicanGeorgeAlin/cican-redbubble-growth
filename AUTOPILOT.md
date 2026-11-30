@@ -240,7 +240,7 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Inspected the production backup handler in `index.html`. The real legacy export envelope is `{ version: 42, ideas, prepared, saved, performance }`; the existing import path requires the three record arrays and defaults the prepared IDs to an empty list.
 - Added a reusable parser that accepts this exact legacy shape and the new versioned CICAN transfer envelope. It validates structure and size, rejects unknown versions and malformed records, and preserves each record's additional fields rather than silently dropping them.
 - Added a local-only import/export panel in the new application. It reports record counts, supports a versioned JSON transfer download and explicitly states that no data is uploaded or synced.
-- Added six Node tests for V42 import, missing prepared IDs, transfer round-trip, malformed/incomplete input, unsupported versions and the 25 MB size limit. These are included in the repository's existing `npm test` command.
+- Added five Node tests for V42 import, missing prepared IDs, transfer round-trip, malformed/incomplete input, unsupported versions and the 25 MB size limit. These are included in the repository's existing `npm test` command.
 - **Asset limitation:** the legacy JSON export contains metadata/workspace records only, not the uploaded artwork image binaries. Users must keep their artwork files separately; the migration panel does not claim to move them.
 - CI is configured to run the repository test suite and a separate Next.js type-check/lint/build workflow. The new workflow results have not yet been confirmed here; do not mark the build validated until GitHub Actions reports success.
 - Next: verify CI, add a browser-level test of the transfer panel and migration preview, then plan the approved Supabase test environment for real authentication and cloud persistence.
@@ -260,3 +260,13 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The root repository regression workflow `46518985251` was still running when this note was prepared. Its browser regression test step had succeeded; the overall run had not yet reported a terminal conclusion. Do not call it fully green until it completes.
 - The preview's import panel currently validates the JSON and holds the parsed records in client component state so the user can inspect counts and export a versioned file. It is not yet a durable migration into a user account. No Supabase connection is configured and the migration has not been applied.
 - Next: close out the root regression run, then implement a tested local migration review/confirmation step and prepare Supabase Auth integration behind explicit test-project credentials. Keep cloud services disconnected until approval.
+
+
+## Phase 2 — explicit migration review gate
+- Added a separate import-review state to the local workspace transfer UI. Selecting a valid backup now stages a review and shows source app version plus counts for ideas, prepared IDs, saved packs and performance records.
+- The current preview is not replaced until the user presses **CONFIRM LOCAL IMPORT**. **DISCARD PREVIEW** clears the staged import without changing the existing preview. Export is disabled while a review is pending to avoid confusion about which data would be exported.
+- Added pure migration review helpers and four unit tests covering review metadata, non-replacement before confirmation, explicit confirmation and invalid review rejection. This is a local in-page workflow only; it is not database persistence.
+- Added responsive review-panel styling. Root app remains unchanged; no Supabase credentials or cloud writes are involved.
+- CI for the new helper/component changes is running. Do not mark the change validated until the dedicated app workflow (type-check/lint/build) and root regression tests complete successfully.
+- Corrected the earlier count: the backup adapter has five tests; the new migration review helper adds four tests.
+- Next: verify both workflows; then plan the Supabase test project only with explicit user approval. The current schema still needs a deeper security review before production use, including policy/privilege checks and storage-bucket rules.
