@@ -77,3 +77,12 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - Displays all four workflow tabs in a single row on desktop and a clean two-column layout on narrow mobile screens.
 - Corrects the empty performance table message to span all six columns.
 - Updates exported workspace and backup metadata to version 39.
+
+
+## V40 — Redbubble media category guidance
+
+- Every one of the 30 design concepts now has two recommended Redbubble media categories, selected to match its intended artwork treatment.
+- The pair is shown on Discover cards and in the Create listing pack, with a short reason and a one-tap copy action.
+- The saved listing pack stores the two category recommendations for reference.
+- The labels are media/style classifications, not subject categories, product types or tags. Confirm the closest matching options in Redbubble's current uploader before saving the listing.
+- Workspace exports/backups use version 40.
