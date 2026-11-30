@@ -35,7 +35,7 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
  <div class="onboard-progress"><span id="onboardProgressText">0 of 3 steps started</span><div class="onboard-track"><span id="onboardProgressBar"></span></div><span id="onboardProgressPercent">0%</span></div>
  <p class="notice">Examples only fill forms. They are not saved, are not real shop results and do not change your records unless you choose to save them.</p>
 </section>
-\n<nav class="tabs" aria-label="Main tools"><button class="tab active" data-tab="radar">Trend Radar</button><button class="tab" data-tab="doctor">Listing Doctor</button><button class="tab" data-tab="finder">Opportunity Finder</button><button class="tab" data-tab="saved">Saved Research</button><button class="tab" data-tab="performance">Performance Tracker</button><button class="tab" data-tab="intelligence">Listing Intelligence</button><button class="tab" data-tab="actions">Action Centre</button><button class="tab" data-tab="trends">Performance Trends</button></nav>
+\n<nav class="tabs" aria-label="Main tools"><button class="tab active" data-tab="radar">Trend Radar</button><button class="tab" data-tab="doctor">Listing Doctor</button><button class="tab" data-tab="finder">Opportunity Finder</button><button class="tab" data-tab="saved">Saved Research</button><button class="tab" data-tab="performance">Performance Tracker</button><button class="tab" data-tab="intelligence">Listing Intelligence</button><button class="tab" data-tab="actions">Action Centre</button><button class="tab" data-tab="trends">Performance Trends</button><button class="tab" data-tab="privacy">Data & Privacy</button></nav>
 <main>
 <section id="radar" class="view"><div class="section-head"><div><div class="eyebrow">01 / Explore</div><h2>Trend Radar</h2><p>Research prompts to help you spot ideas worth validating.</p></div><a class="btn secondary small" href="https://trends.google.com/trends/" target="_blank" rel="noopener">Open Google Trends ↗</a></div><div class="grid" id="trendCards"></div>
 <div class="panel" id="researchLab">
@@ -87,6 +87,15 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
  <div class="panel"><div class="eyebrow">Exact figures</div><h3>Weekly breakdown</h3><div id="trendTable" class="list"></div></div>
  <div class="notice">A blank week means no record was entered for that period; it does not mean zero views or zero sales. These charts describe the data you recorded and do not predict future results.</div>
 </section>
+
+<section id="privacy" class="view hidden">
+<div class="section-head"><div><div class="eyebrow">09 / Protect</div><h2>Data & Privacy Centre</h2><p>Understand what this workspace stores and protect your work.</p></div></div>
+<div class="grid" id="privacyStats"></div>
+<div class="panel"><div class="eyebrow">Your data stays yours</div><h3>Browser-local storage</h3><p class="muted">Saved research, listing drafts and performance records are stored in this browser on this device. CICAN GROWTH does not upload them to a CICAN server, and there is no account or cloud sync.</p><p class="muted">If you clear this site's browser data, change browser/device, or lose access to this device, locally stored records may be lost. Export a full backup regularly and keep a copy somewhere safe.</p><p class="muted">This app uses local browser storage for your saved workspace and onboarding preference. It does not read your Redbubble account.</p></div>
+<div class="panel"><div class="eyebrow">Portability</div><h3>Export or restore</h3><p class="muted">A full JSON backup includes saved research and performance records. The performance CSV contains performance records only. Keep backups private because they may contain your notes and shop figures.</p><div class="actions"><button class="btn" id="privacyBackup">Download full backup</button><button class="btn secondary" id="privacyCsv">Export performance CSV</button><button class="btn secondary" id="privacyRestore">Open backup & restore</button></div><div class="notice">Restore controls are in Saved Research. Merge keeps existing records and skips duplicates; Replace overwrites the saved research and performance data in this browser.</div></div>
+<div class="panel"><div class="eyebrow">Destructive action</div><h3>Delete this workspace's local data</h3><p class="muted">This removes only CICAN GROWTH's known local storage entries from this browser: saved research, performance records and the onboarding-guide preference. It does not delete browser data for other websites. This cannot be undone without a backup.</p><div class="actions"><button class="btn secondary" id="privacyDelete">Delete all local CICAN GROWTH data</button></div></div>
+<div class="notice">Privacy summary describes this static app's current behaviour. It is not a legal privacy policy or a promise about your browser/device provider.</div>
+</section>
 </main><footer class="footer"><span>© CICAN GROWTH · Independent research toolkit</span><span>Not affiliated with or endorsed by Redbubble.</span></footer>
 </div>
 <script>
@@ -101,7 +110,7 @@ const trends=[
 ];
 function renderTrends(){ $('#trendCards').innerHTML=trends.map((t,i)=>'<article class="card"><div class="eyebrow">'+t.type+'</div><h3>'+t.title+'</h3><p>'+t.desc+'</p>'+t.tags.map(x=>'<span class="tag">'+x+'</span>').join('')+'<div class="actions"><button class="btn secondary small" data-save-trend="'+i+'">Save idea</button><a class="btn secondary small" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?q='+encodeURIComponent(t.q)+'">Validate ↗</a></div></article>').join('');}
 function getSaved(){try{return JSON.parse(localStorage.getItem('cicanGrowthSaved')||'[]')}catch{return []}}
-function save(item,allowHistory=false){const a=getSaved();if(allowHistory||!a.some(x=>x.title===item.title&&x.kind===item.kind)){a.unshift({...item,savedAt:new Date().toISOString()});localStorage.setItem('cicanGrowthSaved',JSON.stringify(a));}refreshSaved();updateOnboarding()}
+function save(item,allowHistory=false){const a=getSaved();if(allowHistory||!a.some(x=>x.title===item.title&&x.kind===item.kind)){a.unshift({...item,savedAt:new Date().toISOString()});localStorage.setItem('cicanGrowthSaved',JSON.stringify(a));}refreshSaved();updateOnboarding();if($('#privacyStats'))renderPrivacyCentre()}
 function safeSource(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function refreshSaved(){
  const a=getSaved();$('#savedCount').textContent=a.length+' saved '+(a.length===1?'idea':'ideas');
@@ -208,7 +217,7 @@ $('#exportSaved').onclick=()=>{const blob=new Blob([JSON.stringify(getSaved(),nu
 
 const perfKey='cicanGrowthPerformance';
 function getPerformance(){try{const x=JSON.parse(localStorage.getItem(perfKey)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
-function persistPerformance(rows){localStorage.setItem(perfKey,JSON.stringify(rows));renderPerformance()}
+function persistPerformance(rows){localStorage.setItem(perfKey,JSON.stringify(rows));renderPerformance();renderPrivacyCentre()}
 function money(n){return '€'+Number(n||0).toFixed(2)}
 function renderPerformance(){
  const all=getPerformance(),range=$('#performanceRange')?.value||'all',needle=($('#performanceDesignFilter')?.value||'').trim().toLowerCase();
@@ -248,7 +257,7 @@ $('#importPerformance').addEventListener('change',async e=>{
  }catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}
 });
 
-$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();refreshOnboarding();$('#perfDate').value=new Date().toISOString().slice(0,10);
+$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();renderPrivacyCentre();refreshOnboarding();$('#perfDate').value=new Date().toISOString().slice(0,10);
 
 function makeFullBackup(){return{app:'CICAN GROWTH',schemaVersion:1,exportedAt:new Date().toISOString(),research:getSaved(),performance:getPerformance()}}
 function researchFingerprint(x){return [String(x.title||'').trim().toLowerCase(),String(x.kind||''),String(x.savedAt||''),String(x.detail||'')].join('¦')}
@@ -271,8 +280,23 @@ $('#restoreFullBackup').addEventListener('click',async()=>{
    const currentPerformance=getPerformance(),performanceSeen=new Set(currentPerformance.map(performanceFingerprint)),newPerformance=backup.performance.filter(x=>{const key=performanceFingerprint(x);if(performanceSeen.has(key))return false;performanceSeen.add(key);return true});
    localStorage.setItem('cicanGrowthSaved',JSON.stringify([...currentResearch,...newResearch]));localStorage.setItem(perfKey,JSON.stringify([...currentPerformance,...newPerformance]));
   }
-  refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();updateOnboarding();const counts=mode==='replace'?'Restored '+backup.research.length+' research entries and '+backup.performance.length+' performance records.':'Merged '+backup.research.length+' research entries and '+backup.performance.length+' performance records; existing duplicates were skipped.';showBackupMessage(counts);
+  refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();renderPrivacyCentre();updateOnboarding();const counts=mode==='replace'?'Restored '+backup.research.length+' research entries and '+backup.performance.length+' performance records.':'Merged '+backup.research.length+' research entries and '+backup.performance.length+' performance records; existing duplicates were skipped.';showBackupMessage(counts);
  }catch(err){showBackupMessage('Restore failed: '+err.message)}
+});
+
+
+function renderPrivacyCentre(){
+ const research=getSaved(),performance=getPerformance(),latestResearch=research.reduce((max,x)=>{const t=Date.parse(x.savedAt||'');return Number.isFinite(t)?Math.max(max,t):max},0),latestPerformance=performance.reduce((max,x)=>x.date&&x.date>max?x.date:max,'');
+ const fmt=t=>t?new Date(t).toLocaleString():'Not available';
+ $('#privacyStats').innerHTML=[['Saved research',research.length],['Performance records',performance.length],['Latest research save',fmt(latestResearch)],['Latest performance date',latestPerformance||'Not available']].map(([label,value])=>'<article class="card"><div class="eyebrow">'+label+'</div><strong style="display:block;font-size:19px;margin-top:8px;overflow-wrap:anywhere">'+esc(value)+'</strong></article>').join('');
+}
+$('#privacyBackup').addEventListener('click',()=>$('#downloadFullBackup').click());
+$('#privacyCsv').addEventListener('click',()=>$('#exportPerformance').click());
+$('#privacyRestore').addEventListener('click',()=>openWorkspaceTab('saved'));
+$('#privacyDelete').addEventListener('click',()=>{
+ if(!confirm('Permanently delete all CICAN GROWTH saved research, performance records and onboarding preference from this browser? Export a backup first if you may need this data.'))return;
+ ['cicanGrowthSaved','cicanGrowthPerformance','cicanGrowthOnboardingDismissed'].forEach(key=>localStorage.removeItem(key));
+ location.reload();
 });
 
 function listingGroupKey(x){return x.listingId?'id:'+x.listingId:'name:'+String(x.design||'').trim().toLowerCase()}
