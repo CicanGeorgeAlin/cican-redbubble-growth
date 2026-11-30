@@ -353,15 +353,22 @@ function buildListingPortfolio(drafts,performance,range,todayISO){
   return {listingId:d.listingId||null,title:d.title||'Untitled listing',savedAt:d.savedAt||null,niche:d.niche||'',style:d.style||'',researchTitle:d.researchTitle||'',researchScore:Number.isFinite(d.researchScore)?d.researchScore:null,evidenceType:d.evidenceType||'',confidence:d.confidence||'',researchSources:Array.isArray(d.researchSources)?d.researchSources:[],metrics:metrics||null};
  }).sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
 }
+function classifyPortfolioListing(x){
+ const m=x.metrics;
+ if(!m)return{status:'No performance recorded',priority:3,action:'Record a current performance snapshot before evaluating this listing.'};
+ if(m.views>0&&m.sales===0)return{status:'Views, no recorded sales',priority:2,action:'Review the artwork, title, description and audience fit; confirm the reporting period is complete.'};
+ if(m.sales>0)return{status:'Recorded sales',priority:0,action:'Review what may be working and consider creating related designs; keep tracking over time.'};
+ return{status:'Performance recorded — no views or sales',priority:1,action:'Check that the listing and reporting period are correct, then gather another complete snapshot.'};
+}
 function renderListingPortfolio(){
  const range=$('#intelligenceRange')?.value||'30',today=new Date();today.setHours(0,0,0,0);
- const rows=buildListingPortfolio(getSaved(),getPerformance(),range,today.toISOString().slice(0,10));
- const linked=rows.filter(x=>x.researchTitle).length,recorded=rows.filter(x=>x.metrics).length;
- $('#listingPortfolioSummary').textContent=rows.length+' saved listing draft(s) · '+linked+' with research provenance · '+recorded+' with performance records in this period';
+ const rows=buildListingPortfolio(getSaved(),getPerformance(),range,today.toISOString().slice(0,10)).map(x=>({...x,...classifyPortfolioListing(x)})).sort((a,b)=>a.priority-b.priority||String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+ const linked=rows.filter(x=>x.researchTitle).length,recorded=rows.filter(x=>x.metrics).length,withSales=rows.filter(x=>x.status==='Recorded sales').length,noSales=rows.filter(x=>x.status==='Views, no recorded sales').length;
+ $('#listingPortfolioSummary').textContent=rows.length+' drafts · '+linked+' research-linked · '+recorded+' with performance · '+withSales+' with recorded sales · '+noSales+' needing review';
  $('#listingPortfolio').innerHTML=rows.length?rows.map(x=>{
   const m=x.metrics,metric=m?m.views+' views · '+m.sales+' sales · €'+m.earnings.toFixed(2)+' · '+m.records+' record(s)':'Performance not recorded in this period';
   const research=x.researchTitle?'<div class="tag">Research: '+esc(x.researchTitle)+(x.researchScore!==null?' · '+x.researchScore+'/100':'')+'</div><div class="muted">'+esc(x.evidenceType||'Evidence not recorded')+' · '+esc(x.confidence||'Confidence not recorded')+' · '+x.researchSources.length+' source link(s)</div>':'<div class="muted">No linked research provenance recorded</div>';
-  return '<article class="card"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.niche||'Niche not recorded')+' · '+esc(x.style||'Style not recorded')+'</div></div><div class="score">'+(m?m.sales+' sales':'—')+'</div></div>'+research+'<div class="tag">'+metric+'</div>'+(m?'<div class="muted">Recorded dates: '+esc(m.firstDate)+' to '+esc(m.lastDate)+'</div>':'')+'</article>';
+  return '<article class="card"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.niche||'Niche not recorded')+' · '+esc(x.style||'Style not recorded')+'</div></div><div class="tag">'+esc(x.status)+'</div></div>'+research+'<div class="tag">'+metric+'</div><p class="muted" style="margin:10px 0 0"><strong>Suggested next step:</strong> '+esc(x.action)+'</p>'+(m?'<div class="muted">Recorded dates: '+esc(m.firstDate)+' to '+esc(m.lastDate)+'</div>':'')+'</article>';
  }).join(''):'<div class="saved-empty">No saved Listing Doctor drafts yet. Create a listing from a saved research assessment to begin your portfolio.</div>';
 }
 
