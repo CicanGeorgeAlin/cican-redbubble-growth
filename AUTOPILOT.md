@@ -23,6 +23,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V9 recovery branch: `v9-baseline-2026-11-30`
 - V10 recovery branch: `v10-baseline-2026-11-30`
 - V11 recovery branch: `v11-baseline-2026-11-30`
+- V12 recovery branch: `v12-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -75,6 +76,9 @@ Performance Trends provides a 12-period rolling weekly view for all listings or 
 
 ## Current V11 feature
 A first-use onboarding guide explains a three-step workflow: record niche research, create a Listing Doctor draft, then enter real seller performance when available. Each step opens the relevant existing tool. Optional examples prefill forms only; they are not saved, do not create performance records, and are clearly marked as examples. Progress is derived from actual locally saved research, listing drafts and performance records. The guide can be hidden on the current browser using a local preference.
+
+## Current V12 feature
+Data & Privacy Centre explains browser-local storage, lack of CICAN server upload/account sync, and device/browser data-loss risks. It displays saved research and performance record counts plus the latest available dates, links to full JSON backup and performance CSV export, and offers a confirmed delete action limited to the app's three known localStorage keys. Deletion reloads the app after removing only those keys. This is a product transparency aid, not a legal privacy policy.
 
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
