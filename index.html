@@ -67,7 +67,7 @@ $('#evaluateResearch').addEventListener('click',()=>{
   const demand=+$('#researchDemand').value,competition=+$('#researchCompetition').value,fit=+$('#researchFit').value,evergreen=+$('#researchEvergreen').value;
   const score=Math.round((demand*30+competition*25+fit*30+evergreen*15)/5);
   const label=score>=80?'High-priority hypothesis':score>=65?'Worth a small validation test':score>=45?'Gather more evidence':'Low priority for now';
-  const sources=$('#researchSources').value.split(/\\n/).map(x=>x.trim()).filter(Boolean);
+  const sources=$('#researchSources').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const notes=$('#researchNotes').value.trim();
   const evidence={demand,competition,fit,evergreen,sources,notes,score,checkedAt:new Date().toISOString()};
   const detail='Priority score '+score+'/100 · Demand '+demand+'/5 · Competition opportunity '+competition+'/5 · Creative fit '+fit+'/5 · Evergreen '+evergreen+'/5';
