@@ -16,6 +16,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - V3 recovery branch: `v3-baseline-2026-11-30`
 - V4 recovery branch: `v4-baseline-2026-11-30`
+- V5 recovery branch: `v5-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -47,6 +48,9 @@ Listing Doctor now checks for a clear title, a suggested editorial title length,
 
 ## Current V4 feature
 Seller Performance Tracker stores user-entered date, design/listing, views, sales, earnings and notes in local browser storage. It displays aggregate totals and listing-level history, supports deletion, CSV export and CSV import with quoted-field parsing and basic validation. It does not connect to Redbubble or verify figures.
+
+## Current V5 feature
+Performance Tracker filters records by all dates, last 30 days or last 90 days and supports a design-name filter. Summary cards and design-level aggregates update together. CSV imports validate real calendar dates and skip exact duplicates based on date, normalized design name, views, sales, earnings and notes. All calculations use seller-entered local records; no external Redbubble data is inferred.
 
 ## Next milestones
 1. Add date-range summaries and per-design trend comparisons.
