@@ -264,10 +264,16 @@ async function renderProductCanvas(file,id){
 }
 async function imageToProductPng(file,id){
  const rendered=await renderProductCanvas(file,id);
- if(productProfiles[id].fitMode==="cover"&&rendered.metrics.cropPercent>8)throw Error(productProfiles[id].label+" would crop "+rendered.metrics.cropPercent.toFixed(1)+"% of the source. Regenerate the artwork using the exact "+productProfiles[id].dims+" canvas ratio before exporting.");
- const blob=await new Promise(resolve=>rendered.canvas.toBlob(resolve,"image/png"));
- if(!blob)throw Error("Could not export "+productProfiles[id].label);
- return new Uint8Array(await blob.arrayBuffer());
+ try{
+  if(productProfiles[id].fitMode==="cover"&&rendered.metrics.cropPercent>8)throw Error(productProfiles[id].label+" would crop "+rendered.metrics.cropPercent.toFixed(1)+"% of the source. Regenerate the artwork using the exact "+productProfiles[id].dims+" canvas ratio before exporting.");
+  const blob=await new Promise(resolve=>rendered.canvas.toBlob(resolve,"image/png"));
+  if(!blob)throw Error("Could not export "+productProfiles[id].label);
+  return new Uint8Array(await blob.arrayBuffer());
+ }finally{
+  // Release the full-resolution canvas backing store before the next product is rendered.
+  rendered.canvas.width=0;
+  rendered.canvas.height=0;
+ }
 }
 async function updateProductVariantPreview(file,id){
  const target=$("vpreview-"+id),status=$("vstatus-"+id);
@@ -280,6 +286,8 @@ async function updateProductVariantPreview(file,id){
   const pctx=preview.getContext("2d");pctx.imageSmoothingEnabled=true;pctx.imageSmoothingQuality="high";pctx.drawImage(rendered.canvas,0,0,preview.width,preview.height);
   preview.style.cssText="display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border:1px solid #444;border-radius:8px";
   target.replaceChildren(preview);
+  // The small DOM preview is now the retained image; release the full-size render canvas.
+  rendered.canvas.width=0;rendered.canvas.height=0;
   const crop=metrics.cropPercent>0.1?(metrics.cropPercent.toFixed(1)+"% of source "+metrics.cropAxis+" dimension cropped in total ("+(metrics.cropPercent/2).toFixed(1)+"% each side)"):"No source crop";
   status.textContent="Source "+rendered.source.width+" × "+rendered.source.height+" px → export "+rendered.target.width+" × "+rendered.target.height+" px · "+productProfiles[id].fitLabel+" · "+crop;
   if(productProfiles[id].fitMode==="cover"&&metrics.cropPercent>8)status.textContent+=" · WARNING: substantial crop — regenerate using the exact target ratio before export.";
