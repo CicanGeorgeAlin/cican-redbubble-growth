@@ -296,3 +296,38 @@ test('representative large-image multi-product export completes sequentially and
   await page.close();
 });
 
+
+test('production PNG export releases its full-resolution canvas after encoding', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const result = await page.evaluate(async () => {
+    const sourceCanvas = document.createElement('canvas');
+    sourceCanvas.width = 320; sourceCanvas.height = 320;
+    const context = sourceCanvas.getContext('2d');
+    context.fillStyle = '#d34a2c';
+    context.fillRect(0, 0, 320, 320);
+    const blob = await new Promise(resolve => sourceCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], 'release-fixture.png', { type: 'image/png' });
+    const original = renderProductCanvas;
+    let exportCanvas = null;
+    renderProductCanvas = async (...args) => {
+      const rendered = await original(...args);
+      exportCanvas = rendered.canvas;
+      return rendered;
+    };
+    try {
+      const bytes = await imageToProductPng(file, 'sticker');
+      return {
+        bytes: bytes.byteLength,
+        widthAfterExport: exportCanvas.width,
+        heightAfterExport: exportCanvas.height
+      };
+    } finally {
+      renderProductCanvas = original;
+    }
+  });
+  assert.ok(result.bytes > 1000, 'PNG output should remain valid and non-empty');
+  assert.equal(result.widthAfterExport, 0, 'full-size canvas width should be released');
+  assert.equal(result.heightAfterExport, 0, 'full-size canvas height should be released');
+  await page.close();
+});
