@@ -68,7 +68,7 @@ Status: IN PROGRESS.
 - [x] Confirm four existing workflow tabs and presence of local backup/import and ZIP export paths.
 - [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 source-level checks pass (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).\n- [x] Add browser-level regression tests (Playwright/Chromium in GitHub Actions).
 - [x] Add fixture-based tests that execute the production ZIP writer, parse local and central ZIP records, independently verify CRC-32, and inspect PNG signature/IHDR dimensions/RGBA colour type.
-- [ ] Exercise real browser canvas exports for exact product pixel dimensions, transparency and the live crop-rejection flow.
+- [x] Exercise the production browser canvas renderer for exact product pixel dimensions and transparent contain output; exercise the live PNG crop-rejection flow in Chromium.
 - [ ] Measure multi-product export memory behaviour with representative high-resolution fixtures.
 - [x] Test localStorage backup/import and mobile layout in headless Chromium; physical Android-device testing remains open.
 Exit gate: documented passing tests and a recoverable, tagged baseline.
@@ -123,7 +123,9 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - Browser localStorage is the current data store; it is not cloud sync or account storage.
 - worker/worker.js uses a single shared APP_ACCESS_TOKEN pattern and a server-side provider key. This is not sufficient as customer authentication or a subscription gate. Do not connect a public customer-facing UI to this gateway as-is.
 - Existing feature logic is valuable and should be migrated, not discarded.
-\n\n## Latest Phase 1 update — automated smoke tests\n- Added `tests/smoke.test.cjs` with 10 Node built-in tests; no third-party test dependency.\n- Added `.github/workflows/checks.yml` to run smoke tests and check the Worker ES module syntax on main pushes, pull requests and manual dispatch.\n- Added `npm test` command in `package.json`.\n- GitHub Actions run `46452675110` completed successfully on 2026-11-30: smoke tests and Worker syntax check passed.\n- Test suite intentionally recognises one DOM element (`intelOpenTarget`) created dynamically by the Intelligence renderer.\n- Static checks are not a substitute for browser interaction tests, real ZIP extraction, pixel/dimension assertions, storage migration or Android device testing. Those remain Phase 1 tasks.\n- Recent test commits: `5439415` (suite), `9201fd4` (workflow), `1bae847` (test command), `de17639`, `c24df82`, `cd5e2d6` (test corrections). The first CI runs exposed test-authoring issues; these were corrected and the latest run is green.\n
+\n\n## Latest Phase 1 update — automated smoke tests
+- Added `tests/smoke.test.cjs` with 10 Node built-in tests; no third-party test dependency.\n- Added `.github/workflows/checks.yml` to run smoke tests and check the Worker ES module syntax on main pushes, pull requests and manual dispatch.\n- Added `npm test` command in `package.json`.\n- GitHub Actions run `46452675110` completed successfully on 2026-11-30: smoke tests and Worker syntax check passed.\n- Test suite intentionally recognises one DOM element (`intelOpenTarget`) created dynamically by the Intelligence renderer.\n- Static checks are not a substitute for browser interaction tests, real ZIP extraction, pixel/dimension assertions, storage migration or Android device testing. Those remain Phase 1 tasks.
+- Recent test commits: `5439415` (suite), `9201fd4` (workflow), `1bae847` (test command), `de17639`, `c24df82`, `cd5e2d6` (test corrections). The first CI runs exposed test-authoring issues; these were corrected and the latest run is green.\n
 
 ## Latest Phase 1 update — production ZIP and artwork-metric tests
 - Added `tests/zip-export.test.cjs`. It extracts the actual production `crc32`, `makeZip` and `productCanvasMetrics` helpers from `index.html` and executes them in Node; it does not reimplement the ZIP writer under test.
@@ -145,3 +147,14 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - The browser suite uses headless Chromium in GitHub Actions; this is not a physical Pixel/Android device test.
 - The ZIP tests validate the production ZIP writer's archive structure and fixture payloads, but do not yet render real product images through browser canvas at each product's exact output dimensions or exercise the complete multi-product UI export. High-resolution multi-product memory profiling is also still open.
 - Next Phase 1 work: exercise the production canvas renderer and crop rejection in a browser with controlled fixtures, then profile multi-product export memory. Only after these checks should we tag the stable V42 application baseline and begin Phase 2.
+
+
+## Latest Phase 1 update — production canvas browser tests (30 November 2026)
+- Added two Playwright/Chromium tests that execute the actual production canvas/export functions using browser-generated PNG fixtures.
+- Test 20 checks the production canvas renderer returns the exact sticker target dimensions (2800 × 2800) and preserves transparent pixels in contain mode.
+- Test 21 drives the real PNG export path with a deliberately extreme aspect ratio and confirms that the greater-than-8% cover crop is rejected.
+- The first fixture attempt used SVG and exposed a Chromium fixture-decoding limitation; replacing it with PNG generated in-browser made the tests exercise the production code reliably.
+- GitHub Actions run **46466202668** passed on commit `e8ffff1e0691209eb8f820bf69679759d113f9dd`: **21/21 tests passed** (6 browser tests, 10 source smoke tests and 5 ZIP/metrics tests), plus the Worker ES-module syntax check.
+- GitHub Pages build and deployment for the same commit also succeeded: run **46466201286**.
+- Remaining Phase 1 work: multi-product high-resolution export/memory profiling, full multi-product ZIP UI regression, and physical Android-device testing. Headless Chromium is not a substitute for testing on the user's Pixel/Android device.
+- Do not tag the stable baseline or begin Phase 2 until the remaining Phase 1 exit checks are addressed. No cloud accounts, production credentials or billing have been provisioned.
