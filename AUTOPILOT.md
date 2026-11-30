@@ -17,6 +17,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V3 recovery branch: `v3-baseline-2026-11-30`
 - V4 recovery branch: `v4-baseline-2026-11-30`
 - V5 recovery branch: `v5-baseline-2026-11-30`
+- V6 recovery branch: `v6-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -51,6 +52,9 @@ Seller Performance Tracker stores user-entered date, design/listing, views, sale
 
 ## Current V5 feature
 Performance Tracker filters records by all dates, last 30 days or last 90 days and supports a design-name filter. Summary cards and design-level aggregates update together. CSV imports validate real calendar dates and skip exact duplicates based on date, normalized design name, views, sales, earnings and notes. All calculations use seller-entered local records; no external Redbubble data is inferred.
+
+## Current V6 feature
+The Saved Research workspace now exports a versioned full backup containing research and performance records. Restore validates the complete file before writing, supports merge (skipping matching entries) or replace (with explicit confirmation), and does not upload data to a server. Backups are JSON files controlled by the seller. The supported schema version is 1.
 
 ## Next milestones
 1. Add date-range summaries and per-design trend comparisons.
