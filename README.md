@@ -48,3 +48,23 @@ Expected URL: https://cicangeorgealin.github.io/cican-redbubble-growth/
 See [AUTOPILOT.md](./AUTOPILOT.md) for the ongoing build and testing process.
 
 © CICAN GROWTH
+
+## Secure image generation setup (optional, billable)
+The AI Design Studio can call a private Cloudflare Worker gateway. The browser never receives the OpenAI API key. The gateway source is [worker/worker.js](worker/worker.js).
+
+**Important:** OpenAI API usage is billed separately from a ChatGPT subscription. Do not deploy or generate images until you have reviewed API pricing and configured an account spending limit. The current gateway uses one image per click with the GPT Image 2.5 Flare model, WebP output, and a user confirmation before every request. Actual costs vary with output size, quality and image-token usage; consult the live [OpenAI image pricing](https://developers.openai.com/api/docs/pricing) and [image-generation guide](https://developers.openai.com/api/docs/guides/image-generation).
+
+### Deploy the gateway with Cloudflare
+1. In Cloudflare, open **Workers & Pages** and create a Worker (or create a new Worker dedicated to CICAN GROWTH).
+2. Open the Worker editor and replace its code with the complete contents of [worker/worker.js](worker/worker.js). Save and deploy. Cloudflare gives the Worker a workers.dev URL.
+3. In the Worker **Settings → Variables and Secrets**, add these values:
+   - Secret OPENAI_API_KEY: your OpenAI API key. Create it in the [OpenAI API platform](https://platform.openai.com/api-keys). Never put it in this GitHub repository or website.
+   - Secret APP_ACCESS_TOKEN: create a long random token (at least 32 random characters). Keep it private; you will enter it into the Design Studio when using the gateway.
+   - Plain-text variable ALLOWED_ORIGIN: https://cicangeorgealin.github.io.
+4. Save the secrets and redeploy if Cloudflare asks.
+5. In Cloudflare, add a rate-limiting rule for this Worker route if available in your account. Start conservatively (for example, a small number of POST requests per minute per IP) and monitor usage. The access token is an additional gate, not a substitute for rate limiting or account spending limits.
+6. In CICAN GROWTH → AI Design Studio, paste the Worker URL and APP_ACCESS_TOKEN, build a prompt, then use **Test connection**. Only use **Generate one image** after you understand the API charge.
+
+The access token is held in page memory only and is not saved by the website. The Worker returns the image to the browser; it does not store generated images. Download the image to keep it. The Worker has no automatic retries and generates one image per request. Keep the Worker private to the stated website origin and do not share the access token.
+
+Cloudflare's official [Worker secrets documentation](https://developers.cloudflare.com/workers/configuration/secrets/) explains encrypted secret storage. Cloudflare's [Workers limits and spending-limit documentation](https://developers.cloudflare.com/workers/platform/limits/) explains plan limits and account spending controls.
