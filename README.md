@@ -3,7 +3,14 @@
 **Discover. Create. Learn.**  
 A mobile-first, browser-only Redbubble research and creative production workspace.
 
-## V31 workflow
+## V33 workflow
+
+1. **Discover:** Generate 30 original design hypotheses across five research lanes.
+2. **Create:** Each design includes one primary and two secondary product recommendations, with a separate product-specific artwork prompt for each.
+3. **Product collection:** Download all prompts together, generate each composition with your chosen image generator, add the resulting images, and export a ZIP of PNG files fitted to the exact Redbubble canvas dimensions. Sticker and apparel artwork is contained; full-coverage products are filled to the canvas. Inspect every file before upload.
+4. **Learn:** Record results manually and export/import workspace backups.
+
+## Earlier V31 workflow
 
 1. **Discover:** Generate 30 original design hypotheses across five research lanes. Each concept links to a Redbubble search for manual validation.
 2. **Buyer-intent research:** Build phrase angles for core subject, gift intent, audience, style and product searches. Open the public marketplace and trend sources, then record only observations you personally verify.
@@ -20,6 +27,7 @@ The quality gate covers canvas dimensions/orientation, transparency, borders and
 
 - Redbubble does not publish a verified global daily/monthly sales feed for all artists.
 - This tool does not scrape Redbubble, connect to seller accounts, use paid APIs, or automate uploads.
+- The image prompts and file exports run locally in the browser. The artwork itself must be generated separately with an image generator; this static site does not directly invoke an image-generation service.
 - Generated concepts and keyword angles are research hypotheses, not confirmed trending products, search volumes or proven best sellers.
 - Research scores depend on the seller's recorded observations and are not independently verified.
 - Performance data is manually entered and stored in the browser on the current device. Period comparisons include only records with dates inside the selected rolling window.
