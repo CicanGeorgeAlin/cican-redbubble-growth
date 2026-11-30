@@ -38,3 +38,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Test production transfer workflow in Chromium
         run: node tests/workspace-transfer.browser.cjs
+      - name: Test private auth route without credentials
+        run: node tests/auth.browser.cjs
