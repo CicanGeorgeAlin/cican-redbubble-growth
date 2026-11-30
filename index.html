@@ -320,9 +320,11 @@ function seoBuild(){
  add(cleanSubject);
  if(style!=='Other / mixed')add(style);
  const stop=new Set('the and for with from your this that are was has have into about over under its our you who what when where why how a an to of in on by is be as it'.split(' '));
- const phraseSource=[titleInput,niche,desc].join(' ').toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g)||[];
- const meaningful=phraseSource.filter(w=>w.length>2&&!stop.has(w));
- for(let n=3;n>=2;n--)for(let k=0;k+n<=meaningful.length;k++)add(meaningful.slice(k,k+n).join(' '));
+ const phraseSources=[titleInput,niche,...desc.split(/[.!?;]+/)].filter(Boolean);
+ phraseSources.forEach(source=>{
+  const words=(source.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g)||[]).filter(w=>w.length>2&&!stop.has(w));
+  for(let n=3;n>=2;n--)for(let k=0;k+n<=words.length;k++)add(words.slice(k,k+n).join(' '));
+ });
  $('#seoTitle').value=title;
  $('#seoPrimaryTag').value=primary;
  $('#seoSecondaryTags').value=phraseCandidates.slice(0,14).join('\n');
