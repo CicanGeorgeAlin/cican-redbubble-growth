@@ -123,3 +123,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - `npm test` runs all Node test files; GitHub Actions run **46454029652** passed all 15 tests and the Worker syntax check on 30 November 2026.
 - The archive parser uncovered and led to a fix for a missing 2-byte ZIP central-directory field that misaligned local-file offsets. A separate PNG-fixture endian issue in the test was also corrected.
 - Browser canvas rendering, real UI-driven multi-product downloads, exact output pixel dimensions/transparency and memory profiling remain unverified and are still Phase 1 work.
+
+
+## V45 — Browser regression coverage
+
+- Adds Playwright browser checks running against the actual application HTML in headless Chromium.
+- Verifies 30-concept generation, tab navigation, localStorage persistence, JSON backup download and restore, mobile layout at 390px, and local-only artwork preview behaviour.
+- The browser backup test uncovered an object-URL lifecycle bug: download URLs were revoked immediately after clicking the download link. The production helper now defers revocation by one second.
+- GitHub Actions run **46462653129** passed on 30 November 2026: **19/19 tests passed** (4 browser tests, 10 source smoke tests and 5 ZIP/canvas-metric tests), plus the Worker syntax check.
+- GitHub Pages deployment succeeded for commit `82e09e0`.
+- Headless browser tests are not a physical Android-device test. Exact product-canvas rendering, alpha-pixel verification from real canvas output, full multi-product ZIP UI export and high-resolution memory profiling remain open Phase 1 acceptance checks.
