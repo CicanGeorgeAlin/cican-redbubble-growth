@@ -155,3 +155,6 @@ The Market Intelligence workflow is now progressive: a seller can start with one
 
 ## V26 — Simpler operation and button audit
 The primary navigation now focuses on Research → Design → Listing → Results, with the Library immediately available and secondary tools grouped under More tools. The onboarding guide follows the same three-step workflow; example data is tucked away. All static and generated buttons explicitly declare `type="button"`. Clipboard handling now checks for empty content and includes a fallback path. The example research shortcut now opens Market Intelligence and fills its correct observation field. Static checks covered unique IDs, all statically referenced element IDs, tab targets, button types and button handler references. These checks do not replace interactive browser/device testing.
+
+
+V26.1 reliability refinement: Market Intelligence reset now restores every rating and evidence selector to its default, and clipboard failures open an in-page manual-copy panel instead of relying on a popup. This remains pending real browser/device testing.

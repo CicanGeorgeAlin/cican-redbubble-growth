@@ -174,3 +174,9 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - Improved clipboard failure handling and empty-content feedback.
 - Static audit: no duplicate IDs; all static selector references resolve; all tab destinations exist; all buttons have explicit types; all static button IDs have code references; details tags are balanced.
 - Remaining required test: execute actual interactions in a browser and on Android. No browser automation runtime was available in this development session, so do not mark as device-tested.
+
+
+## V26.1 reliability refinement
+- Market Intelligence reset clears text inputs and restores all rating/evidence defaults.
+- Clipboard fallback now creates an in-page selectable text panel; it no longer depends on a popup window after an asynchronous clipboard failure.
+- Static integration checks repeated after these changes.
