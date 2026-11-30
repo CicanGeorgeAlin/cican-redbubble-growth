@@ -73,3 +73,16 @@ test('Supabase SSR auth keeps service credentials server-side and disables publi
   assert.match(read('.env.example'), /NEXT_PUBLIC_SITE_URL=/);
   assert.match(read('app/page.tsx'), /href="\/auth\/sign-in"/);
 });
+
+
+test('private artwork storage migration pins a private bucket and user-owned paths', () => {
+  const sql = fs.readFileSync(path.join(appRoot, 'supabase/migrations/0002_private_artwork_storage.sql'), 'utf8');
+  assert.match(sql, /'cican-artwork'[\s\S]*false[\s\S]*52428800/);
+  assert.match(sql, /allowed_mime_types/);
+  assert.match(sql, /configured_bucket\.public is distinct from false/);
+  assert.match(sql, /storage\.foldername\(name\)\)\[1\] = \(select auth\.uid\(\)\)::text/);
+  for (const operation of ['select', 'insert', 'update', 'delete']) {
+    assert.match(sql, new RegExp('on storage\\.objects for ' + operation));
+  }
+  assert.doesNotMatch(sql, /public\s*=\s*true/i);
+});
