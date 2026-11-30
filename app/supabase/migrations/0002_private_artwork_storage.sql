@@ -37,10 +37,10 @@ create policy "CICAN owners read their private artwork"
 on storage.objects for select to authenticated
 using (
   bucket_id = 'cican-artwork'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text
   and exists (
     select 1 from public.projects p
-    where p.id::text = (storage.foldername(name))[2]
+    where p.id::text = (storage.foldername(storage.objects.name))[2]
       and p.owner_id = (select auth.uid())
   )
 );
@@ -49,10 +49,10 @@ create policy "CICAN owners upload to their private folder"
 on storage.objects for insert to authenticated
 with check (
   bucket_id = 'cican-artwork'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text
   and exists (
     select 1 from public.projects p
-    where p.id::text = (storage.foldername(name))[2]
+    where p.id::text = (storage.foldername(storage.objects.name))[2]
       and p.owner_id = (select auth.uid())
   )
 );
@@ -61,19 +61,19 @@ create policy "CICAN owners update their private artwork"
 on storage.objects for update to authenticated
 using (
   bucket_id = 'cican-artwork'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text
   and exists (
     select 1 from public.projects p
-    where p.id::text = (storage.foldername(name))[2]
+    where p.id::text = (storage.foldername(storage.objects.name))[2]
       and p.owner_id = (select auth.uid())
   )
 )
 with check (
   bucket_id = 'cican-artwork'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text
   and exists (
     select 1 from public.projects p
-    where p.id::text = (storage.foldername(name))[2]
+    where p.id::text = (storage.foldername(storage.objects.name))[2]
       and p.owner_id = (select auth.uid())
   )
 );
@@ -82,10 +82,10 @@ create policy "CICAN owners delete their private artwork"
 on storage.objects for delete to authenticated
 using (
   bucket_id = 'cican-artwork'
-  and (storage.foldername(name))[1] = (select auth.uid())::text
+  and (storage.foldername(storage.objects.name))[1] = (select auth.uid())::text
   and exists (
     select 1 from public.projects p
-    where p.id::text = (storage.foldername(name))[2]
+    where p.id::text = (storage.foldername(storage.objects.name))[2]
       and p.owner_id = (select auth.uid())
   )
 );
