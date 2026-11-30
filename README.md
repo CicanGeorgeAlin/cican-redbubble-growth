@@ -124,3 +124,26 @@ The initial tag generator is deterministic and uses only seller-provided artwork
 - JavaScript syntax parse: passed.
 - Tag helper unit checks: duplicate removal, overlength tag detection and fourteen-unique-tag handling passed.
 - Full browser interaction, mobile layout and GitHub Pages deployment: not yet verified.
+
+
+## V24 — SEO quality and stability hardening
+
+V24 improves the SEO candidate builder and validates its core rules more thoroughly.
+
+- Preserve the seller's proposed title as the main title source; add visual style only when it is not already present.
+- Build candidate tags from explicit seller priority phrases, niche, style and phrase combinations contained within separate source fields.
+- Avoid joining unrelated words from the end of one source to the beginning of another.
+- Keep generated candidates editable and do not silently force unrelated tags to reach fourteen.
+- Preserve overlength tags so the validator can correctly reject them rather than silently truncating them.
+- Save validated listing packs as distinct portfolio versions.
+
+### V24 validation results
+- JavaScript syntax parse: passed.
+- All 168 statically referenced element IDs exist in the HTML.
+- All 71 statically referenced event targets exist in the HTML.
+- No duplicate HTML IDs detected.
+- Valid 14-tag pack accepted.
+- 13-tag pack rejected.
+- Tag longer than 50 characters rejected.
+- Sample orange-cat/book-lover brief generated 14 unique candidates, all within 50 characters.
+- Live browser/mobile testing is still required; static and isolated function tests are not a substitute for real user interaction.
