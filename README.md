@@ -9,7 +9,8 @@ Research smarter. Create strategically. Grow with intention.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
 - **Saved Research:** local browser history, observation notes, evidence links, JSON export, full-workspace backup/restore and side-by-side comparison of up to four saved niche assessments.
 - **Seller Performance Tracker:** manually record listing-level views, sales, earnings and notes; link records to saved Listing Doctor drafts; filter summaries to all dates, the last 30 days or 90 days; compare totals by design identity; import/export CSV with strict date validation and exact-duplicate protection. Listing identities are preserved in CSV and full-workspace JSON backups. No Redbubble account connection or scraping.
-- **Listing Intelligence:** rank your own listings by recorded earnings, identify listings with views but no recorded sales, and compare views, sales and earnings across equal-length 30- or 90-day periods. All signals use seller-entered records.
+- **Listing Intelligence:** rank your own listings by recorded earnings, identify listings with views but no recorded sales, and compare views, sales and earnings across equal-length 30- or 90-day periods.
+- **Action Centre:** create review prompts for listings with recorded views but zero recorded sales, supported sales/earnings declines versus the previous equal-length period, and historical listings with no recent entry. Missing data is never treated as zero performance.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step, dependencies, API keys or paid services.
