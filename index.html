@@ -174,7 +174,8 @@ function renderProductCollection(){
  document.querySelectorAll("[data-vcopy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(promptForProduct(b.dataset.vcopy));b.textContent="COPIED";}catch(e){b.textContent="SELECT PROMPT";}}));
  document.querySelectorAll("[data-vfile]").forEach(input=>input.addEventListener("change",e=>{const file=e.target.files[0];if(!file)return;variantFiles[input.dataset.vfile]=file;$("vstatus-"+input.dataset.vfile).textContent=file.name+" · "+Math.round(file.size/1024)+" KB · ready for canvas preparation";$("exportProductZip").disabled=ids.some(pid=>!variantFiles[pid]);$("exportStatus").textContent=Object.keys(variantFiles).length+" of "+ids.length+" product versions added. "+(ids.every(pid=>variantFiles[pid])?"Complete three-product pack ready.":"Add all three versions to enable the complete ZIP.");}));
  $("exportProductZip").disabled=true;
- $("exportStatus").textContent="Add your generated product-specific images. You can export a partial collection or all recommended versions.";
+ exportedProductPack=false;
+ $("exportStatus").textContent="Add all three product-specific images. A complete three-product ZIP is required.";
 }
 $("downloadPromptPack").addEventListener("click",()=>{if(!selected)return;const ids=recommendedProductIds(selected.id);const txt=ids.map((id,i)=>"=== "+(i===0?"PRIMARY":"SECONDARY")+" · "+productLabel(id)+" ===\n"+promptForProduct(id)).join("\n\n");const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="CICAN-"+selected.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-product-prompts.txt";a.click();URL.revokeObjectURL(u);});
 $("copyPromptPack").addEventListener("click",async()=>{if(!selected)return;const txt=recommendedProductIds(selected.id).map(id=>"=== "+productLabel(id)+" ===\n"+promptForProduct(id)).join("\n\n");try{await navigator.clipboard.writeText(txt);$("copyPromptPack").textContent="COPIED ALL PROMPTS";}catch(e){$("copyPromptPack").textContent="USE DOWNLOAD PROMPTS";}});
@@ -201,7 +202,7 @@ async function imageToProductPng(file,id){
  return new Uint8Array(await blob.arrayBuffer());
 }
 $("exportProductZip").addEventListener("click",async()=>{
- if(!selected||!Object.keys(variantFiles).length)return;
+ if(!selected)return;const requiredIds=recommendedProductIds(selected.id);if(requiredIds.some(id=>!variantFiles[id])){$("exportStatus").textContent="Add all three recommended product images before exporting.";return;}
  const btn=$("exportProductZip");btn.disabled=true;btn.textContent="PREPARING FILES…";
  try{const files=[];for(const id of recommendedProductIds(selected.id)){const data=await imageToProductPng(variantFiles[id],id);files.push({name:selected.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"/"+id+"-"+productLabel(id).toLowerCase().replace(/[^a-z0-9]+/g,"-")+".png",data});}
   const zip=makeZip(files),url=URL.createObjectURL(zip),a=document.createElement("a");a.href=url;a.download="CICAN-"+selected.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-redbubble-product-pack.zip";a.click();URL.revokeObjectURL(url);
