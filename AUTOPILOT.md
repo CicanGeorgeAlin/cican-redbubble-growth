@@ -223,3 +223,14 @@ First implementation slice:
 5. Document exact setup steps and the credentials/approvals needed later. Do not include real secrets or connect production services yet.
 
 Phase 2 first exit checkpoint: the new app boots locally without cloud credentials, server secrets are never bundled to the browser, and migration/export preserves a V42/V49 local workspace backup without data loss.
+
+
+## Phase 2 implementation update — isolated application scaffold
+- Added a separate Next.js 16 / React 19 / TypeScript app under `app/`. The existing root `index.html` and GitHub Pages app remain untouched as the stable fallback.
+- Added a mobile-first dark CICAN GROWTH shell showing the target Discover, Create, Optimize and Grow modules. The new shell clearly states that cloud sync and storage are not connected.
+- Added a server-only environment configuration module and a credential-free `.env.example`. The Supabase service-role key is read only in a module marked `server-only`; no credentials are committed and the module is not imported by the client page.
+- Added an initial Supabase SQL migration for projects, artwork metadata and audit events, with ownership constraints and row-level security. The migration is a reviewed scaffold only and has **not** been applied to any live database.
+- Added source tests for app isolation, server-only secret boundaries, environment example hygiene and RLS/schema safeguards.
+- Added a dedicated GitHub Actions workflow to install, type-check, lint and build the new app without cloud credentials. This workflow must pass before the scaffold is considered validated.
+- No Supabase project, Cloudflare bucket, Stripe account, production secret or paid service has been provisioned.
+- Current next steps: validate CI; add a local workspace backup parser/schema adapter; then implement authentication and isolated test-user access only after a Supabase test project is approved.
