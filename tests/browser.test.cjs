@@ -43,11 +43,14 @@ test('browser workflow generates ideas, switches tabs and persists workspace dat
 });
 
 test('browser backup export and import restores the saved workspace', async () => {
-  const page = await browser.newPage();
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage();
   await page.goto(origin);
   await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
 
+  await page.locator('[data-tab="intelligence"]').click();
+  await page.locator('#exportBackup').waitFor({ state: 'visible' });
   const downloadPromise = page.waitForEvent('download');
   await page.locator('#exportBackup').click();
   const download = await downloadPromise;
@@ -66,7 +69,7 @@ test('browser backup export and import restores the saved workspace', async () =
   });
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
   assert.equal(await page.locator('#ideas .idea').count(), 30);
-  await page.close();
+  await context.close();
 });
 
 test('mobile layout keeps the workflow usable without horizontal page overflow', async () => {
