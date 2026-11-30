@@ -89,18 +89,24 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
       "insert into public.audit_events(owner_id,event_type,resource_type) values ($1,'exported','project')",
       [userA]
     );
+    await client.query('savepoint reject_spoofed_audit');
     await assert.rejects(
       client.query("insert into public.audit_events(owner_id,event_type,resource_type) values ($1,'spoofed','project')", [userB]),
       error => error.code === '42501'
     );
+    await client.query('rollback to savepoint reject_spoofed_audit');
+    await client.query('savepoint reject_audit_update');
     await assert.rejects(
       client.query("update public.audit_events set event_type = 'tampered' where owner_id = $1", [userA]),
       error => error.code === '42501'
     );
+    await client.query('rollback to savepoint reject_audit_update');
+    await client.query('savepoint reject_audit_delete');
     await assert.rejects(
       client.query('delete from public.audit_events where owner_id = $1', [userA]),
       error => error.code === '42501'
     );
+    await client.query('rollback to savepoint reject_audit_delete');
     await client.query('rollback');
 
     // The timestamp trigger overwrites caller-supplied stale timestamps.
