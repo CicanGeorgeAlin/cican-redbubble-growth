@@ -158,3 +158,13 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - GitHub Pages build and deployment for the same commit also succeeded: run **46466201286**.
 - Remaining Phase 1 work: multi-product high-resolution export/memory profiling, full multi-product ZIP UI regression, and physical Android-device testing. Headless Chromium is not a substitute for testing on the user's Pixel/Android device.
 - Do not tag the stable baseline or begin Phase 2 until the remaining Phase 1 exit checks are addressed. No cloud accounts, production credentials or billing have been provisioned.
+
+
+## Latest Phase 1 update — complete multi-product ZIP UI regression (30 November 2026)
+- Added a Playwright test that selects a real generated design, reads its recommended product collection, uploads a separate browser-generated fixture for every product, triggers the production ZIP export button and parses the downloaded archive.
+- The test validates that every recommended product has a unique PNG entry, stored ZIP method, valid local/central directory records, PNG signature and positive IHDR dimensions.
+- The first test run exposed a Node/Playwright fixture-transfer mismatch; the fixture transfer was corrected to Base64. The next run exposed an intentional production crop rejection because a square fixture was used for portrait/landscape products. The test now creates each source fixture at the exact aspect ratio specified by that product profile; production crop protection remains unchanged.
+- GitHub Actions run **46480038785** passed on commit `d43ae2439d67300df27dcff9f0baddc6f78f2c9b`: **22/22 tests passed** (7 Playwright browser tests, 10 source smoke tests, 5 ZIP/metrics tests), plus the Worker ES-module syntax check.
+- GitHub Pages deployment also succeeded: run **46480038091**.
+- This confirms the complete multi-product UI-to-ZIP workflow with small controlled fixtures. It does not yet constitute representative high-resolution memory profiling, physical Android-device testing, or production customer testing.
+- Remaining Phase 1 exit checks: profile memory with representative large source artwork, complete the physical Pixel/Android test, then tag and document the stable V42 application baseline. Do not start Phase 2 until these exit checks are resolved or explicitly recorded as user-device-only.
