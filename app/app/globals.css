@@ -16,3 +16,28 @@
 .auth-message { margin-top: 1rem; color: #ffcf8a; }
 .auth-message.success { color: #a7e8ba; }
 .auth-footnote { margin-top: 2rem; color: #888; font-size: .82rem; line-height: 1.6; }
+
+.sign-out-button{padding:9px 12px;border:1px solid #444;border-radius:8px;background:#111;color:#ddd;font-size:10px;font-weight:850;letter-spacing:.1em;cursor:pointer}
+.workspace-heading{max-width:760px;margin:clamp(42px,8vh,78px) 0 34px}
+.workspace-heading h1{font-size:clamp(44px,8vw,76px)}
+.workspace-heading h1 span{color:var(--red)}
+.workspace-heading .intro{margin:12px 0;color:var(--muted)}
+.project-panel{display:grid;grid-template-columns:1fr minmax(260px,420px);gap:22px;align-items:center;padding:22px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#191919,#101010)}
+.project-panel h2,.projects-title h2{margin:6px 0;font-size:24px;letter-spacing:-.04em}
+.project-copy{max-width:360px;color:var(--muted);font-size:12px}
+.project-form{display:grid;gap:9px}
+.project-form label{color:#aaa;font-size:10px;font-weight:850;letter-spacing:.14em}
+.project-form input{width:100%;padding:13px;border:1px solid #444;border-radius:8px;background:#080808;color:#fff;font:inherit}
+.project-form button{padding:13px;border:0;border-radius:8px;background:var(--red);color:white;font-size:11px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.workspace-message{grid-column:1/-1;margin:0;padding:10px 12px;border:1px solid #633039;border-radius:8px;color:#ffb1b5;font-size:12px}
+.workspace-message.success{border-color:#315b43;color:#b5edc7}
+.projects-section{margin-top:34px}
+.projects-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.projects-title span{color:#888;font-size:9px;font-weight:850;letter-spacing:.14em}
+.projects-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.project-card,.empty-projects{padding:19px;border:1px solid var(--line);border-radius:13px;background:#111}
+.project-card h3,.empty-projects h3{margin:15px 0 7px;font-size:19px;overflow-wrap:anywhere}
+.project-card>p:not(.eyebrow),.empty-projects p{color:var(--muted);font-size:12px}
+.project-card small{display:block;margin-top:18px;color:#777;font-size:9px;overflow-wrap:anywhere}
+@media(max-width:700px){.project-panel{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.projects-grid{grid-template-columns:1fr}.project-panel{padding:17px}}
