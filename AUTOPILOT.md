@@ -180,3 +180,12 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - Market Intelligence reset clears text inputs and restores all rating/evidence defaults.
 - Clipboard fallback now creates an in-page selectable text panel; it no longer depends on a popup window after an asynchronous clipboard failure.
 - Static integration checks repeated after these changes.
+
+
+## V27 Design Studio quality pass
+- Reduced the initial brief to idea, optional audience, style and product.
+- Moved saved research and advanced art direction fields into optional disclosure.
+- Preserved all existing field IDs and output/library actions.
+- Reset now clears all input fields, dropdowns, generated listing values and prompt output.
+- Static checks: no duplicate IDs, no unresolved static selectors, no missing button types, details tags balanced.
+- Browser/Android interaction testing remains outstanding; no claim of live model or image generation inside the website.

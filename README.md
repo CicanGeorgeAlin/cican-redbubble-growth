@@ -158,3 +158,7 @@ The primary navigation now focuses on Research → Design → Listing → Result
 
 
 V26.1 reliability refinement: Market Intelligence reset now restores every rating and evidence selector to its default, and clipboard failures open an in-page manual-copy panel instead of relying on a popup. This remains pending real browser/device testing.
+
+
+## V27 — Design Studio simplification
+Design Studio now starts with the idea, audience (optional), art style and product. Saved research, composition, palette, exact text and constraints are available under optional advanced controls. The prompt result contains the generated artwork prompt and editable listing starter fields. The reset action clears the full brief, generated fields and output. The site creates prompts, not images; artwork creation and critique happen in the connected ChatGPT conversation via copy/paste handoff.
