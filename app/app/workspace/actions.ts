@@ -5,7 +5,7 @@ import { createSupabaseServerClient } from "../../lib/supabase/server";
 
 export async function createProject(formData: FormData): Promise<void> {
   const rawName = formData.get("name");
-  const name = typeof rawName === "string" ? rawName.trim().replace(/\\s+/g, " ") : "";
+  const name = typeof rawName === "string" ? rawName.trim().replace(/\s+/g, " ") : "";
   if (name.length < 1 || name.length > 120) {
     redirect("/workspace?error=project-name");
   }
