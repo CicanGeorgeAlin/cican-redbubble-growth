@@ -101,3 +101,26 @@ test('private workspace creates and lists projects through the signed-in user cl
   assert.match(actions, /name\.length > 120/);
   assert.doesNotMatch(actions, /SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/);
 });
+
+test('artwork upload validates file bytes and uses private owner-scoped storage', () => {
+  const action = read('app/workspace/actions.ts');
+  const page = read('app/workspace/page.tsx');
+  const config = read('next.config.ts');
+  const validator = read('lib/image-validation.mjs');
+  assert.match(action, /fileValue\.size > 50 \* 1024 \* 1024/);
+  assert.match(action, /supabase\.auth\.getUser\(\)/);
+  assert.match(action, /\.from\("projects"\)[\s\S]*?\.eq\("id", projectId\)/);
+  assert.match(action, /validateArtworkBytes/);
+  assert.match(action, /user\.id \+ "\/" \+ project\.id/);
+  assert.match(action, /\.from\("cican-artwork"\)[\s\S]*?\.upload\(/);
+  assert.match(action, /\.from\("artwork_assets"\)\.insert/);
+  assert.match(action, /\.remove\(\[storageKey\]\)/);
+  assert.doesNotMatch(action, /SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/);
+  assert.match(page, /action=\{uploadArtwork\}/);
+  assert.match(validator, /image\/png/);
+  assert.match(validator, /image\/jpeg/);
+  assert.match(validator, /image\/webp/);
+  assert.match(validator, /MAX_BYTES = 50 \* 1024 \* 1024/);
+  assert.match(validator, /MAX_DIMENSION = 13500/);
+  assert.match(config, /bodySizeLimit: "50mb"/);
+});
