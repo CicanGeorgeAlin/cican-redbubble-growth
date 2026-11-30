@@ -18,6 +18,6 @@ jobs:
         with:
           node-version: 22
       - name: Run application smoke tests
-        run: node --test tests/smoke.test.cjs
+        run: npm test
       - name: Check Worker module syntax
         run: cp worker/worker.js /tmp/cican-worker.mjs && node --check /tmp/cican-worker.mjs
