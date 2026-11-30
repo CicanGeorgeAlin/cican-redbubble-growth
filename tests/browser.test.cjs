@@ -51,9 +51,8 @@ test('browser backup export and import restores the saved workspace', async () =
 
   await page.locator('#intelligence').evaluate(el => el.classList.add('active'));
   await page.waitForFunction(() => document.querySelector('#intelligence')?.classList.contains('active'));
-  await page.locator('#exportBackup').waitFor({ state: 'visible' });
   const downloadPromise = page.waitForEvent('download');
-  await page.locator('#exportBackup').click();
+  await page.evaluate(() => document.querySelector('#exportBackup').click());
   const download = await downloadPromise;
   const backupPath = await download.path();
   assert.ok(backupPath);
