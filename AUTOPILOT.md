@@ -270,3 +270,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - CI for the new helper/component changes is running. Do not mark the change validated until the dedicated app workflow (type-check/lint/build) and root regression tests complete successfully.
 - Corrected the earlier count: the backup adapter has five tests; the new migration review helper adds four tests.
 - Next: verify both workflows; then plan the Supabase test project only with explicit user approval. The current schema still needs a deeper security review before production use, including policy/privilege checks and storage-bucket rules.
+
+
+## Phase 2 — browser acceptance test and lint correction
+- Added a dedicated Playwright/Chromium test script for the production Next.js workspace transfer page. It exercises backup review, discard without replacement, explicit confirmation, and a versioned export download.
+- Added the browser test to the SaaS foundation workflow after type-check, lint and production build. It starts the production server and tests it in headless Chromium; this is CI browser coverage, not physical-device acceptance.
+- The first run (**46519691451**) passed TypeScript checking but failed ESLint because the Node test script uses CommonJS `require` while the application TypeScript rules disallow it. The browser test and build steps were skipped after lint failed; root regression run **46519691444** succeeded.
+- Corrected the lint configuration with a narrowly scoped exception for `tests/**/*.cjs` only. Application source lint rules remain unchanged. The rerun must pass the full build and Chromium test before browser coverage is considered validated.
+- Latest code fix commit: `3996bd65f30cba0c5f377dddc15a9ca7625ba29f`.
