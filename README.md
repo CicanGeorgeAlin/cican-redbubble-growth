@@ -3,6 +3,14 @@
 **Discover. Create. Learn.**  
 A mobile-first, browser-only Redbubble research and creative production workspace.
 
+## V36 Design Intelligence
+
+- Adds an Intelligence workspace with an explainable priority ranking based on the seller's recorded research, saved listing-pack readiness and linked performance records.
+- Recommends a next action and opens the relevant design.
+- Flags repeated subject/tag words within the current batch as a repetition-review signal, not proof of marketplace saturation.
+- Allows performance records to be linked to a specific design and product type, then summarises recorded product-level views, sales and earnings.
+- Shows what is known, inferred and unavailable. It does not claim live Redbubble sales, search volume, competitor data or automatic seller-account access.
+
 ## V35 workflow
 
 1. **Guided next action:** A production cockpit tells the seller the next useful step based on the saved workspace state.
