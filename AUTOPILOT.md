@@ -155,3 +155,12 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - Isolated validator tests: valid 14-tag pack accepted; 13-tag pack rejected; 51-character tag rejected.
 - Sample brief test: 14 unique candidate tags generated, all within 50 characters.
 - Browser/device interaction testing still required.
+
+
+## V25 quality pass — Market Intelligence
+- Simplified the first screen to one clear starting action and optional advanced controls.
+- Moved six guided routes behind an expandable section.
+- Made the score result visible (the previous result container was hidden without its `show` class).
+- Added a direct handoff from saved opportunities to Design Studio.
+- Preserve the evidence distinction: public signals and seller observations are not competitor sales data.
+- Required next validation: live browser/mobile interactions for external search links, scoring, save/reload, export, and handoff.
