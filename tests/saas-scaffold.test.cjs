@@ -9,8 +9,7 @@ const read = file => fs.readFileSync(path.join(appRoot, file), 'utf8');
 test('SaaS foundation is isolated from the GitHub Pages root app', () => {
   assert.ok(fs.existsSync(path.join(appRoot, 'package.json')));
   assert.ok(fs.existsSync(path.join(appRoot, 'app/page.tsx')));
-  const rootWorkflow = fs.readFileSync(path.join(__dirname, '..', '.github/workflows/pages.yml'), 'utf8');
-  assert.match(rootWorkflow, /index\.html|\./);
+  assert.ok(fs.existsSync(path.join(__dirname, '..', 'index.html')));
 });
 
 test('server secrets are protected by a server-only module boundary', () => {
