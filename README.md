@@ -96,3 +96,11 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - Redbubble recommends checking every product preview and disabling products that do not look right. A larger product range is not a reason to compromise artwork or enable every product automatically.
 - Product count is not a permanent rule: future design batches should use the number of genuinely strong fits for that artwork.
 - Workspace and backup exports use version 41.
+
+
+## V42 — Faster, lower-memory product ZIP export
+
+- Replaces byte-by-byte CRC bit loops with a precomputed CRC32 lookup table.
+- Builds ZIP entries from small headers plus original byte buffers instead of spreading every image byte into large JavaScript arrays. This reduces temporary memory use and export overhead for multi-product, high-resolution artwork packs.
+- Preserves the existing ZIP format, per-product canvas sizing, transparent contain/full-bleed cover behaviour, crop protection and complete-collection gate.
+- No change to Redbubble publishing: upload and final product-template inspection remain manual.
