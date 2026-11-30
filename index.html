@@ -74,14 +74,14 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <section id="learn" class="view">
 <div class="panel"><div class="eyebrow">PERFORMANCE LEARNING LOOP</div><h2>What actually gets attention?</h2><p class="muted">Record your own listing results after publishing. This turns your real shop data into tomorrow's better decisions. No Redbubble account connection is used.</p>
 <form id="performanceForm"><div class="formgrid">
-<div><label for="perfName">Design name</label><input id="perfName" required placeholder="e.g. Happy Fox"></div>
+<div><label for="perfName">Design name</label><input id="perfName" required placeholder="e.g. Happy Fox"></div><div><label for="perfDesignId">Link to a CICAN design (recommended)</label><select id="perfDesignId"><option value="">Not linked / enter name only</option></select></div><div><label for="perfProduct">Product type (optional)</label><select id="perfProduct"><option value="">Not specified</option><option>Sticker</option><option>T-shirt</option><option>Phone case</option><option>Mug</option><option>Art print</option><option>Greeting card</option><option>Tote bag</option><option>Journal</option><option>Magnet</option><option>Postcard</option><option>Coaster</option></select></div>
 <div><label for="perfDate">Observation date</label><input id="perfDate" type="date" required></div>
 <div><label for="perfViews">Views</label><input id="perfViews" type="number" min="0" value="0" required></div>
 <div><label for="perfSales">Sales</label><input id="perfSales" type="number" min="0" value="0" required></div>
 <div><label for="perfEarnings">Earnings (€)</label><input id="perfEarnings" type="number" min="0" step=".01" value="0" required></div>
 <div><label for="perfFaves">Favourites (optional)</label><input id="perfFaves" type="number" min="0" value="0"></div>
 </div><div style="margin-top:10px"><label for="perfNotes">Notes / what you learned</label><textarea id="perfNotes" placeholder="Which product performed? What keywords or audience seemed relevant?"></textarea></div><button class="btn red" style="margin-top:12px" type="submit">SAVE PERFORMANCE RECORD</button></form></div>
-<div class="panel"><div class="spread"><h2>Your recorded results</h2><button class="btn" id="exportAll">EXPORT WORKSPACE JSON</button></div><div class="kpi" style="margin:12px 0"><div><b id="totalViews">0</b><span>Total views</span></div><div><b id="totalSales">0</b><span>Total sales</span></div><div><b id="totalEarn">€0.00</b><span>Total earnings</span></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Design</th><th>Views</th><th>Sales</th><th>Earnings</th></tr></thead><tbody id="records"><tr><td colspan="5" class="muted">No performance records yet.</td></tr></tbody></table></div></div>
+<div class="panel"><div class="spread"><h2>Your recorded results</h2><button class="btn" id="exportAll">EXPORT WORKSPACE JSON</button></div><div class="kpi" style="margin:12px 0"><div><b id="totalViews">0</b><span>Total views</span></div><div><b id="totalSales">0</b><span>Total sales</span></div><div><b id="totalEarn">€0.00</b><span>Total earnings</span></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Design</th><th>Views</th><th>Sales</th><th>Earnings</th><th>Product</th></tr></thead><tbody id="records"><tr><td colspan="5" class="muted">No performance records yet.</td></tr></tbody></table></div></div>
 <div class="panel"><h2>Recent performance windows</h2><p class="muted">Compares manually entered observations dated within each period. These are your records, not marketplace-wide benchmarks.</p><div class="periods"><div class="period"><b id="period7">0</b><span>Views · last 7 days</span><p class="tiny" id="sales7">0 sales</p></div><div class="period"><b id="period14">0</b><span>Views · last 14 days</span><p class="tiny" id="sales14">0 sales</p></div><div class="period"><b id="period30">0</b><span>Views · last 30 days</span><p class="tiny" id="sales30">0 sales</p></div></div></div>\n<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
 </section>
 <section id="intelligence" class="view">
@@ -110,7 +110,7 @@ function persist(){localStorage.setItem("cican29_ideas",JSON.stringify(ideas));l
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name))}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{switchTab(b.dataset.tab);if(b.dataset.tab==="intelligence")renderIntelligence();}));
 function calcScore(){const weights=[.25,.25,.20,.15,.15],ids=["scoreDemand","scoreBuyer","scoreCompetition","scoreTiming","scoreCreative"];const vals=ids.map(id=>Math.max(1,Math.min(5,+$(id).value||1)));return Math.round(vals.reduce((a,v,i)=>a+v*20*weights[i],0))}
-function makeIdeas(){ideas=[];lanes.forEach((lane,li)=>lane.ideas.forEach((x,i)=>ideas.push({id:"d"+li+"-"+i,lane:lane.n,title:x[0],desc:x[1],main:x[2],seed:x[3],status:"Unverified hypothesis"})));persist();renderIdeas();refreshNextAction();if($("intelligence"))renderIntelligence()}
+function makeIdeas(){ideas=[];lanes.forEach((lane,li)=>lane.ideas.forEach((x,i)=>ideas.push({id:"d"+li+"-"+i,lane:lane.n,title:x[0],desc:x[1],main:x[2],seed:x[3],status:"Unverified hypothesis"})));persist();renderIdeas();populatePerformanceDesigns();refreshNextAction();if($("intelligence"))renderIntelligence()}
 const productRecommendations={
 "d0-0":{primary:"sticker",secondary:["tote","phone"],reason:"A fox character has a strong standalone silhouette for a die-cut sticker. A tote or case can carry a larger woodland illustration."},
 "d0-1":{primary:"sticker",secondary:["mug","print"],reason:"A small sleepy-cat character reads immediately as a sticker; a cozy mug and square print suit the bookish scene."},
@@ -257,6 +257,8 @@ $("pack").style.display="block";switchTab("create");
 
 /* V35: guided production cockpit and honest completion gates */
 let exportedProductPack=false;
+function populatePerformanceDesigns(){const el=$("perfDesignId");if(!el)return;const keep=el.value;el.innerHTML='<option value="">Not linked / enter name only</option>'+ideas.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join("");el.value=keep;}
+$("perfDesignId").addEventListener("change",()=>{const idea=ideas.find(x=>x.id===$("perfDesignId").value);if(idea)$("perfName").value=idea.title;});
 function refreshNextAction(){
  const host=$("nextAction");if(!host)return;
  const total=ideas.length,checked=ideas.filter(x=>x.research&&x.research.source&&x.research.note).length;
@@ -281,7 +283,7 @@ function intelOverlap(a,b){
 }
 function intelPerfFor(idea){
  const key=String(idea.title||"").trim().toLowerCase();
- return performance.filter(p=>String(p.designId||p.name||"").trim().toLowerCase()===String(idea.id||"").toLowerCase()||String(p.name||"").trim().toLowerCase()===key);
+ return performance.filter(p=>(p.designId&&p.designId===idea.id)||(!p.designId&&String(p.name||"").trim().toLowerCase()===key));
 }
 function intelMetrics(idea){
  const perf=intelPerfFor(idea),views=perf.reduce((n,p)=>n+(+p.views||0),0),sales=perf.reduce((n,p)=>n+(+p.sales||0),0),faves=perf.reduce((n,p)=>n+(+p.favourites||0),0);
@@ -327,9 +329,9 @@ $("exportIdeas").addEventListener("click",()=>download("cican-growth-30-ideas.js
 $("exportAll").addEventListener("click",()=>download("cican-growth-workspace.json",{version:34,ideas,prepared:[...prepared],saved,performance}));
 $("exportBackup").addEventListener("click",()=>download("cican-growth-backup.json",{version:34,ideas,prepared:[...prepared],saved,performance}));
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.ideas)||!Array.isArray(x.saved)||!Array.isArray(x.performance))throw Error("Invalid backup");ideas=x.ideas;prepared=new Set(x.prepared||[]);saved=x.saved;performance=x.performance;persist();renderIdeas();refreshCounts();renderPerformance();alert("Backup restored.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
-$("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
-function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
-read();if(ideas.length)renderIdeas();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();
+$("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,designId:$("perfDesignId").value,product:$("perfProduct").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
+function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td><td>'+esc(x.product||"—")+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
+read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();
 
 /* V31: buyer intent, quality gate, promotion and period analysis */
 function buildKeywordAngles(subject,product){
