@@ -128,6 +128,6 @@ test('artwork upload validates file bytes and uses private owner-scoped storage'
 
 test('storage object paths must also belong to a real project owned by the session', () => {
   const sql = read('supabase/migrations/0002_private_artwork_storage.sql');
-  assert.equal((sql.match(/p\.id::text = \(storage\.foldername\(storage\.objects\.name\)\)\[2\]/g) || []).length, 5);
-  assert.equal((sql.match(/p\.owner_id = \(select auth\.uid\(\)\)/g) || []).length, 5);
+  assert.equal(sql.split('p.id::text = (storage.foldername(storage.objects.name))[2]').length - 1, 5);
+  assert.equal(sql.split('p.owner_id = (select auth.uid())').length - 1, 5);
 });
