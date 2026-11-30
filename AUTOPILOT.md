@@ -21,6 +21,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V7 recovery branch: `v7-baseline-2026-11-30`
 - V8 recovery branch: `v8-baseline-2026-11-30`
 - V9 recovery branch: `v9-baseline-2026-11-30`
+- V10 recovery branch: `v10-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -68,9 +69,12 @@ Listing Intelligence aggregates seller-entered performance by listing identity (
 ## Current V9 feature
 Action Centre groups records by stable listing identity (or normalized name for older unlinked entries) and creates three transparent review queues: listings with views but zero recorded sales in the selected current period; listings whose recorded sales and/or earnings are lower than the previous equal-length period, only when both periods have entries and the previous metric is above zero; and historical listings with no record in the selected current period. The last category is labelled as a data gap, never as zero sales. All queues can be searched and use seller-entered records only. They are review prompts, not diagnoses or forecasts.
 
+## Current V10 feature
+Performance Trends provides a 12-period rolling weekly view for all listings or one selected listing. Sellers can switch between recorded views, sales and earnings, and inspect exact weekly totals and entry counts. The chart distinguishes a week with no saved record from a week with a recorded zero. It uses only local seller-entered records and updates after performance records are saved, deleted, imported or restored. It is descriptive history, not a forecast.
+
 ## Next milestones
-1. Add clearer per-listing time-series visualisations and configurable review thresholds.
-2. Improve the seller onboarding and first-run sample workflow.
+1. Improve seller onboarding and the first-run experience, with optional clearly labelled sample data.
+2. Add configurable review thresholds without presenting them as marketplace benchmarks.
 3. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
 ## Deployment
