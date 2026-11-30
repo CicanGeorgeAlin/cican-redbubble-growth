@@ -235,3 +235,64 @@ test('complete multi-product UI workflow exports every recommended PNG in one va
   assert.ok(dimensions.every(([w, h]) => w > 0 && h > 0), 'every exported PNG should have valid dimensions');
   await context.close();
 });
+
+test('representative large-image multi-product export completes sequentially and reports output sizes', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const result = await page.evaluate(async () => {
+    const sourceCanvas = document.createElement('canvas');
+    sourceCanvas.width = 900; sourceCanvas.height = 1200;
+    const sourceContext = sourceCanvas.getContext('2d');
+    sourceContext.fillStyle = '#17212b';
+    sourceContext.fillRect(0, 0, 900, 1200);
+    sourceContext.fillStyle = '#f2b84b';
+    sourceContext.beginPath();
+    sourceContext.arc(450, 600, 260, 0, Math.PI * 2);
+    sourceContext.fill();
+    const sourceBlob = await new Promise(resolve => sourceCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([sourceBlob], 'large-source-fixture.png', { type: 'image/png' });
+    const ids = ['graphic-tee', 'sticker', 'tote'];
+    const outputs = [];
+    const started = performance.now();
+    const heapBefore = performance.memory?.usedJSHeapSize ?? null;
+    for (const id of ids) {
+      const productStarted = performance.now();
+      const png = await imageToProductPng(file, id);
+      outputs.push({
+        id,
+        bytes: png.byteLength,
+        elapsedMs: Math.round(performance.now() - productStarted),
+        dimensions: productProfiles[id].dims
+      });
+      // Keep each completed PNG, matching the current production ZIP assembly path.
+      outputs[outputs.length - 1].data = png;
+    }
+    const zipStarted = performance.now();
+    const zip = makeZip(outputs.map(item => ({
+      name: item.id + '.png',
+      data: item.data
+    })));
+    const zipBytes = zip.size;
+    const zipElapsedMs = Math.round(performance.now() - zipStarted);
+    const heapAfter = performance.memory?.usedJSHeapSize ?? null;
+    return {
+      products: outputs.map(({ id, bytes, elapsedMs, dimensions }) => ({ id, bytes, elapsedMs, dimensions })),
+      zipBytes,
+      zipElapsedMs,
+      totalElapsedMs: Math.round(performance.now() - started),
+      jsHeapBefore: heapBefore,
+      jsHeapAfter: heapAfter,
+      canvasMemoryIncludedInHeap: false
+    };
+  });
+  assert.equal(result.products.length, 3);
+  assert.ok(result.products.every(item => item.bytes > 1000), 'each product should produce a non-empty PNG');
+  assert.ok(result.zipBytes > result.products.reduce((sum, item) => sum + item.bytes, 0));
+  assert.deepEqual(result.products.map(item => item.dimensions), [
+    '3873 × 4814 px', '2800 × 2800 px', '2400 × 3200 px'
+  ]);
+  assert.equal(result.canvasMemoryIncludedInHeap, false);
+  console.log('HIGH_RES_EXPORT_DIAGNOSTIC ' + JSON.stringify(result));
+  await page.close();
+});
+
