@@ -239,3 +239,7 @@ The corrected root checks passed (run `46520556965`) and the Pages deployment pa
 
 ### SQL migration syntax review — 30 November 2026
 A manual source review found and corrected an invalid single-dollar quote delimiter around the timestamp trigger function; PostgreSQL requires a valid dollar-quoted body such as `$$ ... $$`. The migration now uses `$$`, and a regression assertion checks both delimiters. The correction is committed as `b4ae4d03b36eb0afe40c76a5b521340d48c14cfe`, with the assertion correction in `61ac5477b8cd94de8a4d7d59d3f4d03760e96a5e`. CI is pending; no claim of PostgreSQL execution is made. The migration remains unapplied.
+
+
+### Supabase credential boundary
+Normal server configuration now contains only the Supabase URL and anon/publishable key. The service-role secret has a separate server-only accessor for explicitly privileged administrative work; it is never returned as part of ordinary user-scoped configuration. Regression tests guard this separation. No Supabase connection is active.
