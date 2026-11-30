@@ -22,7 +22,10 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 /* V31 research, quality and conversion tools */
 .researchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.keyword{background:#101010;border:1px solid #383838;border-radius:10px;padding:10px;margin:7px 0}.keyword b{display:block;color:#ff9aa1;font-size:10px;letter-spacing:.1em;margin-bottom:4px}.previewbox{background:#080808;border:1px dashed #555;border-radius:12px;min-height:180px;display:grid;place-items:center;padding:12px;overflow:hidden}.previewbox img{max-width:100%;max-height:360px;object-fit:contain}.previewbox.small img{max-width:110px;max-height:110px}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checkitem{background:#101010;border:1px solid #333;border-radius:9px;padding:9px;font-size:12px}.checkitem input{width:auto;margin-right:7px}.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.period{background:#101010;border:1px solid #333;border-radius:10px;padding:12px}.period b{display:block;font-size:20px}.period span{font-size:10px;color:#aaa}
 @media(max-width:520px){.researchgrid,.checklist{grid-template-columns:1fr}.period{padding:8px}.period b{font-size:17px}}
-.recommend{border:1px solid #553138;background:#1a1012;border-radius:10px;padding:9px;margin:9px 0}.recommend b{display:block;color:#ff9aa1;font-size:11px}.recommend span{display:block;color:#eee;font-size:11px;margin-top:3px}.recommend small{display:block;color:#aaa;font-size:10px;margin-top:4px}</style></head>
+.recommend{border:1px solid #553138;background:#1a1012;border-radius:10px;padding:9px;margin:9px 0}.recommend b{display:block;color:#ff9aa1;font-size:11px}.recommend span{display:block;color:#eee;font-size:11px;margin-top:3px}.recommend small{display:block;color:#aaa;font-size:10px;margin-top:4px}
+/* V36 Design Intelligence */
+.intelrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #333}.intelrow:last-child{border-bottom:0}.intelrow b{display:block}.intelmeta{font-size:11px;color:#aaa;margin-top:4px}.intelbadge{display:inline-block;border:1px solid #555;border-radius:99px;padding:3px 8px;font-size:10px;color:#ddd;white-space:nowrap}.intelgood{border-color:#376b4a;color:#9be0b2}.intelwarn{border-color:#735b32;color:#e8c98c}.intelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intelcard{background:#101010;border:1px solid #333;border-radius:11px;padding:12px}.intelcard h3{font-size:13px;margin:0 0 5px}.intelcard p{font-size:11px;color:#aaa;margin:0}@media(max-width:520px){.intelgrid{grid-template-columns:1fr}}
+</style></head>
 <body><main>
 <header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V34</div></header>
 <section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Learn.</h1><p>Find promising buyer interests, turn them into original artwork concepts, prepare complete listings and learn from your own results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
@@ -30,6 +33,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <button class="tab" data-tab="discover" aria-selected="true">01 DISCOVER<small>Find opportunities</small></button>
 <button class="tab" data-tab="create" aria-selected="false">02 CREATE<small>Build listing packs</small></button>
 <button class="tab" data-tab="learn" aria-selected="false">03 LEARN<small>Track results</small></button>
+<button class="tab" data-tab="intelligence" aria-selected="false">04 INTELLIGENCE<small>Decide what next</small></button>
 </nav>
 <section id="discover" class="view active">
 <div class="panel" id="nextAction"><div class="eyebrow">YOUR NEXT BEST ACTION</div><h2>Start today's production batch</h2><p class="muted">CICAN will guide you through the next decision, one step at a time.</p><button class="btn red" id="nextActionButton">GENERATE 30 IDEAS</button></div>
@@ -80,6 +84,14 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div class="panel"><div class="spread"><h2>Your recorded results</h2><button class="btn" id="exportAll">EXPORT WORKSPACE JSON</button></div><div class="kpi" style="margin:12px 0"><div><b id="totalViews">0</b><span>Total views</span></div><div><b id="totalSales">0</b><span>Total sales</span></div><div><b id="totalEarn">€0.00</b><span>Total earnings</span></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Design</th><th>Views</th><th>Sales</th><th>Earnings</th></tr></thead><tbody id="records"><tr><td colspan="5" class="muted">No performance records yet.</td></tr></tbody></table></div></div>
 <div class="panel"><h2>Recent performance windows</h2><p class="muted">Compares manually entered observations dated within each period. These are your records, not marketplace-wide benchmarks.</p><div class="periods"><div class="period"><b id="period7">0</b><span>Views · last 7 days</span><p class="tiny" id="sales7">0 sales</p></div><div class="period"><b id="period14">0</b><span>Views · last 14 days</span><p class="tiny" id="sales14">0 sales</p></div><div class="period"><b id="period30">0</b><span>Views · last 30 days</span><p class="tiny" id="sales30">0 sales</p></div></div></div>\n<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
 </section>
+<section id="intelligence" class="view">
+<div class="panel"><div class="eyebrow">CICAN DESIGN INTELLIGENCE</div><h2>Make the next decision smarter</h2><p class="muted">CICAN analyses your saved research, listing packs and manually recorded shop results. It separates evidence from creative hypotheses and explains why it recommends each next step.</p><div class="note"><b>Honest data rule:</b> This engine uses only information in your workspace. It does not have live Redbubble sales data, external search-volume data or access to your seller account. Recommendations become more reliable as you record real observations.</div></div>
+<div class="kpi" id="intelKpis"><div><b id="intelEvidence">0</b><span>Evidence-backed designs</span></div><div><b id="intelPacks">0</b><span>Saved listing packs</span></div><div><b id="intelSales">0</b><span>Recorded sales</span></div></div>
+<div class="panel"><div class="spread"><div><h2>What should we do next?</h2><p class="muted">The engine ranks the designs already in your current batch. It does not claim these are market-wide winners.</p></div><button class="btn" id="refreshIntel" type="button">RECALCULATE</button></div><div id="intelDecision"></div></div>
+<div class="panel"><h2>Opportunity ranking</h2><p class="muted">Priority combines your recorded research score, product readiness and any linked performance observations. Missing evidence is shown as unknown, not treated as zero demand.</p><div id="intelRanking"></div></div>
+<div class="panel"><h2>Patterns and repetition watch</h2><div id="intelPatterns"></div></div>
+<div class="panel"><h2>What the engine knows — and doesn't know</h2><div id="intelConfidence"></div></div>
+</section>
 <footer>CICAN GROWTH · Evidence first · Original work only · No automated uploads or unauthorised scraping</footer>
 </main>
 <script>
@@ -96,9 +108,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function read(){try{ideas=JSON.parse(localStorage.getItem("cican29_ideas")||"[]");prepared=new Set(JSON.parse(localStorage.getItem("cican29_prepared")||"[]"));saved=JSON.parse(localStorage.getItem("cican29_saved")||"[]");performance=JSON.parse(localStorage.getItem("cican29_performance")||"[]")}catch(e){ideas=[];prepared=new Set();saved=[];performance=[]}}
 function persist(){localStorage.setItem("cican29_ideas",JSON.stringify(ideas));localStorage.setItem("cican29_prepared",JSON.stringify([...prepared]));localStorage.setItem("cican29_saved",JSON.stringify(saved));localStorage.setItem("cican29_performance",JSON.stringify(performance))}
 function switchTab(name){document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===name)));document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===name))}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{switchTab(b.dataset.tab);if(b.dataset.tab==="intelligence")renderIntelligence();}));
 function calcScore(){const weights=[.25,.25,.20,.15,.15],ids=["scoreDemand","scoreBuyer","scoreCompetition","scoreTiming","scoreCreative"];const vals=ids.map(id=>Math.max(1,Math.min(5,+$(id).value||1)));return Math.round(vals.reduce((a,v,i)=>a+v*20*weights[i],0))}
-function makeIdeas(){ideas=[];lanes.forEach((lane,li)=>lane.ideas.forEach((x,i)=>ideas.push({id:"d"+li+"-"+i,lane:lane.n,title:x[0],desc:x[1],main:x[2],seed:x[3],status:"Unverified hypothesis"})));persist();renderIdeas();refreshNextAction()}
+function makeIdeas(){ideas=[];lanes.forEach((lane,li)=>lane.ideas.forEach((x,i)=>ideas.push({id:"d"+li+"-"+i,lane:lane.n,title:x[0],desc:x[1],main:x[2],seed:x[3],status:"Unverified hypothesis"})));persist();renderIdeas();refreshNextAction();if($("intelligence"))renderIntelligence()}
 const productRecommendations={
 "d0-0":{primary:"sticker",secondary:["tote","phone"],reason:"A fox character has a strong standalone silhouette for a die-cut sticker. A tote or case can carry a larger woodland illustration."},
 "d0-1":{primary:"sticker",secondary:["mug","print"],reason:"A small sleepy-cat character reads immediately as a sticker; a cozy mug and square print suit the bookish scene."},
@@ -258,10 +270,56 @@ function refreshNextAction(){
  $("nextActionButton").addEventListener("click",action);
 }
 
+
+/* V36: explainable, evidence-aware design intelligence */
+function intelTokens(value){
+ return String(value||"").toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>3&&!["original","design","gift","idea","illustration","artwork","cute","unique","lover","club","daily","product"].includes(w));
+}
+function intelOverlap(a,b){
+ const A=new Set(intelTokens(a)),B=new Set(intelTokens(b));if(!A.size||!B.size)return 0;
+ let n=0;A.forEach(x=>{if(B.has(x))n++});return n/Math.max(1,Math.min(A.size,B.size));
+}
+function intelPerfFor(idea){
+ const key=String(idea.title||"").trim().toLowerCase();
+ return performance.filter(p=>String(p.designId||p.name||"").trim().toLowerCase()===String(idea.id||"").toLowerCase()||String(p.name||"").trim().toLowerCase()===key);
+}
+function intelMetrics(idea){
+ const perf=intelPerfFor(idea),views=perf.reduce((n,p)=>n+(+p.views||0),0),sales=perf.reduce((n,p)=>n+(+p.sales||0),0),faves=perf.reduce((n,p)=>n+(+p.favourites||0),0);
+ const verified=!!(idea.research&&idea.research.source&&idea.research.note),research=verified?Math.max(0,Math.min(100,+idea.research.score||0)):null;
+ const readiness=saved.some(x=>x.id===idea.id)?1:0;
+ const conversion=views>0?sales/views*100:null;
+ const performanceSignal=perf.length?Math.min(100,Math.round((sales*20)+(faves*3)+(views>0?Math.min(20,views/10):0))):null;
+ const base=research===null?null:research*.65+readiness*10+(performanceSignal===null?0:performanceSignal*.25);
+ return {perf,views,sales,faves,research,verified,readiness,conversion,performanceSignal,priority:base===null?null:Math.round(Math.min(100,base))};
+}
+function renderIntelligence(){
+ const host=$("intelDecision");if(!host)return;
+ const total=ideas.length,metrics=ideas.map(idea=>({idea,m:intelMetrics(idea)}));
+ const evidence=metrics.filter(x=>x.m.verified).length,packCount=saved.length,totalSales=performance.reduce((n,p)=>n+(+p.sales||0),0);
+ $("intelEvidence").textContent=evidence+"/"+total;$("intelPacks").textContent=packCount;$("intelSales").textContent=totalSales;
+ const ranked=metrics.slice().sort((a,b)=>(b.m.priority??-1)-(a.m.priority??-1));
+ const ready=ranked.find(x=>x.m.verified&&!x.m.readiness);
+ const measured=ranked.find(x=>x.m.sales>0);
+ let headline="Start with evidence, not guesses.",reason="No designs have source-backed research yet. Open a concept, inspect the marketplace and record the source and what you observed.",target=ideas.find(x=>!x.research)||ideas[0];
+ if(measured){headline="Study your recorded winner: "+measured.idea.title;reason="This design has "+measured.m.sales+" recorded sales from "+measured.m.views+" views. Compare its audience, subject and product before creating a related design.";target=measured.idea;}
+ else if(ready){headline="Research next: "+ready.idea.title;reason="It has a saved evidence assessment and is not yet a saved listing pack. Review the product plan and decide whether the evidence justifies production.";target=ready.idea;}
+ else if(evidence){headline="Improve the strongest evidence-backed concept.";reason="Your researched concepts are already represented in saved packs. Review the ranking and add real listing performance as it becomes available.";target=ranked.find(x=>x.m.verified)?.idea||ideas[0];}
+ host.innerHTML='<div class="intelrow"><div><b>'+esc(headline)+'</b><div class="intelmeta">'+esc(reason)+'</div></div><button class="btn red" id="intelOpenTarget" type="button">OPEN DESIGN</button></div>';
+ $("intelOpenTarget").addEventListener("click",()=>{if(target)openIdea(target.id);});
+ $("intelRanking").innerHTML=ranked.length?ranked.map((x,i)=>'<div class="intelrow"><div><b>'+(i+1)+'. '+esc(x.idea.title)+'</b><div class="intelmeta">'+esc(x.idea.lane)+' · '+(x.m.verified?'Research '+x.m.research+'/100':'Research not verified')+' · '+(x.m.readiness?'Listing pack saved':'No saved pack')+' · '+(x.m.perf.length?x.m.views+' views / '+x.m.sales+' sales':'No linked performance data')+'</div></div><span class="intelbadge '+(x.m.priority===null?'intelwarn':'intelgood')+'">'+(x.m.priority===null?'UNRANKED':x.m.priority+'/100 priority')+'</span></div>').join(""):'<p class="muted">Generate a design batch to begin analysis.</p>';
+ const words={};metrics.forEach(x=>intelTokens(x.idea.title+" "+x.idea.main+" "+x.idea.seed).forEach(w=>words[w]=(words[w]||0)+1));
+ const repeated=Object.entries(words).filter(x=>x[1]>2).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ const laneCounts={};ideas.forEach(x=>laneCounts[x.lane]=(laneCounts[x.lane]||0)+1);
+ const laneHtml=Object.entries(laneCounts).map(([k,v])=>'<div class="intelcard"><h3>'+esc(k)+'</h3><p>'+v+' concepts in current batch</p></div>').join("");
+ $("intelPatterns").innerHTML='<div class="intelgrid">'+laneHtml+'</div><p class="tiny" style="margin-top:12px">'+(repeated.length?'Repeated theme words across the batch: '+repeated.map(x=>esc(x[0])+' ('+x[1]+')').join(', ')+'. Treat these as repetition signals to review, not proof of market saturation.':'No repeated theme words detected by this simple title/tag scan.')+'</p>';
+ $("intelConfidence").innerHTML='<div class="intelgrid"><div class="intelcard"><h3>Known from your workspace</h3><p>Saved research scores, source URLs, observation notes, saved listing packs, and performance records you enter.</p></div><div class="intelcard"><h3>Inferred by CICAN</h3><p>Relative priority, repeated theme words, and next-step suggestions. These are decision aids, not verified market facts.</p></div><div class="intelcard"><h3>Not available automatically</h3><p>Live Redbubble search volume, competitor sales, account analytics, real-time bestseller data or guaranteed future sales.</p></div><div class="intelcard"><h3>How confidence improves</h3><p>Link performance records to the correct design and product, record observations consistently, and compare results over time.</p></div></div>';
+}
+$("refreshIntel").addEventListener("click",renderIntelligence);
+
 function refreshCounts(){$("preparedCount").textContent=prepared.size;$("savedCount").textContent=saved.length;$("remainingCount").textContent=Math.max(0,30-prepared.size);$("progressText").textContent=prepared.size+" of 30 concepts marked prepared. Aim for original, checked and finished artwork—not just generated prompts."}
 $("generate").addEventListener("click",()=>{makeIdeas();$("count").textContent="30 generated · all require evidence checks"});
-$("saveResearch").addEventListener("click",()=>{if(!selected)return;if(!$("researchSource").value.trim()||!$("researchNote").value.trim()){alert("Add the source URL you checked and a short note describing what you actually observed. Unverified guesses are not research evidence.");return;}const values=["scoreDemand","scoreBuyer","scoreCompetition","scoreTiming","scoreCreative"].map(id=>Math.max(1,Math.min(5,+$(id).value||1)));selected.research={values,score:calcScore(),source:$("researchSource").value,note:$("researchNote").value,date:new Date().toISOString()};persist();$("scoreResult").textContent="Saved evidence assessment: "+selected.research.score+"/100";renderIdeas();refreshNextAction();});
-$("saveDesign").addEventListener("click",()=>{if(!selected)return;const obj={id:selected.id,title:selected.title,productType:$("productType").value,productSpec:$("productSpec").textContent,prompt:$("artPrompt").textContent,productTitle:$("productTitle").textContent,mainTag:$("mainTag").textContent,tags:$("otherTags").textContent,description:$("description").textContent,created:new Date().toISOString()};saved=saved.filter(x=>x.id!==obj.id);saved.push(obj);persist();refreshCounts();alert("Listing pack saved on this device.")});
+$("saveResearch").addEventListener("click",()=>{if(!selected)return;if(!$("researchSource").value.trim()||!$("researchNote").value.trim()){alert("Add the source URL you checked and a short note describing what you actually observed. Unverified guesses are not research evidence.");return;}const values=["scoreDemand","scoreBuyer","scoreCompetition","scoreTiming","scoreCreative"].map(id=>Math.max(1,Math.min(5,+$(id).value||1)));selected.research={values,score:calcScore(),source:$("researchSource").value,note:$("researchNote").value,date:new Date().toISOString()};persist();$("scoreResult").textContent="Saved evidence assessment: "+selected.research.score+"/100";renderIdeas();refreshNextAction();renderIntelligence();});
+$("saveDesign").addEventListener("click",()=>{if(!selected)return;const obj={id:selected.id,title:selected.title,productType:$("productType").value,productSpec:$("productSpec").textContent,prompt:$("artPrompt").textContent,productTitle:$("productTitle").textContent,mainTag:$("mainTag").textContent,tags:$("otherTags").textContent,description:$("description").textContent,created:new Date().toISOString()};saved=saved.filter(x=>x.id!==obj.id);saved.push(obj);persist();refreshCounts();renderIntelligence();alert("Listing pack saved on this device.")});
 $("markPrepared").addEventListener("click",()=>{if(!selected)return;const checks=$("qualityChecks").querySelectorAll("input:checked").length;if(checks!==10){alert("Complete all 10 quality checks before marking this design prepared. Current: "+checks+"/10.");return;}if(!exportedProductPack){alert("Export the complete three-product ZIP first. All three product images are required.");return;}prepared.add(selected.id);persist();refreshCounts();refreshNextAction();alert("Design marked prepared. It is not automatically uploaded to Redbubble.")});
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="COPIED";setTimeout(()=>b.textContent="COPY",1000)}catch(e){b.textContent="SELECT TEXT"}}));
 function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
@@ -270,8 +328,8 @@ $("exportAll").addEventListener("click",()=>download("cican-growth-workspace.jso
 $("exportBackup").addEventListener("click",()=>download("cican-growth-backup.json",{version:34,ideas,prepared:[...prepared],saved,performance}));
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.ideas)||!Array.isArray(x.saved)||!Array.isArray(x.performance))throw Error("Invalid backup");ideas=x.ideas;prepared=new Set(x.prepared||[]);saved=x.saved;performance=x.performance;persist();renderIdeas();refreshCounts();renderPerformance();alert("Backup restored.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
 $("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
-function renderPerformance(){refreshRecentWindows();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
-read();if(ideas.length)renderIdeas();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();
+function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
+read();if(ideas.length)renderIdeas();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();
 
 /* V31: buyer intent, quality gate, promotion and period analysis */
 function buildKeywordAngles(subject,product){
