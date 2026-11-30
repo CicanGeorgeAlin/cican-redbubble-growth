@@ -307,7 +307,7 @@ const prompt="Create original print-ready artwork for "+profile.label+". CONCEPT
 "\nORIGINALITY: create a genuinely original concept; do not imitate existing Redbubble listings, copyrighted characters, trademarks, or any living artist's signature style."+
 "\nPRINT CHECK: keep important content inside safe margins, avoid hairline details and tiny text, and ensure the design works at thumbnail size. Export at the canvas target dimensions in the specified file format. If the image generator cannot output that resolution, upscale using a quality-preserving workflow and inspect at 100% before upload.";
 $("selectedTitle").textContent=selected.title;
-$("productRecommendation").innerHTML=recommendationMarkup(selected.id);
+$("productRecommendation").innerHTML=recommendationMarkup(selected.id)+mediaRecommendationMarkup(selected.id);
 if(selected.research){["scoreDemand","scoreBuyer","scoreCompetition","scoreTiming","scoreCreative"].forEach((id,i)=>$(id).value=selected.research.values[i]);$("researchSource").value=selected.research.source||"";$("researchNote").value=selected.research.note||"";$("scoreResult").textContent="Research assessment: "+selected.research.score+"/100";}
 else{$("scoreResult").textContent="Unverified — no research score yet";$("researchSource").value="";$("researchNote").value="";}
 $("selectedDesc").textContent=selected.desc+" · "+selected.lane;
