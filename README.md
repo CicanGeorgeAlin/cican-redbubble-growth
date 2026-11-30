@@ -104,3 +104,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - Builds ZIP entries from small headers plus original byte buffers instead of spreading every image byte into large JavaScript arrays. This reduces temporary memory use and export overhead for multi-product, high-resolution artwork packs.
 - Preserves the existing ZIP format, per-product canvas sizing, transparent contain/full-bleed cover behaviour, crop protection and complete-collection gate.
 - No change to Redbubble publishing: upload and final product-template inspection remain manual.
+
+
+## V43 — Automated quality checks
+
+- Adds a dependency-free Node.js smoke-test suite using the built-in `node:test` runner.
+- Checks inline application JavaScript syntax, unique static HTML IDs, direct DOM references, all four current workflow tabs, all 12 product profiles, ZIP/crop safeguards, local workspace backup/restore controls, Worker secret handling and the manual Redbubble publishing boundary.
+- Adds `npm test` and a GitHub Actions workflow that runs on pushes and pull requests to `main`, plus manual dispatch.
+- The workflow also checks the experimental Cloudflare Worker as an ES module.
+- Latest recorded GitHub Actions run: **success** (run 46452675110, 30 November 2026).
+- These are source-level smoke checks. They do not yet certify interactive browser flows, generated ZIP integrity, exact exported pixel dimensions, multi-product memory behaviour, localStorage migration or real Android-device behaviour. Those remain part of Phase 1 acceptance testing.
