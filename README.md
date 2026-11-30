@@ -1,6 +1,6 @@
 # CICAN GROWTH
 
-**Seller intelligence tools for Redbubble artists.**  
+**Redbubble Market Intelligence & Production Engine.**  
 Research smarter. Create strategically. Grow with intention.
 
 ## Current modules
@@ -68,3 +68,36 @@ The AI Design Studio can call a private Cloudflare Worker gateway. The browser n
 The access token is held in page memory only and is not saved by the website. The Worker returns the image to the browser; it does not store generated images. Download the image to keep it. The Worker has no automatic retries and generates one image per request. Keep the Worker private to the stated website origin and do not share the access token.
 
 Cloudflare's official [Worker secrets documentation](https://developers.cloudflare.com/workers/configuration/secrets/) explains encrypted secret storage. Cloudflare's [Workers limits and spending-limit documentation](https://developers.cloudflare.com/workers/platform/limits/) explains plan limits and account spending controls.
+
+
+## V22 — Market Intelligence Studio Pro test build
+
+The V22 development branch changes the product's starting point from seller-supplied ideas to market-led discovery.
+
+### New Market Intelligence module
+- Buyer-phrase investigation workspace with direct links to Redbubble marketplace search, Google Trends and Pinterest search.
+- Six discovery routes covering pet identities, hobby/profession niches, nature micro-subjects, seasonal gifts, local pride/travel and reading culture.
+- Weighted opportunity prioritisation score: demand evidence (25%), trend momentum (15%), competition gap (20%), audience specificity (15%), product fit (10%), evergreen potential (10%) and originality/safe execution (5%).
+- Evidence quality, source URLs and observation notes are saved with each opportunity.
+- Saved opportunities appear in a local pipeline and can be exported as JSON.
+- Selected opportunities can be handed directly into the existing Design Studio.
+- The score is a prioritisation aid based on user-entered ratings, not a sales forecast.
+
+### Creative workflow direction
+- Removed the Cloudflare Worker image-generation setup from the V22 website interface.
+- Added a copy-and-paste Creative Director handoff. The current ChatGPT conversation cannot be embedded directly in a public GitHub Pages website.
+- The existing local Design Studio remains available for structured prompts and saved briefs. Artwork creation and review happen in the ChatGPT conversation when explicitly requested.
+
+### Proposed commercial tiers (not yet enforced)
+- Free: €0/month — limited discovery and basic listing tools.
+- Creator: €9.99/month — regular research and production tools.
+- Studio Pro: €29.99/month — full market intelligence, creative workflow, SEO and seller-performance toolkit.
+- V22 is the full-access Studio Pro test build. No payment collection, accounts or feature locks are active. Tier enforcement should be added only after the product is validated, without removing the full internal test access.
+
+### Evidence and platform limitations
+Redbubble's public marketplace can be inspected, but other artists' private sales figures and exact listing-level conversion data are not generally public. This build records observable public signals and keeps them separate from a seller's own verified sales data. Redbubble currently permits up to 15 tags per work, with a 50-character limit per tag; tags must accurately describe the work. See the official guidance: https://help.redbubble.com/hc/en-us/articles/360047166432-How-do-I-tag-my-designs and https://help.redbubble.com/hc/en-us/articles/360001342326-Artist-Analytics-Dashboard.
+
+### Test status
+- JavaScript parse check: passed.
+- Market scoring and saved-opportunity integration: implemented.
+- Browser/device interaction testing and GitHub Pages deployment verification: not yet completed.
