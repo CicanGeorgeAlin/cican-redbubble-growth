@@ -285,3 +285,28 @@ Storage access is additionally constrained by the project folder: each private o
 
 ### Private artwork previews
 The signed-in workspace can show private artwork previews using short-lived (60-second) signed URLs. The Supabase Storage bucket remains private; public object URLs are not used. Live signed-URL delivery still requires a connected Supabase project and applied migrations.
+
+
+---
+
+## Current direction: free website first
+
+**CICAN GROWTH is being developed as a zero-cost website-first project.** The user's requirement is €0 out-of-pocket: no paid hosting, subscriptions, APIs, AI services, domains or other charges are to be introduced.
+
+The immediate target is the existing GitHub Pages website:
+https://cicangeorgealin.github.io/cican-redbubble-growth/
+
+The website will be developed into four connected stages:
+
+1. **Discover** — research ideas and keep evidence with each concept.
+2. **Create** — inspect artwork, prepare product-specific files, run quality checks and export.
+3. **Optimize** — improve listing titles, tags and descriptions with relevance checks.
+4. **Grow** — record creator-entered results and compare performance honestly.
+
+The website will use browser-side processing and user-controlled backups/exports wherever possible, so a paid backend or mandatory cloud account is not required. This means local workspace data remains in the user's browser unless they export and move a backup themselves.
+
+The Next.js/Supabase SaaS scaffold is paused and is not required to use the current website. Free third-party tiers are not treated as guaranteed forever or as a dependency. No billing or paid tier is in scope.
+
+A separate mobile app will be considered only after the website is complete, deployed, tested and accepted. Until then, the website will be responsive and usable from mobile browsers.
+
+See [AUTOPILOT.md](./AUTOPILOT.md) for the active roadmap and operating constraints.
