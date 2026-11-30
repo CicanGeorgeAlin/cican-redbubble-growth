@@ -512,7 +512,7 @@ $('#studioLibrary').addEventListener('click',e=>{const open=e.target.closest('[d
 // Secure image gateway client. Access token is held in memory only.
 let studioGatewayToken='';
 function studioGatewayUrl(){const raw=$('#studioGatewayUrl').value.trim();return raw.endsWith('/')?raw.slice(0,-1):raw}
-function studioGatewayValid(){try{const u=new URL(studioGatewayUrl());return u.protocol==='https:'&&u.hostname.includes('.')&&!u.username&&!u.password&&!u.pathname&&!u.search&&!u.hash}catch{return false}}
+function studioGatewayValid(){try{const u=new URL(studioGatewayUrl());return u.protocol==='https:'&&u.hostname.includes('.')&&!u.username&&!u.password&&(u.pathname==='/'||u.pathname==='')&&!u.search&&!u.hash}catch{return false}}
 function studioSetGatewayStatus(message,isError=false){const el=$('#studioGatewayStatus');el.textContent=message;el.style.color=isError?'#ff8b8b':''}
 $('#studioGatewayToken').addEventListener('input',e=>{studioGatewayToken=e.target.value.trim();studioGatewayReady()});
 $('#studioGatewayUrl').addEventListener('change',()=>{localStorage.setItem('cicanGrowthGatewayUrl',studioGatewayUrl());studioGatewayReady()});
