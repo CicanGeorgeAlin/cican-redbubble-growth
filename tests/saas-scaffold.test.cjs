@@ -131,3 +131,11 @@ test('storage object paths must also belong to a real project owned by the sessi
   assert.equal(sql.split('p.id::text = (storage.foldername(storage.objects.name))[2]').length - 1, 5);
   assert.equal(sql.split('p.owner_id = (select auth.uid())').length - 1, 5);
 });
+
+test('private artwork previews use short-lived owner-scoped signed URLs', () => {
+  const page = read('app/workspace/page.tsx');
+  assert.match(page, /\.createSignedUrl\(asset\.storage_key, 60\)/);
+  assert.match(page, /alt=\{asset\.original_name\}/);
+  assert.match(page, /previewUrl: signedError \? undefined : signed\?\.signedUrl/);
+  assert.doesNotMatch(page, /getPublicUrl/);
+});
