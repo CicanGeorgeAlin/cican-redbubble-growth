@@ -1,6 +1,7 @@
 const PNG_SIGNATURE = [137, 80, 78, 71, 13, 10, 26, 10];
 const MAX_BYTES = 50 * 1024 * 1024;
 const MAX_DIMENSION = 13500;
+const MAX_PIXELS = 100000000;
 
 function u32be(bytes, offset) {
   return bytes[offset] * 0x1000000 + (bytes[offset + 1] << 16) + (bytes[offset + 2] << 8) + bytes[offset + 3];
@@ -57,8 +58,8 @@ export function validateArtworkBytes(input) {
   if (!bytes.length || bytes.length > MAX_BYTES) throw new Error("Artwork must be between 1 byte and 50 MiB.");
   const result = dimensions(bytes);
   if (!Number.isInteger(result.width) || !Number.isInteger(result.height) ||
-      result.width < 1 || result.height < 1 || result.width > MAX_DIMENSION || result.height > MAX_DIMENSION) {
-    throw new Error("Image dimensions must be between 1 and 13,500 pixels on each side.");
+      result.width < 1 || result.height < 1 || result.width > MAX_DIMENSION || result.height > MAX_DIMENSION || result.width * result.height > MAX_PIXELS) {
+    throw new Error("Image dimensions must be between 1 and 13,500 pixels on each side and no more than 100 megapixels total.");
   }
   return { ...result, byteSize: bytes.byteLength };
 }
