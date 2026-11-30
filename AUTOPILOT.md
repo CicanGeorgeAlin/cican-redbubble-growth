@@ -168,3 +168,13 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - GitHub Pages deployment also succeeded: run **46480038091**.
 - This confirms the complete multi-product UI-to-ZIP workflow with small controlled fixtures. It does not yet constitute representative high-resolution memory profiling, physical Android-device testing, or production customer testing.
 - Remaining Phase 1 exit checks: profile memory with representative large source artwork, complete the physical Pixel/Android test, then tag and document the stable V42 application baseline. Do not start Phase 2 until these exit checks are resolved or explicitly recorded as user-device-only.
+
+
+## Latest Phase 1 update — large-canvas export diagnostic (30 November 2026)
+- Added a Playwright diagnostic that calls the actual production `imageToProductPng` and `makeZip` functions sequentially for three product canvases: graphic tee (3873 × 4814), sticker (2800 × 2800), and tote (2400 × 3200).
+- GitHub Actions run **46480905606** passed on commit `83693205364c6535c3bb176b1d78c2e779a8884b`: **23/23 tests passed**, including the new diagnostic, plus the Worker ES-module syntax check. GitHub Pages deployment also succeeded: run **46480904956**.
+- Diagnostic results for its generated 900 × 1200 source fixture: graphic tee PNG **592,559 bytes / 357 ms**; sticker PNG **255,251 bytes / 140 ms**; tote PNG **275,580 bytes / 155 ms**; combined ZIP **1,123,708 bytes / 5 ms**; measured sequence **657 ms** (runner/browser timings, not a mobile performance promise).
+- Chromium did not expose `performance.memory` in this environment, so JS heap values were unavailable. Canvas/GPU backing memory is not included in JS heap figures in any case.
+- This diagnostic proves the three large target canvases and ZIP path completed in headless Chromium for a simple generated fixture. It is not a representative complex-art compression benchmark, a peak-memory measurement, or a Pixel 6 test. Do not claim that it establishes safe maximum memory use on Android.
+- The production exporter remains unchanged. It renders one product canvas at a time, but retains all completed PNG byte arrays until ZIP assembly; the final ZIP Blob coexists with those arrays during construction. Further memory work should be based on device testing or a reliable process-level measurement, not guessed from JS heap.
+- Remaining Phase 1 exit check: physical Pixel 6 / Android Chrome test. After that, document and tag the stable V42 application baseline. No live billing or customer cloud services have been activated.
