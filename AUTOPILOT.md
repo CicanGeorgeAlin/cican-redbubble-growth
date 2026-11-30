@@ -120,3 +120,15 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 1. Founder deploys the Worker and verifies the health endpoint without generating an image.
 2. Only after reviewing API pricing and setting spending limits, run one low-quality test generation.
 3. Add image editing/revision and production export after the first real generation is validated.
+
+
+## V22 development cycle — Market Intelligence Studio Pro
+- Recovery baseline: `v22-market-intelligence-studio-2026-11-30`
+- Product direction: begin with marketplace/customer demand research, not an empty idea prompt.
+- Implemented Market Intelligence tab with six guided discovery routes, Redbubble/Google Trends/Pinterest search handoffs, buyer phrase and audience inputs, product direction, seven-factor weighted opportunity score, source URL and observation capture, saved local opportunity library and JSON export.
+- Opportunity records are saved into the existing research store and feed into Design Studio.
+- Removed the Cloudflare Worker/API-key image-generation interface from the V22 user experience in accordance with the user's no-third-party-server preference. A copy/paste Creative Director handoff replaces it.
+- Pricing proposal: Free €0, Creator €9.99/month, Studio Pro €29.99/month. V22 runs in full Studio Pro test mode. No authentication, subscription billing or feature gates are implemented.
+- Evidence rule: no claims of private competitor sales data, private search volume or guaranteed ranking. Public marketplace observations, external demand indicators and the user's own Redbubble analytics must remain distinct.
+- Redbubble tag guidance: maximum 15 tags, 50 characters each, accurate and relevant. The exact one-primary-plus-fourteen-secondary listing pack is a planned next implementation stage, not yet complete in V22.
+- Validation: JavaScript syntax parsed successfully. Live browser testing and Pages deployment are still outstanding.
