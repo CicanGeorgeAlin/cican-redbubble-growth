@@ -92,6 +92,9 @@ Saved niche-research cards now offer a direct handoff into Listing Doctor. The h
 ## Current V16 feature
 Listing Intelligence now includes a Listing Portfolio. It lists saved Listing Doctor drafts and joins manually entered performance records using stable listing IDs; legacy drafts without an ID fall back to normalized title matching. Each card shows saved niche/style, research provenance (when carried forward), evidence type, confidence and source count, plus views/sales/earnings and record dates for the selected analysis window. Drafts without matching records explicitly say performance is not recorded; they are not treated as zero-performing listings. All figures remain seller-entered and are not fetched from Redbubble.
 
+## Current V17 feature
+The Listing Portfolio now classifies each saved draft using its selected-period performance records: no performance recorded; views with no recorded sales; recorded sales; or records present with neither views nor sales. It sorts cards to surface missing data and review cases, then sales-backed listings. Each state includes a proportionate next-step prompt. These are workflow prompts based on seller-entered records, not diagnoses or sales predictions. A genuinely recorded zero-sales row remains distinct from an absent performance record.
+
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
