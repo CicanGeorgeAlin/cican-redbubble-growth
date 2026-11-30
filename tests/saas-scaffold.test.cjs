@@ -51,3 +51,25 @@ test('workspace migration enables ownership-based row-level security', () => {
   assert.match(sql, /create trigger projects_set_updated_at/);
   assert.match(sql, /revoke all on function public\.cican_set_updated_at\(\) from public, anon, authenticated/);
 });
+
+ 
+test('Supabase SSR auth keeps service credentials server-side and disables public sign-up', () => {
+  const server = read('lib/supabase/server.ts');
+  const browser = read('lib/supabase/client.ts');
+  const proxy = read('proxy.ts');
+  const actions = read('app/auth/actions.ts');
+  const callback = read('app/auth/callback/route.ts');
+  assert.match(server, /^import ["']server-only["'];/);
+  assert.match(server, /createServerClient/);
+  assert.match(server, /cookieStore\.getAll/);
+  assert.match(server, /cookieStore\.set/);
+  assert.doesNotMatch(browser, /SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/);
+  assert.match(browser, /NEXT_PUBLIC_SUPABASE_ANON_KEY/);
+  assert.match(proxy, /supabase\.auth\.getUser\(\)/);
+  assert.match(actions, /shouldCreateUser:\s*false/);
+  assert.match(actions, /signInWithOtp/);
+  assert.doesNotMatch(actions, /SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/);
+  assert.match(callback, /exchangeCodeForSession/);
+  assert.match(read('.env.example'), /NEXT_PUBLIC_SITE_URL=/);
+  assert.match(read('app/page.tsx'), /href="\/auth\/sign-in"/);
+});
