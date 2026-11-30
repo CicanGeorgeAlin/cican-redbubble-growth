@@ -1,7 +1,15 @@
-# CICAN GROWTH — 30 Design Studio
+# CICAN GROWTH — Guided Design-to-Listing Studio
 
 **Discover. Create. Learn.**  
 A mobile-first, browser-only Redbubble research and creative production workspace.
+
+## V35 workflow
+
+1. **Guided next action:** A production cockpit tells the seller the next useful step based on the saved workspace state.
+2. **Evidence discipline:** An opportunity assessment cannot be saved without the source URL checked and a note describing the actual observation. Unverified concepts remain hypotheses.
+3. **Three-product completion:** Each design has exactly three recommended product types. The complete ZIP export requires all three product-specific images; partial collections are not labelled complete.
+4. **Preparation gate:** A design cannot be marked prepared until all ten quality checks are completed and the complete three-product ZIP has been exported.
+5. **Learn:** Record actual shop results manually and use them to inform future decisions.
 
 ## V33 workflow
 
@@ -27,7 +35,7 @@ The quality gate covers canvas dimensions/orientation, transparency, borders and
 
 - Redbubble does not publish a verified global daily/monthly sales feed for all artists.
 - This tool does not scrape Redbubble, connect to seller accounts, use paid APIs, or automate uploads.
-- The image prompts and file exports run locally in the browser. The artwork itself must be generated separately with an image generator; this static site does not directly invoke an image-generation service.
+- The image prompts and file exports run locally in the browser. The guided next-action panel is a local workflow assistant, not a live marketplace intelligence feed. The artwork itself must be generated separately with an image generator; this static site does not directly invoke an image-generation service.
 - Generated concepts and keyword angles are research hypotheses, not confirmed trending products, search volumes or proven best sellers.
 - Research scores depend on the seller's recorded observations and are not independently verified.
 - Performance data is manually entered and stored in the browser on the current device. Period comparisons include only records with dates inside the selected rolling window.
