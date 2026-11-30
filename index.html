@@ -224,6 +224,7 @@ async function renderProductCanvas(file,id){
 }
 async function imageToProductPng(file,id){
  const rendered=await renderProductCanvas(file,id);
+ if(productProfiles[id].fitMode==="cover"&&rendered.metrics.cropPercent>8)throw Error(productProfiles[id].label+" would crop "+rendered.metrics.cropPercent.toFixed(1)+"% of the source. Regenerate the artwork using the exact "+productProfiles[id].dims+" canvas ratio before exporting.");
  const blob=await new Promise(resolve=>rendered.canvas.toBlob(resolve,"image/png"));
  if(!blob)throw Error("Could not export "+productProfiles[id].label);
  return new Uint8Array(await blob.arrayBuffer());
