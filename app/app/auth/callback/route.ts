@@ -4,8 +4,9 @@ import { createSupabaseServerClient } from "../../../lib/supabase/server";
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get("code");
-  const nextPath = searchParams.get("next") ?? "/workspace";
-  const safePath = nextPath.startsWith("/") && !nextPath.startsWith("//") ? nextPath : "/";
+  const nextPath = searchParams.get("next");
+  // Authentication callbacks always land on the private workspace; ignore external return URLs.
+  const safePath = nextPath === "/workspace" ? "/workspace" : "/workspace";
 
   if (code) {
     const supabase = await createSupabaseServerClient();
