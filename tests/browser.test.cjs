@@ -109,8 +109,13 @@ test('production canvas renderer exports exact product pixels and preserves cont
   const page = await browser.newPage();
   await page.goto(origin);
   const result = await page.evaluate(async () => {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="200"><rect x="20" y="0" width="60" height="200" fill="#ff0000"/></svg>';
-    const file = new File([svg], 'transparent-art.svg', { type: 'image/svg+xml' });
+    const sourceCanvas = document.createElement('canvas');
+    sourceCanvas.width = 100; sourceCanvas.height = 200;
+    const sourceContext = sourceCanvas.getContext('2d');
+    sourceContext.fillStyle = '#ff0000';
+    sourceContext.fillRect(20, 0, 60, 200);
+    const blob = await new Promise(resolve => sourceCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], 'transparent-art.png', { type: 'image/png' });
     const rendered = await renderProductCanvas(file, 'sticker');
     const ctx = rendered.canvas.getContext('2d');
     return {
@@ -133,8 +138,13 @@ test('production PNG export rejects a cover-fit source that exceeds the crop lim
   const page = await browser.newPage();
   await page.goto(origin);
   const message = await page.evaluate(async () => {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="1000"><rect width="100" height="1000" fill="#00aaee"/></svg>';
-    const file = new File([svg], 'extreme-portrait.svg', { type: 'image/svg+xml' });
+    const sourceCanvas = document.createElement('canvas');
+    sourceCanvas.width = 100; sourceCanvas.height = 1000;
+    const sourceContext = sourceCanvas.getContext('2d');
+    sourceContext.fillStyle = '#00aaee';
+    sourceContext.fillRect(0, 0, 100, 1000);
+    const blob = await new Promise(resolve => sourceCanvas.toBlob(resolve, 'image/png'));
+    const file = new File([blob], 'extreme-portrait.png', { type: 'image/png' });
     try {
       await imageToProductPng(file, 'mug');
       return '';
