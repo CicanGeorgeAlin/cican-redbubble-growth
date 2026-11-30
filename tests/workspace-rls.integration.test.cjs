@@ -30,10 +30,12 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userA]);
     const visible = await client.query('select id, owner_id from public.projects order by id');
     assert.deepEqual(visible.rows.map(row => row.id), [projectA]);
+    await client.query('savepoint cross_owner_insert');
     await assert.rejects(
       client.query('insert into public.projects(owner_id, name) values ($1, $2)', [userB, 'forbidden']),
       error => error.code === '42501'
     );
+    await client.query('rollback to savepoint cross_owner_insert');
     await client.query('insert into public.projects(owner_id, name) values ($1, $2)', [userA, 'A new project']);
     const ownCount = await client.query('select count(*)::int as count from public.projects');
     assert.equal(ownCount.rows[0].count, 2);
