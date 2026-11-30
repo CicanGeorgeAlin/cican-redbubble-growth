@@ -143,3 +143,15 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - No claims of private keyword volumes, competitor sales or guaranteed ranking. Tag relevance must be manually reviewed.
 - Validation completed: JS syntax parse and tag helper tests for duplicate handling, 14 unique tags and >50-character detection.
 - Browser/mobile interaction and live Pages deployment remain unverified.
+
+
+## V24 development cycle — SEO quality and stability hardening
+- Recovery branch: `v24-seo-quality-stability-2026-11-30`
+- Improved title source selection and tag phrase extraction. Candidate phrases are kept within their original source fields to avoid cross-boundary keyword mashups.
+- Overlength tags are preserved for validator warnings rather than silently shortened.
+- Validated listing pack saves as a distinct portfolio entry.
+- JS syntax parse passed.
+- Static DOM integration audit: 168 ID selectors and 71 event targets all resolve; no duplicate IDs found.
+- Isolated validator tests: valid 14-tag pack accepted; 13-tag pack rejected; 51-character tag rejected.
+- Sample brief test: 14 unique candidate tags generated, all within 50 characters.
+- Browser/device interaction testing still required.
