@@ -35,6 +35,7 @@ create table if not exists public.artwork_assets (
  byte_size bigint not null check (byte_size > 0 and byte_size <= 52428800),
  width integer not null check (width > 0 and width <= 13500),
  height integer not null check (height > 0 and height <= 13500),
+ check (width::bigint * height::bigint <= 100000000),
  created_at timestamptz not null default now(),
  foreign key (project_id, owner_id) references public.projects(id, owner_id) on delete cascade
 );
