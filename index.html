@@ -18,9 +18,13 @@ input,textarea,select{width:100%;background:#0d0d0d;border:1px solid #444;border
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px;border-bottom:1px solid #333;white-space:nowrap}th{color:#ff9299}
 footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lanes{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){main{padding:16px 12px 55px}.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.tabs{gap:5px}.tab{font-size:11px;padding:10px 5px}.kpi{grid-template-columns:repeat(3,1fr)}}
+
+/* V31 research, quality and conversion tools */
+.researchgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.keyword{background:#101010;border:1px solid #383838;border-radius:10px;padding:10px;margin:7px 0}.keyword b{display:block;color:#ff9aa1;font-size:10px;letter-spacing:.1em;margin-bottom:4px}.previewbox{background:#080808;border:1px dashed #555;border-radius:12px;min-height:180px;display:grid;place-items:center;padding:12px;overflow:hidden}.previewbox img{max-width:100%;max-height:360px;object-fit:contain}.previewbox.small img{max-width:110px;max-height:110px}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.checkitem{background:#101010;border:1px solid #333;border-radius:9px;padding:9px;font-size:12px}.checkitem input{width:auto;margin-right:7px}.periods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.period{background:#101010;border:1px solid #333;border-radius:10px;padding:12px}.period b{display:block;font-size:20px}.period span{font-size:10px;color:#aaa}
+@media(max-width:520px){.researchgrid,.checklist{grid-template-columns:1fr}.period{padding:8px}.period b{font-size:17px}}
 </style></head>
 <body><main>
-<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V29</div></header>
+<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V31</div></header>
 <section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Learn.</h1><p>Find promising buyer interests, turn them into original artwork concepts, prepare complete listings and learn from your own results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
 <nav class="tabs" aria-label="Workflow">
 <button class="tab" data-tab="discover" aria-selected="true">01 DISCOVER<small>Find opportunities</small></button>
@@ -44,12 +48,15 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Redbubble top selling ↗</a>
 <a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Google Trends ↗</a>
 </div><div class="tiny">When checking a candidate, record what you observed, the date and the source. Search position is not proof of sales volume.</div></div>
-<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
+<div class="panel"><div class="eyebrow">BUYER-INTENT RESEARCH ENGINE</div><h2>Search like a buyer, not just an artist</h2><p class="muted">Generate phrase angles around audience, gift purpose, product and subject. Open the public searches, inspect what appears, and record only what you can actually verify.</p><div class="note">Keyword phrases below are research prompts, not measured search volumes or guaranteed ranking terms. Validate each phrase in the live marketplace before using it.</div><div class="sources"><a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Trending searches ↗</a><a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Top selling ↗</a><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Google Trends ↗</a></div><div class="formgrid"><div><label for="researchNiche">Subject or audience</label><input id="researchNiche" placeholder="e.g. fox, book lover, gardener"></div><div><label for="researchProduct">Product focus</label><select id="researchProduct"><option>Sticker</option><option>T-shirt</option><option>Art print</option><option>Phone case</option><option>Mug</option><option>Greeting card</option></select></div></div><button class="btn red" id="buildKeywords" style="margin-top:10px">BUILD BUYER SEARCH PHRASES</button><div id="keywordResults"></div></div>\n<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
 <div id="ideas" class="grid"><div class="panel muted">Press “Generate today's 30” to create your first batch of original design directions.</div></div>
 </section>
 <section id="create" class="view">
 <div class="panel"><div class="eyebrow">ORIGINAL ARTWORK WORKBENCH</div><h2 id="selectedTitle">Choose a design from Discover</h2><p class="muted" id="selectedDesc">Each concept becomes a unique visual brief and a complete Redbubble listing pack. Prompts are designed to avoid copying existing artists or protected characters.</p>
-<div id="pack" style="display:none"><div class="field"><label>PRODUCT FORMAT · CHOOSE THE MAIN PRODUCT FIRST</label><div class="formgrid"><div><label for="productType">Primary product</label><select id="productType"><option value="sticker">Sticker · 2800 × 2800 px · square PNG</option><option value="premium-tee">Premium T-shirt · 2875 × 3900 px · portrait PNG</option><option value="graphic-tee">Men's Graphic T-shirt · 3873 × 4814 px · portrait PNG</option><option value="phone">Phone case · 1187 × 1852 px · portrait</option><option value="mug">Standard mug · 2700 × 1120 px · landscape</option><option value="print">Art print · 3840 × 3840 px · square</option><option value="greeting">Greeting card · 2400 × 1600 px · landscape</option></select></div><div><label>Artwork requirements</label><p id="productSpec" class="tiny"></p></div></div><p class="tiny">These are Redbubble's listed minimum product dimensions, not guaranteed AI output dimensions. If the image generator produces a smaller file, upscale and inspect it before upload; enlargement cannot restore missing detail.</p></div><div class="field"><label>OPPORTUNITY SCORE · YOUR VERIFIED RESEARCH</label><p class="tiny">Rate the evidence you personally checked. Weighted score: demand 25%, buyer intent 25%, competition opportunity 20%, trend timing 15%, creative fit 15%.</p><div class="formgrid"><div><label for="scoreDemand">Search interest (1–5)</label><input id="scoreDemand" type="number" min="1" max="5" value="3"></div><div><label for="scoreBuyer">Buyer intent (1–5)</label><input id="scoreBuyer" type="number" min="1" max="5" value="3"></div><div><label for="scoreCompetition">Competition opportunity (1–5)</label><input id="scoreCompetition" type="number" min="1" max="5" value="3"></div><div><label for="scoreTiming">Trend / seasonal timing (1–5)</label><input id="scoreTiming" type="number" min="1" max="5" value="3"></div><div><label for="scoreCreative">Creative potential (1–5)</label><input id="scoreCreative" type="number" min="1" max="5" value="3"></div><div><label for="researchSource">Source URL checked</label><input id="researchSource" type="url" placeholder="https://..."></div></div><label for="researchNote">Evidence notes (what did you actually observe?)</label><textarea id="researchNote" placeholder="Search suggestions, visible competition, date, product types..."></textarea><p id="scoreResult" class="score">Unverified — no research score yet</p><button class="btn" id="saveResearch" type="button">SAVE RESEARCH ASSESSMENT</button></div>
+<div id="pack" style="display:none"><div class="field"><label>PRODUCT FORMAT · CHOOSE THE MAIN PRODUCT FIRST</label><div class="formgrid"><div><label for="productType">Primary product</label><select id="productType"><option value="sticker">Sticker · 2800 × 2800 px · square PNG</option><option value="premium-tee">Premium T-shirt · 2875 × 3900 px · portrait PNG</option><option value="graphic-tee">Men's Graphic T-shirt · 3873 × 4814 px · portrait PNG</option><option value="phone">Phone case · 1187 × 1852 px · portrait</option><option value="mug">Standard mug · 2700 × 1120 px · landscape</option><option value="print">Art print · 3840 × 3840 px · square</option><option value="greeting">Greeting card · 2400 × 1600 px · landscape</option></select></div><div><label>Artwork requirements</label><p id="productSpec" class="tiny"></p></div></div><p class="tiny">These are Redbubble's listed minimum product dimensions, not guaranteed AI output dimensions. If the image generator produces a smaller file, upscale and inspect it before upload; enlargement cannot restore missing detail.</p></div><div class="field"><label>BUYER-INTENT KEYWORD CLUSTER</label><p class="tiny">Phrase ideas to investigate; use only the terms that genuinely describe the artwork.</p><div id="keywordCluster"></div><button class="btn" id="refreshKeywords" type="button">REFRESH SEARCH PHRASES</button></div>
+<div class="field"><label>ARTWORK PREVIEW · THUMBNAIL TEST</label><p class="tiny">Choose the artwork file you generated. Preview it at full size and as a small thumbnail before listing. The image stays in this browser session and is not uploaded.</p><input id="artUpload" type="file" accept="image/png,image/jpeg,image/webp"><div class="previewbox" id="artPreview"><span class="tiny">No artwork selected yet</span></div><div class="row" style="margin-top:8px"><button class="btn" id="thumbnailToggle" type="button">TEST SMALL THUMBNAIL</button><span class="tiny" id="thumbnailAdvice">Check silhouette, contrast and readability at small size.</span></div></div>
+<div class="field"><label>PRINT & LISTING QUALITY GATE</label><div class="checklist" id="qualityChecks"><label class="checkitem"><input type="checkbox">Correct canvas orientation and pixel dimensions</label><label class="checkitem"><input type="checkbox">Transparent background where required</label><label class="checkitem"><input type="checkbox">No unwanted white border or stray pixels</label><label class="checkitem"><input type="checkbox">Important artwork inside safe area</label><label class="checkitem"><input type="checkbox">Readable at thumbnail size</label><label class="checkitem"><input type="checkbox">Strong contrast on intended product colours</label><label class="checkitem"><input type="checkbox">No spelling errors or tiny unreadable text</label><label class="checkitem"><input type="checkbox">Original artwork; rights and trademarks checked</label><label class="checkitem"><input type="checkbox">Listing tags are relevant, not repeated or stuffed</label><label class="checkitem"><input type="checkbox">Final file inspected at 100% zoom</label></div><p class="score" id="qualityProgress">0 / 10 checks complete</p></div>
+<div class="field"><label>SHARE & PROMOTION COPY</label><p class="tiny">Optional copy for your own social channels. Review and personalise before publishing.</p><div class="field"><button class="copy" data-copy="socialHook">COPY</button><label>SHORT VIDEO / POST HOOK</label><p id="socialHook"></p></div><div class="field"><button class="copy" data-copy="socialCaption">COPY</button><label>SOCIAL CAPTION</label><p id="socialCaption"></p></div><div class="field"><button class="copy" data-copy="socialTags">COPY</button><label>DISCOVERY HASHTAGS</label><p id="socialTags"></p></div></div>\n<div class="field"><label>OPPORTUNITY SCORE · YOUR VERIFIED RESEARCH</label><p class="tiny">Rate the evidence you personally checked. Weighted score: demand 25%, buyer intent 25%, competition opportunity 20%, trend timing 15%, creative fit 15%.</p><div class="formgrid"><div><label for="scoreDemand">Search interest (1–5)</label><input id="scoreDemand" type="number" min="1" max="5" value="3"></div><div><label for="scoreBuyer">Buyer intent (1–5)</label><input id="scoreBuyer" type="number" min="1" max="5" value="3"></div><div><label for="scoreCompetition">Competition opportunity (1–5)</label><input id="scoreCompetition" type="number" min="1" max="5" value="3"></div><div><label for="scoreTiming">Trend / seasonal timing (1–5)</label><input id="scoreTiming" type="number" min="1" max="5" value="3"></div><div><label for="scoreCreative">Creative potential (1–5)</label><input id="scoreCreative" type="number" min="1" max="5" value="3"></div><div><label for="researchSource">Source URL checked</label><input id="researchSource" type="url" placeholder="https://..."></div></div><label for="researchNote">Evidence notes (what did you actually observe?)</label><textarea id="researchNote" placeholder="Search suggestions, visible competition, date, product types..."></textarea><p id="scoreResult" class="score">Unverified — no research score yet</p><button class="btn" id="saveResearch" type="button">SAVE RESEARCH ASSESSMENT</button></div>
 <div class="field"><button class="copy" data-copy="artPrompt">COPY</button><label>AI ART PROMPT</label><p id="artPrompt"></p></div>
 <div class="field"><button class="copy" data-copy="productTitle">COPY</button><label>PRODUCT TITLE</label><p id="productTitle"></p></div>
 <div class="field"><button class="copy" data-copy="mainTag">COPY</button><label>MAIN TAG</label><p id="mainTag"></p></div>
@@ -70,7 +77,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div><label for="perfFaves">Favourites (optional)</label><input id="perfFaves" type="number" min="0" value="0"></div>
 </div><div style="margin-top:10px"><label for="perfNotes">Notes / what you learned</label><textarea id="perfNotes" placeholder="Which product performed? What keywords or audience seemed relevant?"></textarea></div><button class="btn red" style="margin-top:12px" type="submit">SAVE PERFORMANCE RECORD</button></form></div>
 <div class="panel"><div class="spread"><h2>Your recorded results</h2><button class="btn" id="exportAll">EXPORT WORKSPACE JSON</button></div><div class="kpi" style="margin:12px 0"><div><b id="totalViews">0</b><span>Total views</span></div><div><b id="totalSales">0</b><span>Total sales</span></div><div><b id="totalEarn">€0.00</b><span>Total earnings</span></div></div><div class="tablewrap"><table><thead><tr><th>Date</th><th>Design</th><th>Views</th><th>Sales</th><th>Earnings</th></tr></thead><tbody id="records"><tr><td colspan="5" class="muted">No performance records yet.</td></tr></tbody></table></div></div>
-<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
+<div class="panel"><h2>Recent performance windows</h2><p class="muted">Compares manually entered observations dated within each period. These are your records, not marketplace-wide benchmarks.</p><div class="periods"><div class="period"><b id="period7">0</b><span>Views · last 7 days</span><p class="tiny" id="sales7">0 sales</p></div><div class="period"><b id="period14">0</b><span>Views · last 14 days</span><p class="tiny" id="sales14">0 sales</p></div><div class="period"><b id="period30">0</b><span>Views · last 30 days</span><p class="tiny" id="sales30">0 sales</p></div></div></div>\n<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
 </section>
 <footer>CICAN GROWTH · Evidence first · Original work only · No automated uploads or unauthorised scraping</footer>
 </main>
@@ -125,6 +132,11 @@ $("artPrompt").textContent=prompt;
 $("productTitle").textContent=selected.title+" — Original "+selected.lane+" Illustration";
 $("mainTag").textContent=selected.main;$("otherTags").textContent=tags.join(", ");
 $("description").textContent="Celebrate "+selected.title.toLowerCase()+" with this original illustration. "+selected.desc+" Created for people who appreciate distinctive artwork and thoughtful gifts. A fun design for decorating everyday products and sharing what you love.";
+updateSelectedKeywords();
+$("socialHook").textContent="A little something for "+selected.title.toLowerCase()+" lovers — made to bring a smile.";
+$("socialCaption").textContent="For the people who love "+selected.title.toLowerCase()+". An original CICAN design inspired by "+selected.lane.toLowerCase()+". Discover the artwork and find your favourite way to enjoy it.";
+$("socialTags").textContent="#CICAN #OriginalArt #"+selected.lane.replace(/[^a-z0-9]/gi,"")+" #GiftIdeas #IndependentArtist";
+
 $("pack").style.display="block";switchTab("create");
 }
 function refreshCounts(){$("preparedCount").textContent=prepared.size;$("savedCount").textContent=saved.length;$("remainingCount").textContent=Math.max(0,30-prepared.size);$("progressText").textContent=prepared.size+" of 30 concepts marked prepared. Aim for original, checked and finished artwork—not just generated prompts."}
@@ -135,10 +147,66 @@ $("markPrepared").addEventListener("click",()=>{if(!selected)return;prepared.add
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="COPIED";setTimeout(()=>b.textContent="COPY",1000)}catch(e){b.textContent="SELECT TEXT"}}));
 function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $("exportIdeas").addEventListener("click",()=>download("cican-growth-30-ideas.json",{date:new Date().toISOString(),ideas}));
-$("exportAll").addEventListener("click",()=>download("cican-growth-workspace.json",{version:29,ideas,prepared:[...prepared],saved,performance}));
+$("exportAll").addEventListener("click",()=>download("cican-growth-workspace.json",{version:31,ideas,prepared:[...prepared],saved,performance}));
 $("exportBackup").addEventListener("click",()=>download("cican-growth-backup.json",{version:29,ideas,prepared:[...prepared],saved,performance}));
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.ideas)||!Array.isArray(x.saved)||!Array.isArray(x.performance))throw Error("Invalid backup");ideas=x.ideas;prepared=new Set(x.prepared||[]);saved=x.saved;performance=x.performance;persist();renderIdeas();refreshCounts();renderPerformance();alert("Backup restored.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
 $("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
-function renderPerformance(){const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
-read();if(ideas.length)renderIdeas();refreshCounts();renderPerformance();$("perfDate").value=new Date().toISOString().slice(0,10);
-</script></body></html>
+function renderPerformance(){refreshRecentWindows();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td></tr>').join(""):'<tr><td colspan="5" class="muted">No performance records yet.</td></tr>'}
+read();if(ideas.length)renderIdeas();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);
+
+/* V31: buyer intent, quality gate, promotion and period analysis */
+function buildKeywordAngles(subject,product){
+ const n=(subject||"original design").trim();
+ const clean=n.replace(/[^a-z0-9 -]/gi," ").replace(/\\s+/g," ").trim();
+ const p=product||"Sticker";
+ const rows=[
+ ["CORE SUBJECT",clean+" "+p.toLowerCase()],
+ ["GIFT INTENT","gift for "+clean+" lover"],
+ ["AUDIENCE",""+clean+" lover gift"],
+ ["STYLE / USE","cute "+clean+" illustration"],
+ ["PRODUCT SEARCH",""+clean+" "+p.toLowerCase()+" design"],
+ ["OCCASION","unique gift for "+clean+" fans"]
+ ];
+ return rows.filter(x=>x[1].length>2);
+}
+function showKeywordAngles(target,subject,product){
+ const rows=buildKeywordAngles(subject,product);
+ $(target).innerHTML=rows.map(x=>'<div class="keyword"><b>'+esc(x[0])+'</b>'+esc(x[1])+' <a class="tiny" target="_blank" rel="noopener" href="https://www.redbubble.com/shop/?query='+encodeURIComponent(x[1])+'">Check phrase ↗</a></div>').join("");
+}
+$("buildKeywords").addEventListener("click",()=>showKeywordAngles("keywordResults",$("researchNiche").value,$("researchProduct").value));
+function updateSelectedKeywords(){
+ if(!selected)return;
+ const subject=selected.main.split(" ")[0]||selected.title;
+ showKeywordAngles("keywordCluster",subject,productProfiles[$("productType").value].label);
+}
+$("refreshKeywords").addEventListener("click",updateSelectedKeywords);
+let previewUrl=null;
+$("artUpload").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(previewUrl)URL.revokeObjectURL(previewUrl);
+ previewUrl=URL.createObjectURL(file);
+ $("artPreview").classList.remove("small");
+ $("artPreview").innerHTML='<img alt="Selected artwork preview" src="'+previewUrl+'">';
+ $("thumbnailToggle").textContent="TEST SMALL THUMBNAIL";
+ $("thumbnailAdvice").textContent=file.name+" · "+Math.round(file.size/1024)+" KB · Inspect edges and readability.";
+});
+$("thumbnailToggle").addEventListener("click",()=>{
+ const small=$("artPreview").classList.toggle("small");
+ $("thumbnailToggle").textContent=small?"SHOW FULL PREVIEW":"TEST SMALL THUMBNAIL";
+ $("thumbnailAdvice").textContent=small?"Thumbnail view: the main subject should remain instantly recognisable.":"Full-size view: inspect detail, edges and export quality.";
+});
+$("qualityChecks").addEventListener("change",()=>{
+ const done=$("qualityChecks").querySelectorAll("input:checked").length;
+ $("qualityProgress").textContent=done+" / 10 checks complete";
+});
+function refreshRecentWindows(){
+ const now=new Date();
+ [7,14,30].forEach(days=>{
+  const cutoff=new Date(now.getTime()-days*86400000);
+  const recent=performance.filter(x=>x.date&&new Date(x.date+"T23:59:59")>=cutoff&&new Date(x.date+"T00:00:00")<=now);
+  const views=recent.reduce((a,x)=>a+(+x.views||0),0),sales=recent.reduce((a,x)=>a+(+x.sales||0),0);
+  $("period"+days).textContent=views.toLocaleString();
+  $("sales"+days).textContent=sales+" sales · "+recent.length+" records";
+ });
+}
+\n</script></body></html>
