@@ -243,3 +243,7 @@ A manual source review found and corrected an invalid single-dollar quote delimi
 
 ### Supabase credential boundary
 Normal server configuration now contains only the Supabase URL and anon/publishable key. The service-role secret has a separate server-only accessor for explicitly privileged administrative work; it is never returned as part of ordinary user-scoped configuration. Regression tests guard this separation. No Supabase connection is active.
+
+
+### PostgreSQL RLS integration tests
+Root CI now provisions a disposable PostgreSQL 16 service and runs the actual workspace migration against it. A two-user test verifies owner-only project visibility, rejects cross-owner project insertion, and prevents artwork metadata from being attached to another user's project. This is a CI simulation; the migration has not been applied to a hosted Supabase project.
