@@ -307,3 +307,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - A deeper manual read of `app/supabase/migrations/0001_workspace.sql` found the timestamp trigger function had an invalid single-dollar quote delimiter (`$`). Corrected it to PostgreSQL's valid `$$ ... $$` delimiter in commit `b4ae4d03b36eb0afe40c76a5b521340d48c14cfe`.
 - Added explicit regression assertions for both opening and closing double-dollar delimiters. The first test assertion draft accidentally expected the old single-dollar form; corrected the test in commit `61ac5477b8cd94de8a4d7d59d3f4d03760e96a5e`.
 - The latest root CI run for the corrected assertions is queued/running. Do not consider the migration validated until this run passes. This was static/manual source review only; the migration remains unapplied and has not been parsed/executed by PostgreSQL or Supabase.
+
+
+## Phase 2 — Supabase privileged-key boundary separation
+- Updated `app/lib/server-env.ts` so ordinary user-scoped server configuration returns only `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+- Moved `SUPABASE_SERVICE_ROLE_KEY` behind a separate explicitly named `getSupabaseServiceRoleKey()` accessor. It remains server-only and must be used only for narrowly scoped administrative tasks; it is not included in the normal config object.
+- Updated root regression assertions to enforce this separation and confirm the privileged key is accessed only through the dedicated function.
+- This is defensive architecture only: no Supabase client, authentication, privileged operation or cloud connection has been enabled. CI for the change must pass before it is considered verified.
+- Next: finish server-key boundary verification, then build user-scoped authentication/session handling and a real local database integration plan. A live test project and credentials are still required before remote database testing.
