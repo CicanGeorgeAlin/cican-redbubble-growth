@@ -116,7 +116,8 @@ function filterResearchRecords(records,query,type,confidence){
  const q=String(query||'').trim().toLowerCase();
  return records.filter(x=>(!q||[x.title,x.detail,x.notes].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||x.evidenceType===type)&&(!confidence||x.confidence===confidence));
 }
-\nfunction safeSource(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+
+function safeSource(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function refreshSaved(){
  const a=getSaved();$('#savedCount').textContent=a.length+' saved '+(a.length===1?'idea':'ideas');
  $('#savedList').innerHTML=a.length?a.map((x,i)=>{
