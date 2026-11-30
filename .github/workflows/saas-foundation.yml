@@ -32,3 +32,9 @@ jobs:
         run: npm run lint
       - name: Build without cloud credentials
         run: npm run build
+      - name: Install Playwright test runner
+        run: npm install --no-save playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Test production transfer workflow in Chromium
+        run: node tests/workspace-transfer.browser.cjs
