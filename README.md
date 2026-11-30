@@ -151,3 +151,7 @@ V24 improves the SEO candidate builder and validates its core rules more thoroug
 
 ## V25 — Market Intelligence usability
 The Market Intelligence workflow is now progressive: a seller can start with one buyer search phrase, inspect public research sources, optionally expand advanced evidence ratings and notes, calculate a visible prioritisation score, save the opportunity, and send a saved opportunity to Design Studio. Guided research routes are tucked into an optional disclosure to reduce initial clutter. The score remains a seller-input research aid, not a sales prediction. This release has static integration checks; real-device interaction still requires user testing.
+
+
+## V26 — Simpler operation and button audit
+The primary navigation now focuses on Research → Design → Listing → Results, with the Library immediately available and secondary tools grouped under More tools. The onboarding guide follows the same three-step workflow; example data is tucked away. All static and generated buttons explicitly declare `type="button"`. Clipboard handling now checks for empty content and includes a fallback path. The example research shortcut now opens Market Intelligence and fills its correct observation field. Static checks covered unique IDs, all statically referenced element IDs, tab targets, button types and button handler references. These checks do not replace interactive browser/device testing.
