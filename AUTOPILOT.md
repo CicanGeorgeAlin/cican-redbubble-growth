@@ -80,6 +80,9 @@ A first-use onboarding guide explains a three-step workflow: record niche resear
 ## Current V12 feature
 Data & Privacy Centre explains browser-local storage, lack of CICAN server upload/account sync, and device/browser data-loss risks. It displays saved research and performance record counts plus the latest available dates, links to full JSON backup and performance CSV export, and offers a confirmed delete action limited to the app's three known localStorage keys. Deletion reloads the app after removing only those keys. This is a product transparency aid, not a legal privacy policy.
 
+## Current V13 feature
+Research Lab now records the seller-selected evidence type and confidence alongside each niche assessment, plus the existing checked timestamp, source links, observation notes and scoring inputs. Saved cards display these fields. A pure filtering helper supports text, evidence-type and confidence filtering for future UI use. Existing saved records remain compatible; older records simply have no evidence labels. Labels are self-assessments, not external verification.
+
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
