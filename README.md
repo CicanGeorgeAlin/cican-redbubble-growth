@@ -231,3 +231,7 @@ The unapplied Supabase migration now explicitly revokes inherited table access f
 
 ### CI assertion correction — 30 November 2026
 The latest root checks exposed one faulty static-test pattern: 36 of 37 tests passed, and the migration's `REVOKE`/`GRANT` SQL was present. The test regex was over-escaped. Corrected the test only in commit `11804b895292fcf48c08b3e140dc4b1c8ab7e2c6`; no production SQL or app code changed. The corrected CI run is pending, so this is not yet marked verified. The SaaS production Chromium transfer test is also still pending.
+
+
+### Production Chromium runner cleanup — 30 November 2026
+The corrected root checks passed (run `46520556965`) and the Pages deployment passed (run `46520554515`). The separate SaaS production-browser jobs remained active at the Chromium test step, so the browser workflow was hardened in commit `78f2ea462364185c8c960b54ae2cb0e3ca689bfd`: the Next server now runs in a dedicated process group, teardown terminates the entire group, and each browser test has a 30-second timeout. The new app CI run must complete before browser acceptance is marked green.
