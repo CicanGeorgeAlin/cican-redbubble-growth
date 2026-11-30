@@ -39,17 +39,6 @@ A mobile-first, browser-only Redbubble research and creative production workspac
 
 The quality gate covers canvas dimensions/orientation, transparency, borders and stray pixels, safe areas, thumbnail legibility, product contrast, text accuracy, originality/rights, relevant tags and 100% inspection. The browser preview is a visual aid; it does not certify resolution, print quality, transparency or intellectual-property status.
 
-
-## V38 — Product-specific canvas fit and preview
-
-- All 12 recommended product profiles now define their exact Redbubble minimum pixel canvas, exact width-to-height ratio, and a product-specific fit mode.
-- Transparent sticker/apparel/tote artwork uses **CONTAIN** so the complete silhouette is preserved without cropping. Full-bleed products use **COVER** so the exported canvas has no blank bars.
-- Each uploaded product variant receives a canvas preview at the target aspect ratio, with source dimensions, exact export dimensions, fit mode and estimated crop amount.
-- Full-bleed variants with more than 8% source cropping are blocked from ZIP export. Regenerate the artwork using the exact target ratio instead of silently cutting off important content.
-- All exports are PNG files at the exact product pixel dimensions. High-quality image smoothing is enabled during resampling.
-- Redbubble's published dimensions are minimum pixel requirements, not per-product maximums. Universal upload ceiling: 13,500 × 13,500 pixels and 300 MB. The Redbubble uploader preview remains necessary for model-specific templates, camera cutouts, trim, bleed and final product appearance.
-- The current product profiles cover: Sticker, Premium T-shirt, Men's Graphic T-shirt, Phone case, Standard mug, Art print, Cotton tote bag, Hardcover journal, Magnet, Postcard, Coaster and Greeting card.
-
 ## Important data boundaries
 
 - Redbubble does not publish a verified global daily/monthly sales feed for all artists.
