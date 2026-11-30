@@ -25,7 +25,7 @@ export async function requestSignInLink(
       email,
       options: {
         shouldCreateUser: false,
-        emailRedirectTo: `${siteUrl}/auth/callback?next=/`
+        emailRedirectTo: `${siteUrl}/auth/callback?next=/workspace`
       }
     });
 
