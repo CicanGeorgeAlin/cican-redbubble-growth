@@ -31,7 +31,7 @@ test('static HTML element IDs are unique', () => {
 test('all direct application DOM references resolve to a static HTML ID', () => {
   const ids = new Set([...staticMarkup().matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
   const refs = [...inlineScripts[0].matchAll(/\\$\\(["']([^"']+)["']\\)/g)].map(match => match[1]);
-  const missing = [...new Set(refs)].filter(id => !ids.has(id));
+  const dynamicIds = new Set(['intelOpenTarget']);\n  const missing = [...new Set(refs)].filter(id => !ids.has(id) && !dynamicIds.has(id));
   assert.deepEqual(missing, []);
 });
 
