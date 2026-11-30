@@ -42,6 +42,7 @@ test('workspace migration enables ownership-based row-level security', () => {
   assert.match(sql, /byte_size <= 52428800/);
   assert.match(sql, /width <= 13500/);
   assert.match(sql, /height <= 13500/);
+  assert.match(sql, /width::bigint \* height::bigint <= 100000000/);
   assert.match(sql, /revoke all on public\.projects, public\.artwork_assets, public\.audit_events from public, anon, authenticated/);
   assert.match(sql, /grant select, insert, update, delete on public\.projects to authenticated/);
   assert.match(sql, /create or replace function public\.cican_set_updated_at/);
@@ -123,4 +124,10 @@ test('artwork upload validates file bytes and uses private owner-scoped storage'
   assert.match(validator, /MAX_BYTES = 50 \* 1024 \* 1024/);
   assert.match(validator, /MAX_DIMENSION = 13500/);
   assert.match(config, /bodySizeLimit: "51mb"/);
+});
+
+test('storage object paths must also belong to a real project owned by the session', () => {
+  const sql = read('supabase/migrations/0002_private_artwork_storage.sql');
+  assert.equal((sql.match(/p\.id::text = \(storage\.foldername\(name\)\)\[2\]/g) || []).length, 5);
+  assert.equal((sql.match(/p\.owner_id = \(select auth\.uid\(\)\)/g) || []).length, 5);
 });
