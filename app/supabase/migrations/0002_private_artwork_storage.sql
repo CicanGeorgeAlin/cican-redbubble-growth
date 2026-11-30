@@ -27,7 +27,7 @@ begin
   if configured_bucket.file_size_limit is distinct from 52428800 then
     raise exception 'CICAN artwork bucket must enforce a 50 MiB upload limit';
   end if;
-  if not (configured_bucket.allowed_mime_types @> array['image/png','image/jpeg','image/webp']::text[]) then
+  if cardinality(configured_bucket.allowed_mime_types) <> 3 or not (configured_bucket.allowed_mime_types @> array['image/png','image/jpeg','image/webp']::text[]) then
     raise exception 'CICAN artwork bucket must allow only the approved image MIME set';
   end if;
 end;
