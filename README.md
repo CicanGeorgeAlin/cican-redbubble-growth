@@ -310,3 +310,8 @@ The Next.js/Supabase SaaS scaffold is paused and is not required to use the curr
 A separate mobile app will be considered only after the website is complete, deployed, tested and accepted. Until then, the website will be responsive and usable from mobile browsers.
 
 See [AUTOPILOT.md](./AUTOPILOT.md) for the active roadmap and operating constraints.
+
+
+### Active development and release checks
+
+The active release target is the free GitHub Pages website only. The Next.js/Supabase experiment is paused and is not required to run the website. Root CI focuses on the website's source checks, browser workflow, artwork canvas and ZIP export tests. The four-stage website experience is being developed incrementally while preserving the existing workflow.
