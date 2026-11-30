@@ -83,6 +83,9 @@ Data & Privacy Centre explains browser-local storage, lack of CICAN server uploa
 ## Current V13 feature
 Research Lab now records the seller-selected evidence type and confidence alongside each niche assessment, plus the existing checked timestamp, source links, observation notes and scoring inputs. Saved cards display these fields. A pure filtering helper supports text, evidence-type and confidence filtering for future UI use. Existing saved records remain compatible; older records simply have no evidence labels. Labels are self-assessments, not external verification.
 
+## Current V14 feature
+Saved Research now groups repeated niche assessments by normalized title. Sellers can filter by niche text, evidence type and confidence; each group shows assessment history, check timestamps, evidence labels and the score change between the latest two assessments when both scores exist. This describes the seller's own saved research, not external market movement. Older records without evidence metadata remain visible.
+
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
