@@ -356,3 +356,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added a database-level artwork pixel-count check (`width * height <= 100,000,000`) as a second line of defence in addition to the server-side header validator.
 - The previous root CI run [46526266681](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46526266681) passed after the malformed test fixture was corrected. An earlier intermediate run failed while that fixture was malformed; it is superseded by the passing latest run.
 - These are local disposable PostgreSQL/RLS simulations, not a hosted Supabase Storage acceptance test. Do not apply migrations to a real project without explicit approval.
+
+
+### Private artwork preview milestone — 30 November 2026
+- The protected workspace now creates 60-second signed URLs for artwork metadata visible through the authenticated Supabase client and displays previews inside the owning project card.
+- The bucket remains private. The page uses `createSignedUrl` and explicitly does not use public object URLs. Signed URLs are short-lived access links, so they are not stored as permanent asset metadata.
+- Added a static regression assertion for the short expiry and prohibition on public URL generation.
+- The project-scoped Storage RLS migration and two-user PostgreSQL tests passed in root CI run [46527511364](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527511364). The follow-up exact-policy assertion run [46527712968](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527712968) also passed. Pages deployment [46527709868](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527709868) succeeded.
+- Preview rendering is implemented but awaits the next SaaS build and regression run. No hosted Supabase project has been connected; signed URL generation and actual image display remain unverified against a live Supabase service.
