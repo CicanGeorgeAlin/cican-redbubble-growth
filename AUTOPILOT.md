@@ -22,6 +22,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 - V8 recovery branch: `v8-baseline-2026-11-30`
 - V9 recovery branch: `v9-baseline-2026-11-30`
 - V10 recovery branch: `v10-baseline-2026-11-30`
+- V11 recovery branch: `v11-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
@@ -72,10 +73,13 @@ Action Centre groups records by stable listing identity (or normalized name for 
 ## Current V10 feature
 Performance Trends provides a 12-period rolling weekly view for all listings or one selected listing. Sellers can switch between recorded views, sales and earnings, and inspect exact weekly totals and entry counts. The chart distinguishes a week with no saved record from a week with a recorded zero. It uses only local seller-entered records and updates after performance records are saved, deleted, imported or restored. It is descriptive history, not a forecast.
 
+## Current V11 feature
+A first-use onboarding guide explains a three-step workflow: record niche research, create a Listing Doctor draft, then enter real seller performance when available. Each step opens the relevant existing tool. Optional examples prefill forms only; they are not saved, do not create performance records, and are clearly marked as examples. Progress is derived from actual locally saved research, listing drafts and performance records. The guide can be hidden on the current browser using a local preference.
+
 ## Next milestones
-1. Improve seller onboarding and the first-run experience, with optional clearly labelled sample data.
+1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
-3. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
+3. Validate the complete workflow with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
 ## Deployment
 GitHub Pages should publish commits pushed to the configured source branch. Check repository Settings → Pages and the Pages deployment workflow if a commit does not appear on the public site. Never claim a deployment is live solely because a Git commit succeeded.
