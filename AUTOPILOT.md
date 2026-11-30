@@ -92,6 +92,9 @@ Saved niche-research cards now offer a direct handoff into Listing Doctor. The h
 ## Current V16 feature
 Listing Intelligence now includes a Listing Portfolio. It lists saved Listing Doctor drafts and joins manually entered performance records using stable listing IDs; legacy drafts without an ID fall back to normalized title matching. Each card shows saved niche/style, research provenance (when carried forward), evidence type, confidence and source count, plus views/sales/earnings and record dates for the selected analysis window. Drafts without matching records explicitly say performance is not recorded; they are not treated as zero-performing listings. All figures remain seller-entered and are not fetched from Redbubble.
 
+## Current V19 feature
+The Action Centre adds a Daily Review panel with open, due-today and overdue counts plus a prioritised queue. Tasks accept optional seller-set due dates, editable from each task card. The dashboard uses the device's local calendar date and only classifies tasks that are not completed. No deadlines are invented; tasks without a due date remain undated. Daily Review is derived from the browser-local task list.
+
 ## Current V18 feature
 The Action Centre includes an Improvement Tasks workspace. Tasks can be created manually or from a Listing Portfolio recommendation, linked to a listing, annotated, moved between Open / In progress / Completed, and deleted. Duplicate open tasks for the same listing/action are prevented. Tasks are stored locally under cicanGrowthTasks, included in full backups/restores and privacy counts, and removed by the confirmed delete action.
 
