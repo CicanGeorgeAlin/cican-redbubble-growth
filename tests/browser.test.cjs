@@ -155,3 +155,80 @@ test('production PNG export rejects a cover-fit source that exceeds the crop lim
   assert.match(message, /would crop/i);
   await page.close();
 });
+
+
+test('complete multi-product UI workflow exports every recommended PNG in one valid ZIP', async () => {
+  const context = await browser.newContext({ acceptDownloads: true });
+  const page = await context.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(origin);
+  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  await page.locator('#ideas [data-open]').first().click();
+  await page.waitForFunction(() => document.querySelectorAll('#variantUploads [data-vfile]').length >= 3);
+
+  const productIds = await page.locator('#variantUploads [data-vfile]').evaluateAll(nodes => nodes.map(node => node.dataset.vfile));
+  assert.ok(productIds.length >= 3 && productIds.length <= 5, 'the design should have its complete tailored product range');
+
+  // A tiny browser-generated source is expanded by the real production renderer.
+  const fixture = await page.evaluate(async () => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 32; canvas.height = 32;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#e34b28';
+    ctx.fillRect(6, 6, 20, 20);
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+    return await blob.arrayBuffer();
+  });
+  const buffer = Buffer.from(fixture);
+  for (const id of productIds) {
+    await page.locator('[data-vfile="' + id + '"]').setInputFiles({
+      name: id + '-fixture.png',
+      mimeType: 'image/png',
+      buffer
+    });
+  }
+
+  await page.waitForFunction(() => {
+    const button = document.querySelector('#exportProductZip');
+    return button && !button.disabled;
+  });
+  const downloadPromise = page.waitForEvent('download');
+  await page.locator('#exportProductZip').click();
+  const download = await downloadPromise;
+  const zipPath = await download.path();
+  assert.ok(zipPath);
+  const zip = fs.readFileSync(zipPath);
+  assert.equal(zip.readUInt32LE(zip.length - 22), 0x06054b50, 'ZIP end-of-central-directory record should exist');
+
+  const eocd = zip.length - 22;
+  const entries = zip.readUInt16LE(eocd + 10);
+  assert.equal(entries, productIds.length, 'ZIP should contain every recommended product image');
+  let offset = zip.readUInt32LE(eocd + 16);
+  const names = [];
+  const dimensions = [];
+  for (let i = 0; i < entries; i++) {
+    assert.equal(zip.readUInt32LE(offset), 0x02014b50, 'central directory entry signature');
+    const method = zip.readUInt16LE(offset + 10);
+    const compressedSize = zip.readUInt32LE(offset + 20);
+    const nameLength = zip.readUInt16LE(offset + 28);
+    const extraLength = zip.readUInt16LE(offset + 30);
+    const commentLength = zip.readUInt16LE(offset + 32);
+    const localOffset = zip.readUInt32LE(offset + 42);
+    const name = zip.subarray(offset + 46, offset + 46 + nameLength).toString('utf8');
+    names.push(name);
+    assert.ok(name.endsWith('.png'));
+    assert.equal(method, 0, 'production ZIP uses stored PNG payloads');
+    assert.equal(zip.readUInt32LE(localOffset), 0x04034b50, 'local file header signature');
+    const localNameLength = zip.readUInt16LE(localOffset + 26);
+    const localExtraLength = zip.readUInt16LE(localOffset + 28);
+    const dataStart = localOffset + 30 + localNameLength + localExtraLength;
+    const png = zip.subarray(dataStart, dataStart + compressedSize);
+    assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(png.toString('ascii', 12, 16), 'IHDR');
+    dimensions.push([png.readUInt32BE(16), png.readUInt32BE(20)]);
+    offset += 46 + nameLength + extraLength + commentLength;
+  }
+  assert.equal(new Set(names).size, productIds.length, 'every product filename should be unique');
+  assert.ok(dimensions.every(([w, h]) => w > 0 && h > 0), 'every exported PNG should have valid dimensions');
+  await context.close();
+});
