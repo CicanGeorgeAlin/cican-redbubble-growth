@@ -102,7 +102,7 @@ print:{label:"Art print",dims:"3840 × 3840 px",ratio:"1:1 square",file:"high-re
 greeting:{label:"Greeting card",dims:"2400 × 1600 px",ratio:"3:2 landscape",file:"high-resolution JPEG or PNG",bg:"background included",spec:"Landscape card composition, reserve calm negative space for a greeting, keep important elements inside safe margins, and read clearly at card size."}
 };
 function updateProductSpec(){const p=productProfiles[$("productType").value];$("productSpec").textContent=p.dims+" · "+p.ratio+" · "+p.file+". "+p.spec;}
-$("productType").addEventListener("change",()=>{updateProductSpec();if(selected)openIdea(selected.id)});
+$("productType").addEventListener("change",()=>{updateProductSpec();if(selected){selected.productType=$("productType").value;openIdea(selected.id)}});
 function openIdea(id){
 selected=ideas.find(x=>x.id===id);if(!selected)return;
 const preferred={"Animals & pets":"sticker","Hobbies & identity":"premium-tee","Lifestyle & humour":"premium-tee","Nature & aesthetics":"print","Seasonal & occasions":"greeting"};
