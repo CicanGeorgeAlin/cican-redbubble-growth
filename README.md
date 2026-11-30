@@ -5,10 +5,10 @@ Research smarter. Create strategically. Grow with intention.
 
 ## Current modules
 - **Trend Radar:** curated research prompts plus a structured Research Lab for recording demand signals, competition opportunity, creative fit, evergreen potential, source links and observation notes. The score is a transparent prioritisation aid, not live marketplace data.
-- **Listing Doctor:** an editorial checklist with title-length guidance, repeated-word detection, user-prioritised keyword phrases and tag ideas generated from the seller's own description. Its score is a transparent writing checklist, not a ranking or sales prediction.
+- **Listing Doctor:** an editorial checklist with title-length guidance, repeated-word detection, user-prioritised keyword phrases and tag ideas generated from the seller's own description. Save a draft with a unique local identity and link later performance records to that draft. Its score is a transparent writing checklist, not a ranking or sales prediction.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
 - **Saved Research:** local browser history, observation notes, evidence links, JSON export, full-workspace backup/restore and side-by-side comparison of up to four saved niche assessments.
-- **Seller Performance Tracker:** manually record listing-level views, sales, earnings and notes; filter summaries to all dates, the last 30 days or 90 days; compare totals by design; import/export CSV with strict date validation and exact-duplicate protection. Included in full-workspace JSON backups. No Redbubble account connection or scraping.
+- **Seller Performance Tracker:** manually record listing-level views, sales, earnings and notes; link records to saved Listing Doctor drafts; filter summaries to all dates, the last 30 days or 90 days; compare totals by design identity; import/export CSV with strict date validation and exact-duplicate protection. Listing identities are preserved in CSV and full-workspace JSON backups. No Redbubble account connection or scraping.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step, dependencies, API keys or paid services.
