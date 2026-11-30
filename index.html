@@ -145,22 +145,24 @@ const productRecommendations={
 };
 function recommendationFor(id){return productRecommendations[id]||{primary:"sticker",secondary:["graphic-tee","print"],reason:"Choose the format that best preserves the artwork's silhouette and detail."};}
 function productLabel(id){return productProfiles[id]?.label||id;}
-function recommendationMarkup(id){const r=recommendationFor(id);const ordered=[r.primary,...r.secondary];return '<div class="recommend"><b>EXACT PLAN: 3 PRODUCT TYPES FOR THIS DESIGN</b>'+ordered.map((pid,i)=>'<span><strong>'+(i+1)+'. '+(i===0?'PRIMARY · CREATE FIRST':'SECONDARY · CREATE NEXT')+': '+esc(productLabel(pid))+'</strong> — '+esc(productProfiles[pid].dims)+' · '+esc(productProfiles[pid].file)+'</span>').join('')+'<small>'+esc(r.reason)+'</small><small>Count means 3 distinct Redbubble product types, not 3 physical units. Redbubble may offer multiple size and colour options within each listing.</small></div>';}
+const redbubbleUploadLimit="13,500 × 13,500 px maximum canvas; 300 MB maximum file size";
+function dimensionNote(){return "Product canvas is the published Redbubble minimum that covers its printable area where specified. Universal upload ceiling: "+redbubbleUploadLimit+". There is no separate published maximum canvas for each product.";}
+function recommendationMarkup(id){const r=recommendationFor(id);const ordered=[r.primary,...r.secondary];return '<div class="recommend"><b>EXACT PLAN: 3 PRODUCT TYPES FOR THIS DESIGN</b>'+ordered.map((pid,i)=>'<span><strong>'+(i+1)+'. '+(i===0?'PRIMARY · CREATE FIRST':'SECONDARY · CREATE NEXT')+': '+esc(productLabel(pid))+'</strong> — '+esc(productProfiles[pid].dims)+' · '+esc(productProfiles[pid].ratio)+' · '+esc(productProfiles[pid].file)+'</span>').join('')+'<small>'+esc(r.reason)+'</small><small>'+esc(dimensionNote())+'</small><small>Count means 3 distinct Redbubble product types, not 3 physical units. Redbubble may offer multiple size and colour options within each listing.</small></div>';}
 
 function renderIdeas(){$("count").textContent=ideas.length+" concepts";$("ideas").innerHTML=ideas.map((x,i)=>'<article class="idea"><div class="top"><span class="pill">'+esc(x.lane)+'</span><span class="score">#'+String(i+1).padStart(2,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.desc)+'</p>'+recommendationMarkup(x.id)+'<div class="tiny">Demand evidence: <b>'+(x.research?"Assessed · "+x.research.score+"/100":"Not checked") +'</b></div><a class="tiny" target="_blank" rel="noopener" href="https://www.redbubble.com/shop/?query='+encodeURIComponent(x.title)+'">Check Redbubble ↗</a><button class="btn" data-open="'+x.id+'">BUILD LISTING PACK</button></article>').join("");document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openIdea(b.dataset.open)));refreshNextAction()}
 const productProfiles={
-sticker:{label:"Sticker",dims:"2800 × 2800 px",ratio:"1:1 square",file:"transparent PNG",bg:"transparent",spec:"Bold die-cut silhouette, clean outer contour, generous edge clearance, no white border baked into artwork, and details readable at small sticker sizes."},
-"premium-tee":{label:"Premium T-shirt",dims:"2875 × 3900 px",ratio:"3:4 portrait",file:"transparent PNG",bg:"transparent",spec:"Centered chest graphic, balanced negative space, bold readable shapes, no tiny text or hairline details, and contrast suitable for light and dark fabric."},
-"graphic-tee":{label:"Men's Graphic T-shirt",dims:"3873 × 4814 px",ratio:"4:5 portrait",file:"transparent PNG",bg:"transparent",spec:"Tall centered apparel composition, robust line weights, strong silhouette, high contrast on light and dark garments, and no shirt mockup."},
-phone:{label:"Phone case",dims:"1187 × 1852 px minimum",ratio:"2:3 portrait",file:"high-resolution PNG or JPEG",bg:"full bleed",spec:"Full-coverage composition or seamless repeat pattern; keep focal details clear of camera cutout and edge-crop zones; extend background to all edges."},
-mug:{label:"Standard mug",dims:"2700 × 1120 px",ratio:"2.4:1 landscape",file:"PNG or JPEG",bg:"full width",spec:"Wide horizontal wrap composition, balanced left-to-right flow, key artwork away from extreme edges and handle zones, readable at a glance."},
-print:{label:"Art print",dims:"3840 × 3840 px",ratio:"1:1 square",file:"high-resolution JPEG or PNG",bg:"background included",spec:"Gallery-ready square composition, intentional background, clear focal hierarchy, refined detail and breathing room around the artwork."},
-tote:{label:"Cotton tote bag",dims:"2400 × 3200 px",ratio:"3:4 portrait",file:"transparent PNG",bg:"transparent or full coverage",spec:"A clear central illustration or simple repeat, strong silhouette, readable at arm’s length, and balanced placement on a vertical bag."},
-notebook:{label:"Hardcover journal",dims:"3502 × 2385 px",ratio:"3:2 landscape",file:"high-resolution PNG or JPEG",bg:"full cover",spec:"A cohesive cover composition with a strong focal point, controlled detail, and enough visual calm for a premium stationery feel."},
-magnet:{label:"Magnet",dims:"2800 × 2800 px",ratio:"1:1 square",file:"PNG or JPEG",bg:"square artwork",spec:"A compact, high-contrast icon or character with a clear silhouette that reads from a distance."},
-postcard:{label:"Postcard",dims:"2400 × 1600 px",ratio:"3:2 landscape",file:"high-resolution PNG or JPEG",bg:"background included",spec:"A landscape scene or greeting composition with a clear focal point and safe margins for printed edges."},
-coaster:{label:"Coaster",dims:"1860 × 1860 px",ratio:"1:1 square",file:"PNG or JPEG",bg:"square artwork",spec:"A bold central motif or simple repeat with strong contrast and no fine details near the edge."},
-greeting:{label:"Greeting card",dims:"2400 × 1600 px",ratio:"3:2 landscape",file:"high-resolution JPEG or PNG",bg:"background included",spec:"Landscape card composition, reserve calm negative space for a greeting, keep important elements inside safe margins, and read clearly at card size."}
+sticker:{label:"Sticker",dims:"2800 × 2800 px",ratio:"1.000:1 square",file:"transparent PNG",bg:"transparent",spec:"Bold die-cut silhouette, clean outer contour, generous edge clearance, no white border baked into artwork, and details readable at small sticker sizes."},
+"premium-tee":{label:"Premium T-shirt",dims:"2875 × 3900 px",ratio:"0.737:1 portrait",file:"transparent PNG",bg:"transparent",spec:"Centered chest graphic, balanced negative space, bold readable shapes, no tiny text or hairline details, and contrast suitable for light and dark fabric."},
+"graphic-tee":{label:"Men's Graphic T-shirt",dims:"3873 × 4814 px",ratio:"0.805:1 portrait",file:"transparent PNG",bg:"transparent",spec:"Tall centered apparel composition, robust line weights, strong silhouette, high contrast on light and dark garments, and no shirt mockup."},
+phone:{label:"Phone case",dims:"1187 × 1852 px",ratio:"0.641:1 portrait",file:"high-resolution PNG or JPEG",bg:"full bleed",spec:"Create at the exact 1187 × 1852 px canvas (0.641:1). Full-bleed artwork must cover every edge with no blank bars. Keep faces, text and key details inside a central safe zone away from camera cutouts and edge crops. Compose natively for this narrow phone-case shape; do not reuse a square or 2:3 layout."},
+mug:{label:"Standard mug",dims:"2700 × 1120 px",ratio:"2.411:1 landscape",file:"PNG or JPEG",bg:"full width",spec:"Wide horizontal wrap composition, balanced left-to-right flow, key artwork away from extreme edges and handle zones, readable at a glance."},
+print:{label:"Art print",dims:"3840 × 3840 px",ratio:"1.000:1 square",file:"high-resolution JPEG or PNG",bg:"background included",spec:"Gallery-ready square composition, intentional background, clear focal hierarchy, refined detail and breathing room around the artwork."},
+tote:{label:"Cotton tote bag",dims:"2400 × 3200 px",ratio:"0.750:1 portrait",file:"transparent PNG",bg:"transparent or full coverage",spec:"A clear central illustration or simple repeat, strong silhouette, readable at arm’s length, and balanced placement on a vertical bag."},
+notebook:{label:"Hardcover journal",dims:"3502 × 2385 px",ratio:"1.468:1 landscape",file:"high-resolution PNG or JPEG",bg:"full cover",spec:"A cohesive cover composition with a strong focal point, controlled detail, and enough visual calm for a premium stationery feel."},
+magnet:{label:"Magnet",dims:"2800 × 2800 px",ratio:"1.000:1 square",file:"PNG or JPEG",bg:"square artwork",spec:"A compact, high-contrast icon or character with a clear silhouette that reads from a distance."},
+postcard:{label:"Postcard",dims:"2400 × 1600 px",ratio:"1.500:1 landscape",file:"high-resolution PNG or JPEG",bg:"background included",spec:"A landscape scene or greeting composition with a clear focal point and safe margins for printed edges."},
+coaster:{label:"Coaster",dims:"1860 × 1860 px",ratio:"1.000:1 square",file:"PNG or JPEG",bg:"square artwork",spec:"A bold central motif or simple repeat with strong contrast and no fine details near the edge."},
+greeting:{label:"Greeting card",dims:"2400 × 1600 px",ratio:"1.500:1 landscape",file:"high-resolution JPEG or PNG",bg:"background included",spec:"Landscape card composition, reserve calm negative space for a greeting, keep important elements inside safe margins, and read clearly at card size."}
 };
 
 // V33 premium product collection workflow
@@ -170,7 +172,7 @@ function promptForProduct(productId){
  const p=productProfiles[productId];
  const r=recommendationFor(selected.id);
  return "Create a DISTINCT, original product-specific artwork variation for CICAN design: "+selected.title+". Concept: "+selected.desc+
- "\nTARGET PRODUCT: "+p.label+".\nEXACT CANVAS: "+p.dims+" pixels, "+p.ratio+" aspect ratio. Design for this product's physical printable area; do not stretch, reuse a mockup, or simply crop another product's composition."+
+ "\nTARGET PRODUCT: "+p.label+".\nEXACT CANVAS: "+p.dims+" pixels, "+p.ratio+" exact width-to-height ratio. This is the product-specific Redbubble minimum canvas; the universal upload ceiling is 13,500 × 13,500 px and 300 MB. Design for this product's physical printable area; do not stretch, reuse a mockup, or simply crop another product's composition."+
  "\nPRODUCT-SPECIFIC ART DIRECTION: "+p.spec+
  "\nFILE: "+p.file+"; background: "+p.bg+". Export a clean high-resolution image with no watermark, no product mockup, no brand logo and no border baked in unless the design itself calls for it."+
  "\nCOLLECTION CONSISTENCY: keep the same recognisable subject, character, palette and visual identity as the other versions in this collection, but re-compose the artwork naturally for this product's shape and use."+
@@ -206,8 +208,8 @@ function makeZip(files){
 async function imageToProductPng(file,id){
  const p=productProfiles[id],dims=p.dims.match(/(\d+)\s*×\s*(\d+)/);if(!dims)throw Error("Missing pixel dimensions for "+p.label);
  const w=+dims[1],h=+dims[2],img=await createImageBitmap(file),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
- const ctx=canvas.getContext("2d");ctx.clearRect(0,0,w,h);
- const fit=["sticker","premium-tee","graphic-tee","magnet"].includes(id);
+ const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.clearRect(0,0,w,h);
+ const contain=["sticker","premium-tee","graphic-tee","magnet"].includes(id);
  const scale=fit?Math.min(w/img.width,h/img.height):Math.max(w/img.width,h/img.height);
  const dw=img.width*scale,dh=img.height*scale;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);img.close();
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error("Could not export "+p.label);
@@ -222,7 +224,7 @@ $("exportProductZip").addEventListener("click",async()=>{
  }catch(err){$("exportStatus").textContent="Export failed: "+err.message;}finally{btn.disabled=false;btn.textContent="DOWNLOAD COMPLETE PRODUCT ZIP";}
 });
 
-function updateProductSpec(){const p=productProfiles[$("productType").value];$("productSpec").textContent=p.dims+" · "+p.ratio+" · "+p.file+". "+p.spec;}
+function updateProductSpec(){const p=productProfiles[$("productType").value];$("productSpec").textContent=p.dims+" · "+p.ratio+" · "+p.file+". "+p.spec+" "+dimensionNote();}
 $("productType").addEventListener("change",()=>{updateProductSpec();if(selected){selected.productType=$("productType").value;openIdea(selected.id)}});
 function openIdea(id){
 selected=ideas.find(x=>x.id===id);if(!selected)return;
