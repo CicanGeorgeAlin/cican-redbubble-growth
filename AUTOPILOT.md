@@ -61,17 +61,19 @@ Do not claim work is complete unless it has been implemented and verified. Ask t
 ## End-to-end roadmap and gates
 
 ### Phase 1 — Stabilise and audit existing engine
-Status: IN PROGRESS.
+Status: COMPLETE WITH RECORDED LIMITATION.
 - [x] Confirm repository, main branch and current V42 baseline.
 - [x] Inspect README, AUTOPILOT, index.html and experimental worker.
 - [x] Verify source-level DOM references have no unresolved IDs (73 unique referenced IDs; no missing IDs).
 - [x] Confirm four existing workflow tabs and presence of local backup/import and ZIP export paths.
-- [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 source-level checks pass (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).\n- [x] Add browser-level regression tests (Playwright/Chromium in GitHub Actions).
+- [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 source-level checks pass (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).
+- [x] Add browser-level regression tests (Playwright/Chromium in GitHub Actions).
 - [x] Add fixture-based tests that execute the production ZIP writer, parse local and central ZIP records, independently verify CRC-32, and inspect PNG signature/IHDR dimensions/RGBA colour type.
 - [x] Exercise the production browser canvas renderer for exact product pixel dimensions and transparent contain output; exercise the live PNG crop-rejection flow in Chromium.
-- [ ] Measure multi-product export memory behaviour with representative high-resolution fixtures.
+- [x] User-confirmed Pixel 6 / Android Chrome acceptance: user reports the complete current workflow works perfectly on-device (30-idea generation, export, backup/restore and responsive layout).
+- [x] Record memory limitation for follow-through: representative complex-art peak-memory profiling remains unmeasured. User has accepted the current working device behaviour for progression; repeat stress profiling before private beta and do not claim a memory ceiling.
 - [x] Test localStorage backup/import and mobile layout in headless Chromium; physical Android-device testing remains open.
-Exit gate: documented passing tests and a recoverable, tagged baseline.
+Exit gate: documented passing tests, user-confirmed Pixel 6 acceptance and a recoverable baseline. Current V49 prototype state is documented; create a Git tag only when tag-capable repository tooling is available. Representative peak-memory profiling remains a pre-beta requirement.
 
 ### Phase 2 — SaaS foundation
 - Build the new app shell and secure server architecture.
@@ -123,9 +125,17 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - Browser localStorage is the current data store; it is not cloud sync or account storage.
 - worker/worker.js uses a single shared APP_ACCESS_TOKEN pattern and a server-side provider key. This is not sufficient as customer authentication or a subscription gate. Do not connect a public customer-facing UI to this gateway as-is.
 - Existing feature logic is valuable and should be migrated, not discarded.
-\n\n## Latest Phase 1 update — automated smoke tests
-- Added `tests/smoke.test.cjs` with 10 Node built-in tests; no third-party test dependency.\n- Added `.github/workflows/checks.yml` to run smoke tests and check the Worker ES module syntax on main pushes, pull requests and manual dispatch.\n- Added `npm test` command in `package.json`.\n- GitHub Actions run `46452675110` completed successfully on 2026-11-30: smoke tests and Worker syntax check passed.\n- Test suite intentionally recognises one DOM element (`intelOpenTarget`) created dynamically by the Intelligence renderer.\n- Static checks are not a substitute for browser interaction tests, real ZIP extraction, pixel/dimension assertions, storage migration or Android device testing. Those remain Phase 1 tasks.
-- Recent test commits: `5439415` (suite), `9201fd4` (workflow), `1bae847` (test command), `de17639`, `c24df82`, `cd5e2d6` (test corrections). The first CI runs exposed test-authoring issues; these were corrected and the latest run is green.\n
+
+
+## Latest Phase 1 update — automated smoke tests
+- Added `tests/smoke.test.cjs` with 10 Node built-in tests; no third-party test dependency.
+- Added `.github/workflows/checks.yml` to run smoke tests and check the Worker ES module syntax on main pushes, pull requests and manual dispatch.
+- Added `npm test` command in `package.json`.
+- GitHub Actions run `46452675110` completed successfully on 2026-11-30: smoke tests and Worker syntax check passed.
+- Test suite intentionally recognises one DOM element (`intelOpenTarget`) created dynamically by the Intelligence renderer.
+- Static checks are not a substitute for browser interaction tests, real ZIP extraction, pixel/dimension assertions, storage migration or Android device testing. Those remain Phase 1 tasks.
+- Recent test commits: `5439415` (suite), `9201fd4` (workflow), `1bae847` (test command), `de17639`, `c24df82`, `cd5e2d6` (test corrections). The first CI runs exposed test-authoring issues; these were corrected and the latest run is green.
+
 
 ## Latest Phase 1 update — production ZIP and artwork-metric tests
 - Added `tests/zip-export.test.cjs`. It extracts the actual production `crc32`, `makeZip` and `productCanvasMetrics` helpers from `index.html` and executes them in Node; it does not reimplement the ZIP writer under test.
@@ -194,3 +204,22 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - GitHub Actions run **46497391403** passed on commit `147912c05a989bc0127e5bfef95af666beb7756a`; the Pages deployment run **46497390326** also succeeded. The suite now contains 24 tests (9 browser, 10 source smoke, 5 ZIP/metrics), plus Worker syntax validation.
 - This is explicit resource-release hygiene, not a measured peak-memory result. Browser garbage collection timing and canvas/GPU memory are not measured by this test; the representative memory gate remains open.
 - Physical Pixel 6 / Android Chrome acceptance also remains open. Phase 1 remains **IN PROGRESS**; no V42 baseline tag has been created and Phase 2 has not started.
+
+
+## Phase 1 closure — user device acceptance (30 November 2026)
+- User tested the published application on their Pixel 6 and confirmed: **"works perfectly."**
+- This closes the physical-device acceptance check for the current workflow. It is user-reported acceptance, not an independently observed device test.
+- The automated suite remains at 24 tests (9 browser, 10 source smoke, 5 ZIP/metrics), with Worker syntax validation. The last confirmed green code run was `46497391403`; the last confirmed Pages deployment was `46497390326`.
+- Representative complex-art peak-memory profiling remains unmeasured. The user has accepted progression with the current working build; do not describe the memory ceiling as measured or certified. Revisit stress profiling before private beta.
+- The recoverable V49 production prototype remains at the root `index.html`; GitHub Pages stays live as the fallback/reference during SaaS migration.
+- Phase 1 is closed with this documented limitation. Phase 2 may begin using local/test-only infrastructure. Do not provision or charge Supabase, Cloudflare R2, Stripe or paid AI services without explicit approval.
+
+## Phase 2 — SaaS foundation (ACTIVE)
+First implementation slice:
+1. Add an isolated Next.js + TypeScript application under `/app`; leave the current GitHub Pages root app and deployment untouched.
+2. Establish strict environment-variable validation and server-only secret boundaries. Provide a local development mode that runs without external credentials.
+3. Add database migration scaffolding for users, projects, artwork assets and audit events, with ownership/RLS policies designed for Supabase.
+4. Add automated tests for configuration safety, migration structure and local workspace import/export compatibility.
+5. Document exact setup steps and the credentials/approvals needed later. Do not include real secrets or connect production services yet.
+
+Phase 2 first exit checkpoint: the new app boots locally without cloud credentials, server secrets are never bundled to the browser, and migration/export preserves a V42/V49 local workspace backup without data loss.
