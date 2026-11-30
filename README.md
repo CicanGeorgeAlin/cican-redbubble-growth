@@ -120,5 +120,6 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - Adds fixture-based tests that execute the production ZIP writer and validate the resulting ZIP end-of-directory record, central directory, local file headers, entry contents and independently calculated CRC-32 values.
 - Checks a PNG fixture's signature, IHDR dimensions and RGBA colour type after ZIP packaging.
 - Exercises production product-canvas crop metrics for contain and cover cases and asserts the existing 8% crop rejection boundary remains in place.
-- `npm test` runs all Node test files; GitHub Actions run **46453776018** passed on 30 November 2026.
+- `npm test` runs all Node test files; GitHub Actions run **46454029652** passed all 15 tests and the Worker syntax check on 30 November 2026.
+- The archive parser uncovered and led to a fix for a missing 2-byte ZIP central-directory field that misaligned local-file offsets. A separate PNG-fixture endian issue in the test was also corrected.
 - Browser canvas rendering, real UI-driven multi-product downloads, exact output pixel dimensions/transparency and memory profiling remain unverified and are still Phase 1 work.
