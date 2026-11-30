@@ -194,3 +194,9 @@ A separate Next.js / TypeScript application is being built in `app/`. The existi
 - Initial Supabase schema migration for user-owned projects, artwork metadata and audit events with row-level security. It has not been applied to a live database.
 - Dedicated CI workflow for type-checking, linting and building without cloud credentials.
 - No account sync, cloud storage, payments or live external services are connected yet.
+
+
+## Workspace migration preview
+The new SaaS foundation includes a local-only import/export preview for the original V42/V49 JSON backup format. It validates the four existing workspace collections (ideas, prepared design IDs, saved listing packs and performance records), preserves record fields, and writes a versioned transfer envelope. It does not upload anything or connect an account.
+
+**Important:** the original browser JSON backup stores workspace records only. Uploaded artwork image files are not included in that JSON export and must be kept separately. The transfer preview does not pretend to migrate image binaries.
