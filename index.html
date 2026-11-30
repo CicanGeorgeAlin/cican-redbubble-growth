@@ -48,7 +48,7 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
     <div class="field"><label for="researchCompetition">Competition opportunity (1–5)</label><select id="researchCompetition"><option value="1">1 · Extremely crowded</option><option value="2">2 · Crowded</option><option value="3" selected>3 · Moderate</option><option value="4">4 · Some room to differentiate</option><option value="5">5 · Few directly relevant results</option></select></div>
     <div class="field"><label for="researchFit">Creative fit (1–5)</label><select id="researchFit"><option value="1">1 · Poor fit</option><option value="2">2 · Limited</option><option value="3" selected>3 · Good</option><option value="4">4 · Very good</option><option value="5">5 · Strong original angle</option></select></div>
     <div class="field"><label for="researchEvergreen">Evergreen potential (1–5)</label><select id="researchEvergreen"><option value="1">1 · Very short-lived</option><option value="2">2 · Mostly seasonal</option><option value="3" selected>3 · Mixed</option><option value="4">4 · Mostly year-round</option><option value="5">5 · Year-round subject</option></select></div>
-    <div class="field full"><label for="researchSources">Evidence source links (one URL per line)</label><textarea id="researchSources" placeholder="https://trends.google.com/...&#10;https://www.redbubble.com/..."></textarea></div>
+    <div class="field"><label for="researchEvidenceType">Evidence type</label><select id="researchEvidenceType"><option value="Marketplace observation">Marketplace observation</option><option value="Google Trends">Google Trends</option><option value="Competitor review">Competitor review</option><option value="Own shop data">Own shop data</option><option value="Other external source">Other external source</option></select></div><div class="field"><label for="researchConfidence">Evidence confidence</label><select id="researchConfidence"><option value="Low">Low · early signal</option><option value="Medium" selected>Medium · some support</option><option value="High">High · multiple relevant checks</option></select></div><div class="field full"><label for="researchSources">Evidence source links (one URL per line)</label><textarea id="researchSources" placeholder="https://trends.google.com/...&#10;https://www.redbubble.com/..."></textarea></div>
     <div class="field full"><label for="researchNotes">What did you observe?</label><textarea id="researchNotes" placeholder="Record search terms, visible result counts, recurring designs, gaps, date checked and anything that could change your judgement."></textarea></div>
   </div>
   <div class="actions"><button class="btn" id="evaluateResearch">Evaluate & save research</button><button class="btn secondary" id="clearResearch">Clear form</button></div>
@@ -111,7 +111,12 @@ const trends=[
 function renderTrends(){ $('#trendCards').innerHTML=trends.map((t,i)=>'<article class="card"><div class="eyebrow">'+t.type+'</div><h3>'+t.title+'</h3><p>'+t.desc+'</p>'+t.tags.map(x=>'<span class="tag">'+x+'</span>').join('')+'<div class="actions"><button class="btn secondary small" data-save-trend="'+i+'">Save idea</button><a class="btn secondary small" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?q='+encodeURIComponent(t.q)+'">Validate ↗</a></div></article>').join('');}
 function getSaved(){try{return JSON.parse(localStorage.getItem('cicanGrowthSaved')||'[]')}catch{return []}}
 function save(item,allowHistory=false){const a=getSaved();if(allowHistory||!a.some(x=>x.title===item.title&&x.kind===item.kind)){a.unshift({...item,savedAt:new Date().toISOString()});localStorage.setItem('cicanGrowthSaved',JSON.stringify(a));}refreshSaved();updateOnboarding();if($('#privacyStats'))renderPrivacyCentre()}
-function safeSource(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
+
+function filterResearchRecords(records,query,type,confidence){
+ const q=String(query||'').trim().toLowerCase();
+ return records.filter(x=>(!q||[x.title,x.detail,x.notes].some(v=>String(v||'').toLowerCase().includes(q)))&&(!type||x.evidenceType===type)&&(!confidence||x.confidence===confidence));
+}
+\nfunction safeSource(url){try{const u=new URL(url);return ['http:','https:'].includes(u.protocol)?u.href:null}catch{return null}}
 function refreshSaved(){
  const a=getSaved();$('#savedCount').textContent=a.length+' saved '+(a.length===1?'idea':'ideas');
  $('#savedList').innerHTML=a.length?a.map((x,i)=>{
@@ -119,7 +124,7 @@ function refreshSaved(){
   const links=Array.isArray(x.sources)?x.sources.map(s=>safeSource(s)).filter(Boolean):[];
   return '<article class="card" style="margin-bottom:10px"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.kind||'Research')+' · '+new Date(x.savedAt||Date.now()).toLocaleDateString()+'</div><div class="muted">'+esc(x.detail||'')+'</div></div><button class="btn secondary small" data-remove="'+i+'">Remove</button></div>'+
   (comparable?'<label style="display:flex;align-items:center;gap:8px;margin-top:10px"><input type="checkbox" data-compare="'+i+'" style="width:auto"> Add to comparison</label>':'')+
-  (x.notes?'<p class="muted" style="margin:10px 0 4px"><strong>Observation:</strong> '+esc(x.notes)+'</p>':'')+
+  (x.evidenceType?'<div class="tag">Evidence: '+esc(x.evidenceType)+'</div>':'')+(x.confidence?'<div class="tag">Confidence: '+esc(x.confidence)+'</div>':'')+(x.checkedAt?'<div class="muted">Checked: '+esc(new Date(x.checkedAt).toLocaleString())+'</div>':'')+(x.notes?'<p class="muted" style="margin:10px 0 4px"><strong>Observation:</strong> '+esc(x.notes)+'</p>':'')+
   (links.length?'<div style="margin-top:8px"><span class="eyebrow">Evidence sources</span><ul>'+links.map(u=>'<li><a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(new URL(u).hostname)+'</a></li>').join('')+'</ul></div>':'')+
   (comparable?'<div class="tag">Score '+x.score+'/100</div>':'')+(x.listingId?'<div class="actions"><button class="btn secondary small" data-track-listing="'+esc(x.listingId)+'">Record performance</button></div>':'')+'</article>';
  }).join(''):'<div class="saved-empty">Nothing saved yet. Save a trend or opportunity to build your research library.</div>';
@@ -144,7 +149,7 @@ $('#dismissOnboarding').addEventListener('click',()=>{localStorage.setItem('cica
 $('#startResearch').addEventListener('click',()=>openWorkspaceTab('radar'));
 $('#startDraft').addEventListener('click',()=>openWorkspaceTab('doctor'));
 $('#startTracking').addEventListener('click',()=>openWorkspaceTab('performance'));
-$('#sampleResearch').addEventListener('click',()=>{openWorkspaceTab('radar');$('#researchNiche').value='Woodland mushroom line art';$('#researchDemand').value='3';$('#researchCompetition').value='4';$('#researchFit').value='5';$('#researchEvergreen').value='4';$('#researchSources').value='';$('#researchNotes').value='EXAMPLE ONLY — replace this with observations and evidence you actually verify.';$('#researchNiche').focus()});
+$('#sampleResearch').addEventListener('click',()=>{openWorkspaceTab('radar');$('#researchNiche').value='Woodland mushroom line art';$('#researchEvidenceType').value='Marketplace observation';$('#researchConfidence').value='Medium';$('#researchDemand').value='3';$('#researchCompetition').value='4';$('#researchFit').value='5';$('#researchEvergreen').value='4';$('#researchSources').value='';$('#researchNotes').value='EXAMPLE ONLY — replace this with observations and evidence you actually verify.';$('#researchNiche').focus()});
 $('#sampleDraft').addEventListener('click',()=>{openWorkspaceTab('doctor');$('#artTitle').value='Woodland Mushroom Botanical Illustration';$('#artDesc').value='An original botanical line-art illustration featuring a cluster of woodland mushrooms, fine natural textures and a calm nature-inspired composition.';$('#artNiche').value='Woodland mushrooms';$('#artStyle').value='Minimalist line art';$('#artKeywords').value='mushroom illustration, woodland nature, botanical line art';$('#artTitle').focus()});
 $('#sampleTracking').addEventListener('click',()=>{openWorkspaceTab('performance');$('#perfDate').value=new Date().toISOString().slice(0,10);$('#perfLinkedListing').value='';$('#perfDesign').value='EXAMPLE — Woodland Mushroom Botanical Illustration';$('#perfViews').value='120';$('#perfSales').value='2';$('#perfEarnings').value='3.50';$('#perfNotes').value='EXAMPLE ONLY — replace with figures from your own account.';$('#perfDesign').focus()});
 
@@ -157,7 +162,7 @@ $('#evaluateResearch').addEventListener('click',()=>{
   const label=score>=80?'High-priority hypothesis':score>=65?'Worth a small validation test':score>=45?'Gather more evidence':'Low priority for now';
   const sources=$('#researchSources').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   const notes=$('#researchNotes').value.trim();
-  const evidence={demand,competition,fit,evergreen,sources,notes,score,checkedAt:new Date().toISOString()};
+  const evidenceType=$('#researchEvidenceType').value,confidence=$('#researchConfidence').value;const evidence={demand,competition,fit,evergreen,sources,notes,score,evidenceType,confidence,checkedAt:new Date().toISOString()};
   const detail='Priority score '+score+'/100 · Demand '+demand+'/5 · Competition opportunity '+competition+'/5 · Creative fit '+fit+'/5 · Evergreen '+evergreen+'/5';
   const r=$('#researchResult');r.classList.add('show');
   r.innerHTML='<div class="score">'+score+'/100</div><div class="score-label">Evidence-based prioritisation · your inputs only</div><h3 style="margin-top:12px">'+label+'</h3><p class="muted">'+detail+'</p><p>'+sources.length+' source link(s) recorded. '+(notes?'Research notes saved.':'No observation notes added yet.')+'</p><p class="muted">Next: revisit your sources, verify that the evidence is relevant to this exact niche, and compare with another idea.</p>';
@@ -166,7 +171,7 @@ $('#evaluateResearch').addEventListener('click',()=>{
 });
 $('#clearResearch').addEventListener('click',()=>{
   ['researchNiche','researchSources','researchNotes'].forEach(id=>$('#'+id).value='');
-  ['researchDemand','researchCompetition','researchFit','researchEvergreen'].forEach((id,i)=>$('#'+id).selectedIndex=i===0?2:i===1?2:2);
+  ['researchDemand','researchCompetition','researchFit','researchEvergreen'].forEach((id,i)=>$('#'+id).selectedIndex=i===0?2:i===1?2:2);$('#researchEvidenceType').selectedIndex=0;$('#researchConfidence').value='Medium';
   $('#researchResult').classList.remove('show');
 });
 $('#analyseListing').addEventListener('click',()=>{
