@@ -247,3 +247,28 @@ Normal server configuration now contains only the Supabase URL and anon/publisha
 
 ### PostgreSQL RLS integration tests
 Root CI now provisions a disposable PostgreSQL 16 service and runs the actual workspace migration against it. A two-user test verifies owner-only project visibility, rejects cross-owner project insertion, and prevents artwork metadata from being attached to another user's project. This is a CI simulation; the migration has not been applied to a hosted Supabase project.
+
+
+---
+
+## CICAN GROWTH SaaS foundation (separate application)
+
+The original GitHub Pages app above remains the stable browser-only prototype. A separate Next.js application is being developed under `/app`; it is not yet the public production app and does not replace the Pages version.
+
+### Current foundation
+- Supabase magic-link authentication for invited accounts (public sign-up disabled in the application flow).
+- Protected `/workspace` route that verifies the session server-side.
+- Owner-scoped project creation and listing using the signed-in Supabase client and PostgreSQL row-level security.
+- Reviewed SQL migrations for projects, artwork metadata, audit events and a private artwork bucket.
+- Private bucket policy design: 50 MiB per object, PNG/JPEG/WebP, user-ID folder ownership.
+- Local V42/V49 JSON backup review/export remains a preview only; it does not yet upload legacy data or artwork binaries.
+
+### Not connected yet
+No hosted Supabase project or production credentials are connected. The migrations have not been applied to a live project, and the workspace has not yet been tested with real separate accounts. Artwork upload, cloud backup, billing and subscription enforcement are not live. The storage migration is tested in a disposable PostgreSQL simulation in CI, not against Supabase's hosted Storage service.
+
+The initial SaaS storage choice is Supabase Storage private bucket, to share the same identity and RLS boundary as the database. Cloudflare R2 is deferred unless a later measured requirement justifies migration.
+
+### Development checks
+- Root checks include source/browser/ZIP regression tests and PostgreSQL 16 integration tests for project, artwork metadata, audit and private storage row-level security.
+- The separate SaaS workflow type-checks, lints, builds the Next.js app and runs production-browser tests.
+- See [AUTOPILOT.md](AUTOPILOT.md) for the current milestone, exact CI runs and remaining launch gates.
