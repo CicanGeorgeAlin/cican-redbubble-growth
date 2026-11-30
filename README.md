@@ -114,3 +114,11 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - The workflow also checks the experimental Cloudflare Worker as an ES module.
 - Latest recorded GitHub Actions run: **success** (run 46452675110, 30 November 2026).
 - These are source-level smoke checks. They do not yet certify interactive browser flows, generated ZIP integrity, exact exported pixel dimensions, multi-product memory behaviour, localStorage migration or real Android-device behaviour. Those remain part of Phase 1 acceptance testing.
+
+
+## V44 — ZIP export verification tests
+- Adds fixture-based tests that execute the production ZIP writer and validate the resulting ZIP end-of-directory record, central directory, local file headers, entry contents and independently calculated CRC-32 values.
+- Checks a PNG fixture's signature, IHDR dimensions and RGBA colour type after ZIP packaging.
+- Exercises production product-canvas crop metrics for contain and cover cases and asserts the existing 8% crop rejection boundary remains in place.
+- `npm test` runs all Node test files; GitHub Actions run **46453776018** passed on 30 November 2026.
+- Browser canvas rendering, real UI-driven multi-product downloads, exact output pixel dimensions/transparency and memory profiling remain unverified and are still Phase 1 work.
