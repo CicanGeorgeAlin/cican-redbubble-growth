@@ -86,3 +86,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - The saved listing pack stores the two category recommendations for reference.
 - The labels are media/style classifications, not subject categories, product types or tags. Confirm the closest matching options in Redbubble's current uploader before saving the listing.
 - Workspace exports/backups use version 40.
+
+
+## V41 — Design-specific product range
+
+- Replaces the old fixed three-product rule with a tailored product plan for each of the 30 design concepts.
+- The current concept batch intentionally varies between 3, 4 and 5 recommended product types (10 designs in each group). The selected mix includes both Premium T-shirt and Men's Graphic T-shirt where the concept supports wearable artwork, as well as stickers, magnets, mugs, phone cases, art prints, totes, journals, postcards and greeting cards where suitable.
+- Product recommendations remain visual-fit decisions, not verified sales rankings. Each selected product receives its own product-specific prompt, upload slot, exact-canvas preview and exported PNG. The complete ZIP and prepared gate require every product in that design's plan.
+- Redbubble recommends checking every product preview and disabling products that do not look right. A larger product range is not a reason to compromise artwork or enable every product automatically.
+- Product count is not a permanent rule: future design batches should use the number of genuinely strong fits for that artwork.
+- Workspace and backup exports use version 41.
