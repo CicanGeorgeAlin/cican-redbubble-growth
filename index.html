@@ -78,7 +78,7 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
  <div class="panel"><div class="eyebrow">Priority 01</div><h3>Views but no recorded sales</h3><div id="actionNoSales" class="list"></div></div>
  <div class="panel"><div class="eyebrow">Priority 02</div><h3>Performance declined</h3><div id="actionDeclines" class="list"></div></div>
  <div class="panel"><div class="eyebrow">Priority 03</div><h3>No recent performance entry</h3><div id="actionGaps" class="list"></div></div>
- <div class="notice">These are prompts to review your own records, not diagnoses or predictions. Zero recorded sales does not prove a listing made no sales; missing entries mean missing data, not zero performance. Declines are shown only when both equal-length periods have records and the previous value is above zero.</div>
+ <div class="panel" id="taskWorkspace"><h3>My improvement tasks</h3><p class="muted">Turn a portfolio suggestion into a task and track its progress locally.</p><div class="form-grid"><div class="field"><label for="taskListing">Listing</label><select id="taskListing"><option value="">General shop task</option></select></div><div class="field"><label for="taskType">Action</label><select id="taskType"><option>Review title and description</option><option>Review artwork and audience fit</option><option>Verify performance data</option><option>Study successful design</option><option>Create a related design</option><option>Collect another performance snapshot</option><option>Other improvement</option></select></div><div class="field full"><label for="taskNotes">Notes</label><textarea id="taskNotes"></textarea></div></div><div class="actions"><button class="btn" id="createTask" type="button">Create task</button></div><p id="taskMessage" class="muted"></p><div class="field"><label for="taskFilter">Filter</label><select id="taskFilter"><option value="all">All</option><option>Open</option><option>In progress</option><option>Completed</option></select></div><div id="taskList" class="list"></div></div><div class="notice">These are prompts to review your own records, not diagnoses or predictions. Zero recorded sales does not prove a listing made no sales; missing entries mean missing data, not zero performance. Declines are shown only when both equal-length periods have records and the previous value is above zero.</div>
 </section>
 
 <section id="trends" class="view hidden">
@@ -295,15 +295,15 @@ $('#importPerformance').addEventListener('change',async e=>{
  }catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}
 });
 
-$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();renderPrivacyCentre();refreshOnboarding();$('#perfDate').value=new Date().toISOString().slice(0,10);
+$('#performanceRange').addEventListener('change',renderPerformance);$('#performanceDesignFilter').addEventListener('input',renderPerformance);renderTrends();refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();renderTaskWorkspace();refreshTrendListings();renderPerformanceTrends();renderPrivacyCentre();refreshOnboarding();$('#perfDate').value=new Date().toISOString().slice(0,10);
 
-function makeFullBackup(){return{app:'CICAN GROWTH',schemaVersion:1,exportedAt:new Date().toISOString(),research:getSaved(),performance:getPerformance()}}
+function makeFullBackup(){return{app:'CICAN GROWTH',schemaVersion:1,exportedAt:new Date().toISOString(),research:getSaved(),performance:getPerformance(),tasks:getTasks()}}
 function researchFingerprint(x){return [String(x.title||'').trim().toLowerCase(),String(x.kind||''),String(x.savedAt||''),String(x.detail||'')].join('¦')}
 function validateFullBackup(data){
  if(!data||typeof data!=='object'||data.app!=='CICAN GROWTH'||data.schemaVersion!==1||!Array.isArray(data.research)||!Array.isArray(data.performance))throw new Error('This is not a supported CICAN GROWTH backup (schema version 1).');
  const research=data.research.map(x=>{if(!x||typeof x!=='object'||typeof x.title!=='string'||typeof x.kind!=='string')throw new Error('Backup contains an invalid saved research entry. Nothing was restored.');return x});
  const performance=data.performance.map(x=>{if(!x||typeof x!=='object'||!validISODate(x.date)||typeof x.design!=='string'||!x.design.trim()||![x.views,x.sales,x.earnings].every(v=>typeof v==='number'&&Number.isFinite(v))||x.views<0||x.sales<0||x.earnings<0||!Number.isInteger(x.views)||!Number.isInteger(x.sales))throw new Error('Backup contains an invalid performance record. Nothing was restored.');return{...x,id:typeof x.id==='string'&&x.id?x.id:'p-restore-'+Math.random().toString(36).slice(2,10),notes:typeof x.notes==='string'?x.notes:'',listingId:typeof x.listingId==='string'?x.listingId:null}});
- return{research,performance};
+ return{research,performance,tasks:Array.isArray(data.tasks)?data.tasks:[]};
 }
 function showBackupMessage(message){const el=$('#backupMessage');el.classList.add('show');el.textContent=message}
 $('#downloadFullBackup').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(makeFullBackup(),null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cican-growth-full-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);showBackupMessage('Full backup prepared: saved research and performance records are included.')});
@@ -312,11 +312,11 @@ $('#restoreFullBackup').addEventListener('click',async()=>{
  try{
   const parsed=JSON.parse(await file.text()),backup=validateFullBackup(parsed),mode=$('#restoreMode').value;
   if(mode==='replace'&&!confirm('Replace all saved research and performance records in this browser with the backup? This cannot be undone unless you have another backup.'))return;
-  if(mode==='replace'){localStorage.setItem('cicanGrowthSaved',JSON.stringify(backup.research));localStorage.setItem(perfKey,JSON.stringify(backup.performance));}
+  if(mode==='replace'){localStorage.setItem('cicanGrowthSaved',JSON.stringify(backup.research));localStorage.setItem(perfKey,JSON.stringify(backup.performance));setTasks(backup.tasks||[]);}
   else{
    const currentResearch=getSaved(),researchSeen=new Set(currentResearch.map(researchFingerprint)),newResearch=backup.research.filter(x=>{const key=researchFingerprint(x);if(researchSeen.has(key))return false;researchSeen.add(key);return true});
    const currentPerformance=getPerformance(),performanceSeen=new Set(currentPerformance.map(performanceFingerprint)),newPerformance=backup.performance.filter(x=>{const key=performanceFingerprint(x);if(performanceSeen.has(key))return false;performanceSeen.add(key);return true});
-   localStorage.setItem('cicanGrowthSaved',JSON.stringify([...currentResearch,...newResearch]));localStorage.setItem(perfKey,JSON.stringify([...currentPerformance,...newPerformance]));
+   localStorage.setItem('cicanGrowthSaved',JSON.stringify([...currentResearch,...newResearch]));localStorage.setItem(perfKey,JSON.stringify([...currentPerformance,...newPerformance]));setTasks([...getTasks(),...(backup.tasks||[]).filter(t=>!getTasks().some(x=>x.id===t.id))]);
   }
   refreshSaved();renderPerformance();renderIntelligence();renderActionCentre();refreshTrendListings();renderPerformanceTrends();renderPrivacyCentre();updateOnboarding();const counts=mode==='replace'?'Restored '+backup.research.length+' research entries and '+backup.performance.length+' performance records.':'Merged '+backup.research.length+' research entries and '+backup.performance.length+' performance records; existing duplicates were skipped.';showBackupMessage(counts);
  }catch(err){showBackupMessage('Restore failed: '+err.message)}
@@ -326,14 +326,14 @@ $('#restoreFullBackup').addEventListener('click',async()=>{
 function renderPrivacyCentre(){
  const research=getSaved(),performance=getPerformance(),latestResearch=research.reduce((max,x)=>{const t=Date.parse(x.savedAt||'');return Number.isFinite(t)?Math.max(max,t):max},0),latestPerformance=performance.reduce((max,x)=>x.date&&x.date>max?x.date:max,'');
  const fmt=t=>t?new Date(t).toLocaleString():'Not available';
- $('#privacyStats').innerHTML=[['Saved research',research.length],['Performance records',performance.length],['Latest research save',fmt(latestResearch)],['Latest performance date',latestPerformance||'Not available']].map(([label,value])=>'<article class="card"><div class="eyebrow">'+label+'</div><strong style="display:block;font-size:19px;margin-top:8px;overflow-wrap:anywhere">'+esc(value)+'</strong></article>').join('');
+ $('#privacyStats').innerHTML=[['Saved research',research.length],['Performance records',performance.length],['Improvement tasks',getTasks().length],['Latest research save',fmt(latestResearch)],['Latest performance date',latestPerformance||'Not available']].map(([label,value])=>'<article class="card"><div class="eyebrow">'+label+'</div><strong style="display:block;font-size:19px;margin-top:8px;overflow-wrap:anywhere">'+esc(value)+'</strong></article>').join('');
 }
 $('#privacyBackup').addEventListener('click',()=>$('#downloadFullBackup').click());
 $('#privacyCsv').addEventListener('click',()=>$('#exportPerformance').click());
 $('#privacyRestore').addEventListener('click',()=>openWorkspaceTab('saved'));
 $('#privacyDelete').addEventListener('click',()=>{
  if(!confirm('Permanently delete all CICAN GROWTH saved research, performance records and onboarding preference from this browser? Export a backup first if you may need this data.'))return;
- ['cicanGrowthSaved','cicanGrowthPerformance','cicanGrowthOnboardingDismissed'].forEach(key=>localStorage.removeItem(key));
+ ['cicanGrowthSaved','cicanGrowthPerformance','cicanGrowthOnboardingDismissed','cicanGrowthTasks'].forEach(key=>localStorage.removeItem(key));
  location.reload();
 });
 
@@ -360,7 +360,11 @@ function classifyPortfolioListing(x){
  if(m.sales>0)return{status:'Recorded sales',priority:0,action:'Review what may be working and consider creating related designs; keep tracking over time.'};
  return{status:'Performance recorded — no views or sales',priority:1,action:'Check that the listing and reporting period are correct, then gather another complete snapshot.'};
 }
-function renderListingPortfolio(){
+function getTasks(){try{return JSON.parse(localStorage.getItem('cicanGrowthTasks')||'[]')}catch{return []}}
+function setTasks(a){localStorage.setItem('cicanGrowthTasks',JSON.stringify(a))}
+function addTask(listingId,title,action,notes,source){const a=getTasks(),old=a.find(x=>x.status!=='Completed'&&(x.listingId||'')===(listingId||'')&&x.action===action);if(old)return false;const now=new Date().toISOString();a.unshift({id:'task-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),listingId:listingId||null,title:title||'General shop task',action,notes:notes||'',source:source||'Manual',status:'Open',createdAt:now,updatedAt:now,completedAt:null});setTasks(a);return true}
+function renderTaskWorkspace(){const a=getTasks(),f=$('#taskFilter').value||'all',drafts=getSaved().filter(x=>x.kind==='Listing draft'),sel=$('#taskListing'),old=sel.value;sel.innerHTML='<option value="">General shop task</option>'+drafts.map(x=>'<option value="'+esc(x.listingId||'')+'" data-title="'+esc(x.title)+'">'+esc(x.title)+'</option>').join('');if([...sel.options].some(x=>x.value===old))sel.value=old;const rows=a.filter(x=>f==='all'||x.status===f);$('#taskList').innerHTML=rows.length?rows.map(x=>'<article class="card"><strong>'+esc(x.action)+'</strong><div class="muted">'+esc(x.title)+' · '+esc(x.source)+' · '+esc(x.status)+'</div><textarea data-note="'+esc(x.id)+'">'+esc(x.notes)+'</textarea><select data-state="'+esc(x.id)+'"><option'+(x.status==='Open'?' selected':'')+'>Open</option><option'+(x.status==='In progress'?' selected':'')+'>In progress</option><option'+(x.status==='Completed'?' selected':'')+'>Completed</option></select><div class="actions"><button class="btn secondary small" data-save="'+esc(x.id)+'">Save</button><button class="btn secondary small" data-remove="'+esc(x.id)+'">Delete</button></div></article>').join(''):'<div class="saved-empty">No tasks yet.</div>'}
+$('#createTask').addEventListener('click',()=>{const s=$('#taskListing'),ok=addTask(s.value,s.selectedOptions[0]?.dataset.title,$('#taskType').value,$('#taskNotes').value,'Manual');$('#taskMessage').textContent=ok?'Task created.':'An open task already exists.';renderTaskWorkspace();renderPrivacyCentre()});$('#taskFilter').addEventListener('change',renderTaskWorkspace);$('#taskList').addEventListener('click',e=>{const b=e.target.closest('[data-save]'),d=e.target.closest('[data-remove]');if(b){const a=getTasks(),x=a.find(t=>t.id===b.dataset.save);x.notes=$('[data-note="'+x.id+'"]').value;const status=$('[data-state="'+x.id+'"]').value;x.status=status;x.updatedAt=new Date().toISOString();x.completedAt=status==='Completed'?(x.completedAt||x.updatedAt):null;setTasks(a);renderTaskWorkspace();renderPrivacyCentre()}if(d&&confirm('Delete this task?')){setTasks(getTasks().filter(x=>x.id!==d.dataset.remove));renderTaskWorkspace();renderPrivacyCentre()}});$('#listingPortfolio').addEventListener('click',e=>{const b=e.target.closest('[data-make-task]');if(!b)return;const ok=addTask(b.dataset.makeTask,b.dataset.title,b.dataset.action,'','Portfolio recommendation');openWorkspaceTab('actions');renderTaskWorkspace();$('#taskMessage').textContent=ok?'Recommendation added to tasks.':'An open task already exists.'});function renderListingPortfolio(){
  const range=$('#intelligenceRange')?.value||'30',today=new Date();today.setHours(0,0,0,0);
  const rows=buildListingPortfolio(getSaved(),getPerformance(),range,today.toISOString().slice(0,10)).map(x=>({...x,...classifyPortfolioListing(x)})).sort((a,b)=>a.priority-b.priority||String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
  const linked=rows.filter(x=>x.researchTitle).length,recorded=rows.filter(x=>x.metrics).length,withSales=rows.filter(x=>x.status==='Recorded sales').length,noSales=rows.filter(x=>x.status==='Views, no recorded sales').length;
@@ -368,7 +372,7 @@ function renderListingPortfolio(){
  $('#listingPortfolio').innerHTML=rows.length?rows.map(x=>{
   const m=x.metrics,metric=m?m.views+' views · '+m.sales+' sales · €'+m.earnings.toFixed(2)+' · '+m.records+' record(s)':'Performance not recorded in this period';
   const research=x.researchTitle?'<div class="tag">Research: '+esc(x.researchTitle)+(x.researchScore!==null?' · '+x.researchScore+'/100':'')+'</div><div class="muted">'+esc(x.evidenceType||'Evidence not recorded')+' · '+esc(x.confidence||'Confidence not recorded')+' · '+x.researchSources.length+' source link(s)</div>':'<div class="muted">No linked research provenance recorded</div>';
-  return '<article class="card"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.niche||'Niche not recorded')+' · '+esc(x.style||'Style not recorded')+'</div></div><div class="tag">'+esc(x.status)+'</div></div>'+research+'<div class="tag">'+metric+'</div><p class="muted" style="margin:10px 0 0"><strong>Suggested next step:</strong> '+esc(x.action)+'</p>'+(m?'<div class="muted">Recorded dates: '+esc(m.firstDate)+' to '+esc(m.lastDate)+'</div>':'')+'</article>';
+  return '<article class="card"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.niche||'Niche not recorded')+' · '+esc(x.style||'Style not recorded')+'</div></div><div class="tag">'+esc(x.status)+'</div></div>'+research+'<div class="tag">'+metric+'</div><p class="muted" style="margin:10px 0 0"><strong>Suggested next step:</strong> '+esc(x.action)+'</p><div class="actions"><button class="btn secondary small" data-make-task="'+esc(x.listingId||'')+'" data-title="'+esc(x.title)+'" data-action="'+esc(x.action)+'">Create improvement task</button></div>'+(m?'<div class="muted">Recorded dates: '+esc(m.firstDate)+' to '+esc(m.lastDate)+'</div>':'')+'</article>';
  }).join(''):'<div class="saved-empty">No saved Listing Doctor drafts yet. Create a listing from a saved research assessment to begin your portfolio.</div>';
 }
 
@@ -457,4 +461,4 @@ $('#trendListing').addEventListener('change',renderPerformanceTrends);
 $('#trendMetric').addEventListener('change',renderPerformanceTrends);
 
 
-</script></body></html>
+</body></html>
