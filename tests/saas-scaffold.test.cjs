@@ -38,4 +38,10 @@ test('workspace migration enables ownership-based row-level security', () => {
   assert.match(sql, /byte_size <= 52428800/);
   assert.match(sql, /width <= 13500/);
   assert.match(sql, /height <= 13500/);
+  assert.match(sql, /revoke all on public\\.projects, public\\.artwork_assets, public\\.audit_events from public, anon, authenticated/);
+  assert.match(sql, /grant select, insert, update, delete on public\\.projects to authenticated/);
+  assert.match(sql, /create or replace function public\\.cican_set_updated_at/);
+  assert.match(sql, /set search_path = ''/);
+  assert.match(sql, /create trigger projects_set_updated_at/);
+  assert.match(sql, /revoke all on function public\\.cican_set_updated_at\\(\\) from public, anon, authenticated/);
 });
