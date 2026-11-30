@@ -130,5 +130,7 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - The ZIP fixture test parses the end-of-central-directory record, central directory and local file headers, checks entry names/data, and verifies each entry's CRC-32 with an independent implementation.
 - A PNG fixture is checked for its PNG signature, 1×1 IHDR dimensions and RGBA colour type after being packed into the production ZIP.
 - Product canvas metrics are checked for contain/no-crop and cover/crop cases; the existing greater-than-8% cover crop guard is also asserted in source.
-- `npm test` now runs every `tests/*.test.cjs` suite, including the original smoke suite and the new ZIP/export suite. GitHub Actions run `46453776018` passed on 2026-11-30.
-- This validates ZIP structure and fixture bytes produced by the real ZIP writer. It does not yet execute browser `createImageBitmap`/canvas rendering or a full UI-driven multi-product download. Those still require browser automation and remain open.
+- `npm test` now runs every `tests/*.test.cjs` suite, including the original smoke suite and the new ZIP/export suite. GitHub Actions run `46454029652` passed all 15 tests plus the Worker syntax check on 2026-11-30.
+- The first archive-parser run exposed a real production defect: the central-directory record omitted its 2-byte internal-attributes field. Fixed in `index.html` commit `f5dbb94`; the local-file offsets now parse correctly.
+- A follow-up test run caught a test-fixture endian mistake when reading PNG IHDR dimensions. Corrected the test to read PNG integers in big-endian order.
+- Final passing run `46454029652` executes all 15 tests and the Worker syntax check. It validates ZIP structure and fixture bytes produced by the real ZIP writer. It does not yet execute browser `createImageBitmap`/canvas rendering or a full UI-driven multi-product download. Those still require browser automation and remain open.
