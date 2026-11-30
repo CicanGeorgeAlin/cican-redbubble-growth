@@ -315,3 +315,10 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Updated root regression assertions to enforce this separation and confirm the privileged key is accessed only through the dedicated function.
 - This is defensive architecture only: no Supabase client, authentication, privileged operation or cloud connection has been enabled. CI for the change must pass before it is considered verified.
 - Next: finish server-key boundary verification, then build user-scoped authentication/session handling and a real local database integration plan. A live test project and credentials are still required before remote database testing.
+
+
+## Phase 2 — PostgreSQL RLS integration harness
+- Added `tests/workspace-rls.integration.test.cjs`, which applies the actual workspace migration to an ephemeral PostgreSQL database in CI, creates two test users, simulates the Supabase `auth.uid()` claim, and verifies that each authenticated user sees only their own projects.
+- The integration test also checks that a user cannot insert a project for another owner and that artwork metadata cannot be attached to another user's project. The test is skipped when `TEST_DATABASE_URL` is absent, so local/root test runs without PostgreSQL do not fail.
+- Updated `.github/workflows/checks.yml` to start a disposable PostgreSQL 16 service and install the `pg` test driver alongside Playwright. No external Supabase account, credential or paid service is used.
+- This is a local PostgreSQL simulation of the relevant RLS behaviour, not a substitute for testing the hosted Supabase configuration. The migration remains unapplied to any user project. CI must complete before this checkpoint is accepted.
