@@ -294,3 +294,10 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Corrected the assertion patterns only in `tests/saas-scaffold.test.cjs` (commit `11804b895292fcf48c08b3e140dc4b1c8ab7e2c6`). No production application or SQL migration code was changed.
 - The root CI rerun for this correction must be checked before treating the fix as verified. The dedicated SaaS build workflow for the migration is still running its production Chromium transfer test as of this note.
 - Latest database migration static test status: the 36 other root tests passed; the corrected regex awaits CI confirmation. Live Supabase execution and two-user isolation remain untested because no project is connected.
+
+
+## Production Chromium runner cleanup — 30 November 2026
+- Root regression workflow on documentation commit `c101af6dc9991dcc9340a8c4c91b29cc199d5f0c` passed successfully (run `46520556965`); GitHub Pages deployment also passed (run `46520554515`). This confirms the corrected SQL static assertion and all root regression tests.
+- The separate SaaS workflow runs `46519896710` and `46520133140` remain stuck at the production Chromium transfer step even though type-check, lint, production build and Chromium installation completed. Job logs were not yet downloadable while those jobs remained active.
+- Hardened `app/tests/workspace-transfer.browser.cjs` in commit `78f2ea462364185c8c960b54ae2cb0e3ca689bfd`: launch the Next server in its own process group, silence unused pipe handles, terminate the full process group in teardown, and bound each browser test to 30 seconds. This prevents an orphaned Next child from keeping CI alive and makes genuine browser hangs fail with a clear timeout.
+- The app-path change triggers a fresh SaaS foundation workflow. Do not mark the production Chromium tests green until that run completes. The earlier stuck runs are superseded by this bounded run.
