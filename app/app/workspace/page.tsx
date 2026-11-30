@@ -7,6 +7,7 @@ import { createProject, uploadArtwork } from "./actions";
 export const dynamic = "force-dynamic";
 
 type Project = { id: string; name: string; description: string; created_at: string; updated_at: string };
+type Artwork = { id: string; project_id: string; storage_key: string; original_name: string; mime_type: string; byte_size: number; width: number; height: number; created_at: string; previewUrl?: string };
 
 export default async function WorkspacePage({
   searchParams
@@ -33,9 +34,14 @@ export default async function WorkspacePage({
   const projects = (data ?? []) as Project[];
   const { data: artworkData, error: artworkError } = await supabase
     .from("artwork_assets")
-    .select("id,project_id,original_name,mime_type,byte_size,width,height,created_at")
+    .select("id,project_id,storage_key,original_name,mime_type,byte_size,width,height,created_at")
     .order("created_at", { ascending: false });
-  const artworks = artworkData ?? [];
+  const artworks: Artwork[] = await Promise.all((artworkData ?? []).map(async (asset) => {
+    const { data: signed, error: signedError } = await supabase!.storage
+      .from("cican-artwork")
+      .createSignedUrl(asset.storage_key, 60);
+    return { ...asset, previewUrl: signedError ? undefined : signed?.signedUrl };
+  }));
 
   return (
     <main className="shell auth-shell">
