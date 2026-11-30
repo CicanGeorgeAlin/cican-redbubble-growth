@@ -31,7 +31,8 @@ test("rejects disguised, empty, oversized and over-dimension artwork", () => {
   assert.throws(() => validateArtworkBytes(new Uint8Array([1,2,3])), /genuine PNG/);
   assert.throws(() => validateArtworkBytes(new Uint8Array()), /between 1 byte/);
   assert.throws(() => validateArtworkBytes(new Uint8Array(50*1024*1024+1)), /50 MiB/);
-  assert.throws(() => validateArtworkBytes(png(13501,100)), /13,500/);\n  assert.throws(() => validateArtworkBytes(png(13500,13500)), /100 megapixels/);
+  assert.throws(() => validateArtworkBytes(png(13501,100)), /13,500/);
+  assert.throws(() => validateArtworkBytes(png(13500,13500)), /100 megapixels/);
 });
 
 test("rejects malformed JPEG and WebP headers", () => {
