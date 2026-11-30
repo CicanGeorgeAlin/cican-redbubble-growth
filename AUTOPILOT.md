@@ -164,3 +164,13 @@ Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-tim
 - Added a direct handoff from saved opportunities to Design Studio.
 - Preserve the evidence distinction: public signals and seller observations are not competitor sales data.
 - Required next validation: live browser/mobile interactions for external search links, scoring, save/reload, export, and handoff.
+
+
+## V26 usability and interaction audit
+- Simplified primary navigation to five destinations: Research, Design, Listing, Results and Library; secondary tools remain accessible under More tools.
+- Reworked onboarding into a three-step workflow with optional example data.
+- Corrected the research onboarding route to open Market Intelligence and fixed the observation field selector.
+- Added explicit `type="button"` to static and generated buttons to prevent accidental form-submit behavior if forms are added later.
+- Improved clipboard failure handling and empty-content feedback.
+- Static audit: no duplicate IDs; all static selector references resolve; all tab destinations exist; all buttons have explicit types; all static button IDs have code references; details tags are balanced.
+- Remaining required test: execute actual interactions in a browser and on Android. No browser automation runtime was available in this development session, so do not mark as device-tested.
