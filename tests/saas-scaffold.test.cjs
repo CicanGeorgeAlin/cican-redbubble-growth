@@ -41,8 +41,8 @@ test('workspace migration enables ownership-based row-level security', () => {
   assert.match(sql, /revoke all on public\.projects, public\.artwork_assets, public\.audit_events from public, anon, authenticated/);
   assert.match(sql, /grant select, insert, update, delete on public\.projects to authenticated/);
   assert.match(sql, /create or replace function public\.cican_set_updated_at/);
-  assert.ok(sql.includes('as $' + String.fromCharCode(10) + 'begin'));
-  assert.ok(sql.includes('end;' + String.fromCharCode(10) + '$;' + String.fromCharCode(10) + 'revoke all on function'));
+  assert.ok(sql.includes('as $$' + String.fromCharCode(10) + 'begin'));
+  assert.ok(sql.includes('end;' + String.fromCharCode(10) + '$$;' + String.fromCharCode(10) + 'revoke all on function'));
   assert.match(sql, /set search_path = ''/);
   assert.match(sql, /create trigger projects_set_updated_at/);
   assert.match(sql, /revoke all on function public\.cican_set_updated_at\(\) from public, anon, authenticated/);
