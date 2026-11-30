@@ -27,7 +27,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 .intelrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #333}.intelrow:last-child{border-bottom:0}.intelrow b{display:block}.intelmeta{font-size:11px;color:#aaa;margin-top:4px}.intelbadge{display:inline-block;border:1px solid #555;border-radius:99px;padding:3px 8px;font-size:10px;color:#ddd;white-space:nowrap}.intelgood{border-color:#376b4a;color:#9be0b2}.intelwarn{border-color:#735b32;color:#e8c98c}.intelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intelcard{background:#101010;border:1px solid #333;border-radius:11px;padding:12px}.intelcard h3{font-size:13px;margin:0 0 5px}.intelcard p{font-size:11px;color:#aaa;margin:0}@media(max-width:520px){.intelgrid{grid-template-columns:1fr}}
 </style></head>
 <body><main>
-<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V41</div></header>
+<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V42</div></header>
 <section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Learn.</h1><p>Find promising buyer interests, turn them into original artwork concepts, prepare complete listings and learn from your own results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
 <nav class="tabs" aria-label="Workflow">
 <button class="tab" data-tab="discover" aria-selected="true">01 DISCOVER<small>Find opportunities</small></button>
@@ -230,17 +230,20 @@ function renderProductCollection(){
 }
 $("downloadPromptPack").addEventListener("click",()=>{if(!selected)return;const ids=recommendedProductIds(selected.id);const txt=ids.map((id,i)=>"=== "+(i===0?"PRIMARY":"SECONDARY")+" · "+productLabel(id)+" ===\n"+promptForProduct(id)).join("\n\n");const blob=new Blob([txt],{type:"text/plain;charset=utf-8"});const a=document.createElement("a");const u=URL.createObjectURL(blob);a.href=u;a.download="CICAN-"+selected.title.toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-product-prompts.txt";a.click();URL.revokeObjectURL(u);});
 $("copyPromptPack").addEventListener("click",async()=>{if(!selected)return;const txt=recommendedProductIds(selected.id).map(id=>"=== "+productLabel(id)+" ===\n"+promptForProduct(id)).join("\n\n");try{await navigator.clipboard.writeText(txt);$("copyPromptPack").textContent="COPIED ALL PROMPTS";}catch(e){$("copyPromptPack").textContent="USE DOWNLOAD PROMPTS";}});
-function crc32(bytes){let c=~0;for(let i=0;i<bytes.length;i++){c^=bytes[i];for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);}return (~c)>>>0;}
+const CRC32_TABLE=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);table[n]=c>>>0;}return table;})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=CRC32_TABLE[(c^bytes[i])&255]^(c>>>8);return (c^0xffffffff)>>>0;}
 function makeZip(files){
- const enc=new TextEncoder(),locals=[],centrals=[];let offset=0;
- const u16=(v)=>[v&255,(v>>>8)&255],u32=(v)=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
- for(const file of files){const name=enc.encode(file.name),data=file.data,crc=crc32(data);
-  const local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name,...data]);
+ const enc=new TextEncoder(),parts=[],centrals=[];let offset=0;
+ const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+ for(const file of files){
+  const name=enc.encode(file.name),data=file.data,crc=crc32(data);
+  const localHeader=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...name]);
   const central=new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x0800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(name.length),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...name]);
-  locals.push(local);centrals.push(central);offset+=local.length;
+  parts.push(localHeader,data);centrals.push(central);offset+=localHeader.length+data.length;
  }
- const centralSize=centrals.reduce((n,x)=>n+x.length,0),end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
- return new Blob([...locals,...centrals,end],{type:"application/zip"});
+ const centralSize=centrals.reduce((n,x)=>n+x.length,0);
+ const end=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(centralSize),...u32(offset),...u16(0)]);
+ return new Blob([...parts,...centrals,end],{type:"application/zip"});
 }
 function productCanvasMetrics(srcW,srcH,dstW,dstH,mode){
  const sr=srcW/srcH,dr=dstW/dstH;
@@ -397,8 +400,8 @@ $("markPrepared").addEventListener("click",()=>{if(!selected)return;const checks
 document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent="COPIED";setTimeout(()=>b.textContent="COPY",1000)}catch(e){b.textContent="SELECT TEXT"}}));
 function download(name,obj){const blob=new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}),a=document.createElement("a"),u=URL.createObjectURL(blob);a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
 $("exportIdeas").addEventListener("click",()=>download("cican-growth-30-ideas.json",{date:new Date().toISOString(),ideas}));
-$("exportAll").addEventListener("click",()=>download("cican-growth-workspace.json",{version:41,ideas,prepared:[...prepared],saved,performance}));
-$("exportBackup").addEventListener("click",()=>download("cican-growth-backup.json",{version:41,ideas,prepared:[...prepared],saved,performance}));
+$("exportAll").addEventListener("click",()=>download("cican-growth-workspace.json",{version:42,ideas,prepared:[...prepared],saved,performance}));
+$("exportBackup").addEventListener("click",()=>download("cican-growth-backup.json",{version:42,ideas,prepared:[...prepared],saved,performance}));
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.ideas)||!Array.isArray(x.saved)||!Array.isArray(x.performance))throw Error("Invalid backup");ideas=x.ideas;prepared=new Set(x.prepared||[]);saved=x.saved;performance=x.performance;persist();renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();alert("Backup restored.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
 $("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,designId:$("perfDesignId").value,product:$("perfProduct").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
 function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td><td>'+esc(x.product||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="muted">No performance records yet.</td></tr>'}
