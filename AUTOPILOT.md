@@ -86,6 +86,9 @@ Research Lab now records the seller-selected evidence type and confidence alongs
 ## Current V14 feature
 Saved Research now groups repeated niche assessments by normalized title. Sellers can filter by niche text, evidence type and confidence; each group shows assessment history, check timestamps, evidence labels and the score change between the latest two assessments when both scores exist. This describes the seller's own saved research, not external market movement. Older records without evidence metadata remain visible.
 
+## Current V15 feature
+Saved niche-research cards now offer a direct handoff into Listing Doctor. The handoff prefills the niche, observation notes and evidence summary, plus keyword seeds derived from the niche title and source hostnames. When the seller saves the listing draft, it retains the originating research title, score, evidence type, confidence, source URLs and notes. This is a one-way provenance link; it does not claim the research proves listing demand or performance. Clearing the Listing Doctor form clears the active research link.
+
 ## Next milestones
 1. Improve data portability and prepare a safe first-run sample workspace that cannot be mistaken for real performance.
 2. Add configurable review thresholds without presenting them as marketplace benchmarks.
