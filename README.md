@@ -133,3 +133,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - GitHub Actions run **46462653129** passed on 30 November 2026: **19/19 tests passed** (4 browser tests, 10 source smoke tests and 5 ZIP/canvas-metric tests), plus the Worker syntax check.
 - GitHub Pages deployment succeeded for commit `82e09e0`.
 - Headless browser tests are not a physical Android-device test. Exact product-canvas rendering, alpha-pixel verification from real canvas output, full multi-product ZIP UI export and high-resolution memory profiling remain open Phase 1 acceptance checks.
+
+
+## V46 — Production canvas browser verification
+
+- Adds Playwright/Chromium tests that run the actual production canvas renderer and PNG export path using browser-generated PNG fixtures.
+- Verifies a sticker canvas exports at exactly **2800 × 2800** pixels and retains transparent pixels in contain mode.
+- Verifies the production PNG export rejects a cover-fit source whose crop exceeds the existing **8%** safety limit.
+- GitHub Actions run **46466202668** passed: **21/21 tests** (6 browser, 10 source smoke, 5 ZIP/metrics), plus the Worker ES-module syntax check.
+- GitHub Pages build and deployment also succeeded for commit `e8ffff1e0691209eb8f820bf69679759d113f9dd` (run **46466201286**).
+- Remaining Phase 1 acceptance work: full multi-product ZIP UI regression, representative high-resolution memory profiling, and physical Android-device testing. CI uses headless Chromium and does not claim physical-device validation.
