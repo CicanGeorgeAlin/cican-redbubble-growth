@@ -15,12 +15,12 @@ create or replace function public.cican_set_updated_at()
 returns trigger
 language plpgsql
 set search_path = ''
-as $
+as $$
 begin
  new.updated_at = now();
  return new;
 end;
-$;
+$$;
 revoke all on function public.cican_set_updated_at() from public, anon, authenticated;
 create trigger projects_set_updated_at
  before update on public.projects
