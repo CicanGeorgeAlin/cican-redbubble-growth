@@ -147,3 +147,7 @@ V24 improves the SEO candidate builder and validates its core rules more thoroug
 - Tag longer than 50 characters rejected.
 - Sample orange-cat/book-lover brief generated 14 unique candidates, all within 50 characters.
 - Live browser/mobile testing is still required; static and isolated function tests are not a substitute for real user interaction.
+
+
+## V25 — Market Intelligence usability
+The Market Intelligence workflow is now progressive: a seller can start with one buyer search phrase, inspect public research sources, optionally expand advanced evidence ratings and notes, calculate a visible prioritisation score, save the opportunity, and send a saved opportunity to Design Studio. Guided research routes are tucked into an optional disclosure to reduce initial clutter. The score remains a seller-input research aid, not a sales prediction. This release has static integration checks; real-device interaction still requires user testing.
