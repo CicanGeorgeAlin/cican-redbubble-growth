@@ -4,7 +4,7 @@
   "private": true,
   "description": "CICAN GROWTH Redbubble creator workspace",
   "scripts": {
-    "test": "node --test tests/smoke.test.cjs"
+    "test": "node --test tests/*.test.cjs"
   },
   "engines": {
     "node": ">=20"
