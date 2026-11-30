@@ -234,3 +234,13 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added a dedicated GitHub Actions workflow to install, type-check, lint and build the new app without cloud credentials. This workflow must pass before the scaffold is considered validated.
 - No Supabase project, Cloudflare bucket, Stripe account, production secret or paid service has been provisioned.
 - Current next steps: validate CI; add a local workspace backup parser/schema adapter; then implement authentication and isolated test-user access only after a Supabase test project is approved.
+
+
+## Phase 2 implementation update — legacy workspace transfer
+- Inspected the production backup handler in `index.html`. The real legacy export envelope is `{ version: 42, ideas, prepared, saved, performance }`; the existing import path requires the three record arrays and defaults the prepared IDs to an empty list.
+- Added a reusable parser that accepts this exact legacy shape and the new versioned CICAN transfer envelope. It validates structure and size, rejects unknown versions and malformed records, and preserves each record's additional fields rather than silently dropping them.
+- Added a local-only import/export panel in the new application. It reports record counts, supports a versioned JSON transfer download and explicitly states that no data is uploaded or synced.
+- Added six Node tests for V42 import, missing prepared IDs, transfer round-trip, malformed/incomplete input, unsupported versions and the 25 MB size limit. These are included in the repository's existing `npm test` command.
+- **Asset limitation:** the legacy JSON export contains metadata/workspace records only, not the uploaded artwork image binaries. Users must keep their artwork files separately; the migration panel does not claim to move them.
+- CI is configured to run the repository test suite and a separate Next.js type-check/lint/build workflow. The new workflow results have not yet been confirmed here; do not mark the build validated until GitHub Actions reports success.
+- Next: verify CI, add a browser-level test of the transfer panel and migration preview, then plan the approved Supabase test environment for real authentication and cloud persistence.
