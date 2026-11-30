@@ -86,3 +86,18 @@ test('private artwork storage migration pins a private bucket and user-owned pat
   }
   assert.doesNotMatch(sql, /public\s*=\s*true/i);
 });
+
+test('private workspace creates and lists projects through the signed-in user client', () => {
+  const page = read('app/workspace/page.tsx');
+  const actions = read('app/workspace/actions.ts');
+  assert.match(page, /supabase\.auth\.getUser\(\)/);
+  assert.match(page, /\.from\("projects"\)/);
+  assert.match(page, /\.select\("id,name,description,created_at,updated_at"\)/);
+  assert.match(page, /\.order\("updated_at"/);
+  assert.match(page, /action=\{createProject\}/);
+  assert.match(actions, /supabase\.auth\.getUser\(\)/);
+  assert.match(actions, /\.from\("projects"\)/);
+  assert.match(actions, /\.insert\(\{ owner_id: user\.id, name \}\)/);
+  assert.match(actions, /name\.length > 120/);
+  assert.doesNotMatch(actions, /SERVICE_ROLE|SUPABASE_SERVICE_ROLE_KEY/);
+});
