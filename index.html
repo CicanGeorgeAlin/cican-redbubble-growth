@@ -169,5 +169,6 @@ $('#importPerformance').addEventListener('change',async e=>{
  if(!imported.length)throw new Error('No data rows found.');persistPerformance([...getPerformance(),...imported]);alert('Imported '+imported.length+' performance records.');
  }catch(err){alert('Import failed: '+err.message)}finally{e.target.value=''}
 });
-\nrenderTrends();refreshSaved();renderPerformance();$('#perfDate').value=new Date().toISOString().slice(0,10);
+
+renderTrends();refreshSaved();renderPerformance();$('#perfDate').value=new Date().toISOString().slice(0,10);
 </script></body></html>
