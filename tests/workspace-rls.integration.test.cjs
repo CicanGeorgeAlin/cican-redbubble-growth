@@ -161,6 +161,12 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     );
     await client.query('rollback to savepoint reject_foreign_storage_path');
     await client.query("insert into storage.objects(bucket_id,name) values ('cican-artwork',$1)", [userA+'/'+projectA+'/new.png']);
+    await client.query('savepoint reject_unowned_project_path');
+    await assert.rejects(
+      client.query("insert into storage.objects(bucket_id,name) values ('cican-artwork',$1)", [userA+'/'+projectB+'/not-owned.png']),
+      error => error.code === '42501'
+    );
+    await client.query('rollback to savepoint reject_unowned_project_path');
     const ownObjectCount = await client.query("select count(*)::int as count from storage.objects where bucket_id = 'cican-artwork'");
     assert.equal(ownObjectCount.rows[0].count, 2);
     await client.query('rollback');
