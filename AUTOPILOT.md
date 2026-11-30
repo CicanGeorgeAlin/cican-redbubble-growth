@@ -185,3 +185,12 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - Physical Pixel 6 / Android Chrome acceptance also remains open and requires the user to run the published app on the device. Required checks: generate the 30-idea batch; export and inspect a complete multi-product ZIP; export, clear and restore a workspace backup; confirm no horizontal page overflow.
 - The current automated CI run **46491067527** passed on main SHA `5fdebc0cbe3cbe2cc208d822ceb07f85b08dda07`; GitHub Pages deployment **46491067537** also passed.
 - Phase 1 remains **IN PROGRESS**. Do not tag V42 or start Phase 2 until the user-device acceptance is confirmed and the memory limitation is explicitly accepted or a reliable representative memory test is completed. This prevents the earlier checklist wording from implying that the V48 diagnostic closed the memory gate.
+
+
+## V49 — Temporary canvas resource release (30 November 2026)
+- The production PNG export helper now releases the full-resolution canvas backing store in a `finally` block after encoding, including when crop validation or encoding fails.
+- Product preview generation now releases its full-size intermediate render canvas after the smaller DOM preview has been drawn.
+- Added a Playwright regression test that executes the production PNG export, confirms a non-empty PNG is returned, and verifies the full-resolution canvas dimensions are reset to zero afterward.
+- GitHub Actions run **46497391403** passed on commit `147912c05a989bc0127e5bfef95af666beb7756a`; the Pages deployment run **46497390326** also succeeded. The suite now contains 24 tests (9 browser, 10 source smoke, 5 ZIP/metrics), plus Worker syntax validation.
+- This is explicit resource-release hygiene, not a measured peak-memory result. Browser garbage collection timing and canvas/GPU memory are not measured by this test; the representative memory gate remains open.
+- Physical Pixel 6 / Android Chrome acceptance also remains open. Phase 1 remains **IN PROGRESS**; no V42 baseline tag has been created and Phase 2 has not started.
