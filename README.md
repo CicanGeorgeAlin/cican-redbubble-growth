@@ -101,3 +101,26 @@ Redbubble's public marketplace can be inspected, but other artists' private sale
 - JavaScript parse check: passed.
 - Market scoring and saved-opportunity integration: implemented.
 - Browser/device interaction testing and GitHub Pages deployment verification: not yet completed.
+
+
+## V23 — Redbubble SEO Listing Engine
+
+The V23 development branch adds a structured listing pack builder inside Listing Doctor.
+
+### Listing pack
+- One editable listing title.
+- One primary tag.
+- Exactly fourteen editable secondary tags.
+- One editable artwork/product description.
+- Generates initial keyword candidates from the seller's supplied title, niche, description, style and priority phrases.
+- Validates title presence, tag count, duplicate secondary tags, primary/secondary duplication, 50-character tag limits and description quality.
+- Copies the complete listing pack in a structured format.
+- Saves validated listing packs into the existing local Listing Portfolio as listing drafts.
+
+### Important limitations
+The initial tag generator is deterministic and uses only seller-provided artwork information. It is not a live Redbubble keyword-volume tool, does not know private competitor sales or ranking data, and cannot guarantee search placement or sales. Review every suggestion for actual relevance. If the supplied brief does not contain enough distinct relevant terms to create fourteen good secondary tags, the tool should ask for more detail rather than invent unrelated tags.
+
+### Test status
+- JavaScript syntax parse: passed.
+- Tag helper unit checks: duplicate removal, overlength tag detection and fourteen-unique-tag handling passed.
+- Full browser interaction, mobile layout and GitHub Pages deployment: not yet verified.
