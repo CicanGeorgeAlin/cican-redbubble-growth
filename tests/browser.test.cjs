@@ -176,10 +176,9 @@ test('complete multi-product UI workflow exports every recommended PNG in one va
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#e34b28';
     ctx.fillRect(6, 6, 20, 20);
-    const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    return await blob.arrayBuffer();
+    return canvas.toDataURL('image/png').split(',')[1];
   });
-  const buffer = Buffer.from(fixture);
+  const buffer = Buffer.from(fixture, 'base64');
   for (const id of productIds) {
     await page.locator('[data-vfile="' + id + '"]').setInputFiles({
       name: id + '-fixture.png',
