@@ -253,33 +253,33 @@ test('representative large-image multi-product export completes sequentially and
     const file = new File([sourceBlob], 'large-source-fixture.png', { type: 'image/png' });
     const ids = ['graphic-tee', 'sticker', 'tote'];
     const outputs = [];
-    const started = performance.now();
+    const started = Date.now();
     const heapBefore = performance.memory?.usedJSHeapSize ?? null;
     for (const id of ids) {
-      const productStarted = performance.now();
+      const productStarted = Date.now();
       const png = await imageToProductPng(file, id);
       outputs.push({
         id,
         bytes: png.byteLength,
-        elapsedMs: Math.round(performance.now() - productStarted),
+        elapsedMs: Math.round(Date.now() - productStarted),
         dimensions: productProfiles[id].dims
       });
       // Keep each completed PNG, matching the current production ZIP assembly path.
       outputs[outputs.length - 1].data = png;
     }
-    const zipStarted = performance.now();
+    const zipStarted = Date.now();
     const zip = makeZip(outputs.map(item => ({
       name: item.id + '.png',
       data: item.data
     })));
     const zipBytes = zip.size;
-    const zipElapsedMs = Math.round(performance.now() - zipStarted);
+    const zipElapsedMs = Math.round(Date.now() - zipStarted);
     const heapAfter = performance.memory?.usedJSHeapSize ?? null;
     return {
       products: outputs.map(({ id, bytes, elapsedMs, dimensions }) => ({ id, bytes, elapsedMs, dimensions })),
       zipBytes,
       zipElapsedMs,
-      totalElapsedMs: Math.round(performance.now() - started),
+      totalElapsedMs: Math.round(Date.now() - started),
       jsHeapBefore: heapBefore,
       jsHeapAfter: heapAfter,
       canvasMemoryIncludedInHeap: false
