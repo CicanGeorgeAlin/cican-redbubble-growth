@@ -147,7 +147,7 @@ function recommendationFor(id){return productRecommendations[id]||{primary:"stic
 function productLabel(id){return productProfiles[id]?.label||id;}
 const redbubbleUploadLimit="13,500 × 13,500 px maximum canvas; 300 MB maximum file size";
 function dimensionNote(){return "Product canvas is the published Redbubble minimum that covers its printable area where specified. Universal upload ceiling: "+redbubbleUploadLimit+". There is no separate published maximum canvas for each product.";}
-function recommendationMarkup(id){const r=recommendationFor(id);const ordered=[r.primary,...r.secondary];return '<div class="recommend"><b>EXACT PLAN: 3 PRODUCT TYPES FOR THIS DESIGN</b>'+ordered.map((pid,i)=>'<span><strong>'+(i+1)+'. '+(i===0?'PRIMARY · CREATE FIRST':'SECONDARY · CREATE NEXT')+': '+esc(productLabel(pid))+'</strong> — '+esc(productProfiles[pid].dims)+' · '+esc(productProfiles[pid].file)+'</span>').join('')+'<small>'+esc(r.reason)+'</small><small>Count means 3 distinct Redbubble product types, not 3 physical units. Redbubble may offer multiple size and colour options within each listing.</small></div>';}
+function recommendationMarkup(id){const r=recommendationFor(id);const ordered=[r.primary,...r.secondary];return '<div class="recommend"><b>EXACT PLAN: 3 PRODUCT TYPES FOR THIS DESIGN</b>'+ordered.map((pid,i)=>'<span><strong>'+(i+1)+'. '+(i===0?'PRIMARY · CREATE FIRST':'SECONDARY · CREATE NEXT')+': '+esc(productLabel(pid))+'</strong> — '+esc(productProfiles[pid].dims)+' · '+esc(productProfiles[pid].ratio)+' · '+esc(productProfiles[pid].file)+'</span>').join('')+'<small>'+esc(r.reason)+'</small><small>'+esc(dimensionNote())+'</small><small>Count means 3 distinct Redbubble product types, not 3 physical units. Redbubble may offer multiple size and colour options within each listing.</small></div>';}
 
 function renderIdeas(){$("count").textContent=ideas.length+" concepts";$("ideas").innerHTML=ideas.map((x,i)=>'<article class="idea"><div class="top"><span class="pill">'+esc(x.lane)+'</span><span class="score">#'+String(i+1).padStart(2,"0")+'</span></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.desc)+'</p>'+recommendationMarkup(x.id)+'<div class="tiny">Demand evidence: <b>'+(x.research?"Assessed · "+x.research.score+"/100":"Not checked") +'</b></div><a class="tiny" target="_blank" rel="noopener" href="https://www.redbubble.com/shop/?query='+encodeURIComponent(x.title)+'">Check Redbubble ↗</a><button class="btn" data-open="'+x.id+'">BUILD LISTING PACK</button></article>').join("");document.querySelectorAll("[data-open]").forEach(b=>b.addEventListener("click",()=>openIdea(b.dataset.open)));refreshNextAction()}
 const productProfiles={
@@ -172,7 +172,7 @@ function promptForProduct(productId){
  const p=productProfiles[productId];
  const r=recommendationFor(selected.id);
  return "Create a DISTINCT, original product-specific artwork variation for CICAN design: "+selected.title+". Concept: "+selected.desc+
- "\nTARGET PRODUCT: "+p.label+".\nEXACT CANVAS: "+p.dims+" pixels, "+p.ratio+" aspect ratio. Design for this product's physical printable area; do not stretch, reuse a mockup, or simply crop another product's composition."+
+ "\nTARGET PRODUCT: "+p.label+".\nEXACT CANVAS: "+p.dims+" pixels, "+p.ratio+" exact width-to-height ratio. This is the product-specific Redbubble minimum canvas; the universal upload ceiling is 13,500 × 13,500 px and 300 MB. Design for this product's physical printable area; do not stretch, reuse a mockup, or simply crop another product's composition."+
  "\nPRODUCT-SPECIFIC ART DIRECTION: "+p.spec+
  "\nFILE: "+p.file+"; background: "+p.bg+". Export a clean high-resolution image with no watermark, no product mockup, no brand logo and no border baked in unless the design itself calls for it."+
  "\nCOLLECTION CONSISTENCY: keep the same recognisable subject, character, palette and visual identity as the other versions in this collection, but re-compose the artwork naturally for this product's shape and use."+
@@ -208,8 +208,8 @@ function makeZip(files){
 async function imageToProductPng(file,id){
  const p=productProfiles[id],dims=p.dims.match(/(\d+)\s*×\s*(\d+)/);if(!dims)throw Error("Missing pixel dimensions for "+p.label);
  const w=+dims[1],h=+dims[2],img=await createImageBitmap(file),canvas=document.createElement("canvas");canvas.width=w;canvas.height=h;
- const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.clearRect(0,0,w,h);
- const fit=["sticker","premium-tee","graphic-tee","magnet"].includes(id);
+ const ctx=canvas.getContext("2d");ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";ctx.clearRect(0,0,w,h);
+ const contain=["sticker","premium-tee","graphic-tee","magnet"].includes(id);
  const scale=fit?Math.min(w/img.width,h/img.height):Math.max(w/img.width,h/img.height);
  const dw=img.width*scale,dh=img.height*scale;ctx.drawImage(img,(w-dw)/2,(h-dh)/2,dw,dh);img.close();
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,"image/png"));if(!blob)throw Error("Could not export "+p.label);
