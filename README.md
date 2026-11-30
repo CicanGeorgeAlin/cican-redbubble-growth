@@ -12,6 +12,7 @@ Research smarter. Create strategically. Grow with intention.
 - **Listing Intelligence:** rank your own listings by recorded earnings, identify listings with views but no recorded sales, and compare views, sales and earnings across equal-length 30- or 90-day periods.
 - **Action Centre:** create review prompts for listings with recorded views but zero recorded sales, supported sales/earnings declines versus the previous equal-length period, and historical listings with no recent entry. Missing data is never treated as zero performance.
 - **Performance Trends:** view a selected listing or the whole shop across 12 rolling seven-day periods, with views, sales or earnings bars and an exact weekly breakdown. Empty weeks are explicitly labelled as missing entries, not zero results.
+- **Data & Privacy Centre:** explains browser-local storage and its limitations, shows saved-record counts and latest available dates, provides shortcuts to JSON backup and CSV export, and offers a confirmed delete action limited to the three known CICAN GROWTH local-storage keys.
 - **Guided onboarding:** a three-step route from niche research to listing draft to performance tracking, with optional examples that only prefill forms. Examples are not saved and never add fake sales data. Step progress is based on actual locally saved work.
 
 ## Run locally
@@ -29,7 +30,7 @@ Expected URL: https://cicangeorgealin.github.io/cican-redbubble-growth/
 - V1 does not connect to Redbubble accounts or scrape Redbubble.
 - Trend prompts are not real-time trend data.
 - Scores are heuristic prioritisation aids, not sales, search-volume or ranking predictions.
-- Saved research stays in the current browser/device unless exported.
+- Saved research and performance records stay in the current browser/device unless exported. Clearing site data or losing the device can remove them; use the Data & Privacy Centre to export a full backup.
 - The project is independent and is not affiliated with or endorsed by Redbubble.
 
 ## Development roadmap
