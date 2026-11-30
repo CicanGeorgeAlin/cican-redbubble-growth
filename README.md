@@ -153,3 +153,11 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - GitHub Actions run **46480038785** passed on 30 November 2026: **22/22 tests passed** (7 browser tests, 10 source smoke tests and 5 ZIP/metrics tests), plus the Worker syntax check.
 - GitHub Pages deployment succeeded: run **46480038091**.
 - This is controlled-fixture functional verification, not high-resolution memory profiling or physical Android-device testing. Both remain Phase 1 acceptance work.
+
+
+## V48 — Large-canvas export diagnostic
+- Exercises the production PNG renderer and ZIP builder sequentially for three target canvases: 3873 × 4814, 2800 × 2800 and 2400 × 3200 pixels.
+- On the generated 900 × 1200 fixture, output sizes were 592,559 bytes, 255,251 bytes and 275,580 bytes; the combined ZIP was 1,123,708 bytes. The browser test measured 657 ms for the full sequence on GitHub's headless Chromium runner.
+- GitHub Actions run **46480905606** passed: **23/23 tests**, plus Worker module syntax validation. GitHub Pages deployment passed in run **46480904956**.
+- This fixture is intentionally simple. The run did not expose JS heap metrics and did not measure canvas/GPU peak memory, complex artwork compression, or Pixel 6 performance. It is a useful large-output functional smoke test, not a device-memory certification.
+- Production export code was not changed. Pixel 6 / Android Chrome acceptance remains open.
