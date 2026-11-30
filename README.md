@@ -3,8 +3,8 @@
 **Seller intelligence tools for Redbubble artists.**  
 Research smarter. Create strategically. Grow with intention.
 
-## V1 modules
-- **Trend Radar:** curated evergreen and seasonal research prompts with links to Google Trends. Prompts are research starting points, not live marketplace rankings.
+## Current modules
+- **Trend Radar:** curated research prompts plus a structured Research Lab for recording demand signals, competition opportunity, creative fit, evergreen potential, source links and observation notes. The score is a transparent prioritisation aid, not live marketplace data.
 - **Listing Doctor:** a browser-side listing completeness checklist and tag brainstorming helper.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
 - **Saved Research:** local browser storage and JSON export.
@@ -27,9 +27,11 @@ Expected URL: https://cicangeorgealin.github.io/cican-redbubble-growth/
 - Saved research stays in the current browser/device unless exported.
 - The project is independent and is not affiliated with or endorsed by Redbubble.
 
-## Roadmap
-1. Validate V1 with the founder's own artwork and actual shop performance.
+## Development roadmap
+1. Validate V2 research records with the founder's own artwork and actual shop observations.
 2. Add evidence capture, dated research history and importable sales tracking.
 3. Add optional account sync and subscriptions only after proving ongoing user value and confirming platform/privacy requirements.
+
+See [AUTOPILOT.md](./AUTOPILOT.md) for the ongoing build and testing process.
 
 © CICAN GROWTH
