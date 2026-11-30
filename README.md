@@ -184,3 +184,13 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - The user subsequently tested the live workflow on Pixel 6 and confirmed it **works perfectly**. This closes current-device acceptance.
 - Representative complex-art peak-memory profiling remains unmeasured; do not claim a certified memory ceiling. It is carried as a pre-beta stress-test requirement.
 - Phase 1 is closed with this limitation recorded. Phase 2 will build an isolated SaaS foundation while the GitHub Pages prototype remains live and recoverable. No external service or live billing is activated without approval.
+
+
+## Phase 2 — isolated SaaS foundation (in progress)
+A separate Next.js / TypeScript application is being built in `app/`. The existing GitHub Pages prototype at the repository root remains live and unchanged as a fallback.
+
+- Mobile-first CICAN GROWTH shell for Discover, Create, Optimize and Grow.
+- Server-only configuration boundary for future Supabase credentials; no credentials committed.
+- Initial Supabase schema migration for user-owned projects, artwork metadata and audit events with row-level security. It has not been applied to a live database.
+- Dedicated CI workflow for type-checking, linting and building without cloud credentials.
+- No account sync, cloud storage, payments or live external services are connected yet.
