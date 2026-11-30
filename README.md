@@ -219,3 +219,7 @@ The isolated Next.js application has passed its dedicated GitHub Actions workflo
 ### Safer local migration review
 
 The new preview stages a valid backup and displays its source version and record counts before replacing the current in-page preview. The user must explicitly confirm or discard the staged import. Four unit tests cover the review/confirmation boundary. This remains a local-only preview; no account or cloud persistence is connected.
+
+
+### Production-browser migration tests
+A dedicated CI workflow now builds the Next.js app, launches its production server and tests the actual workspace import review, discard, confirm and export flow in Chromium. Node CommonJS lint is narrowly permitted for the `tests/**/*.cjs` scripts only; application source lint rules are unchanged. The initial workflow found and exposed this test-script lint issue, which was corrected; the rerun is pending.
