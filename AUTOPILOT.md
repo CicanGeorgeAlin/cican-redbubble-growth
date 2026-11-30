@@ -178,3 +178,10 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - This diagnostic proves the three large target canvases and ZIP path completed in headless Chromium for a simple generated fixture. It is not a representative complex-art compression benchmark, a peak-memory measurement, or a Pixel 6 test. Do not claim that it establishes safe maximum memory use on Android.
 - The production exporter remains unchanged. It renders one product canvas at a time, but retains all completed PNG byte arrays until ZIP assembly; the final ZIP Blob coexists with those arrays during construction. Further memory work should be based on device testing or a reliable process-level measurement, not guessed from JS heap.
 - Remaining Phase 1 exit check: physical Pixel 6 / Android Chrome test. After that, document and tag the stable V42 application baseline. No live billing or customer cloud services have been activated.
+
+
+## Phase 1 gate clarification — 30 November 2026
+- The V48 large-canvas diagnostic is a controlled functional smoke test only. It does **not** satisfy the separate representative-complex-art / peak-memory profiling item. That item remains open; no reliable peak-memory measurement has been obtained.
+- Physical Pixel 6 / Android Chrome acceptance also remains open and requires the user to run the published app on the device. Required checks: generate the 30-idea batch; export and inspect a complete multi-product ZIP; export, clear and restore a workspace backup; confirm no horizontal page overflow.
+- The current automated CI run **46491067527** passed on main SHA `5fdebc0cbe3cbe2cc208d822ceb07f85b08dda07`; GitHub Pages deployment **46491067537** also passed.
+- Phase 1 remains **IN PROGRESS**. Do not tag V42 or start Phase 2 until the user-device acceptance is confirmed and the memory limitation is explicitly accepted or a reliable representative memory test is completed. This prevents the earlier checklist wording from implying that the V48 diagnostic closed the memory gate.
