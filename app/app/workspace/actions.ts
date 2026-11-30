@@ -38,7 +38,6 @@ export async function uploadArtwork(formData: FormData): Promise<void> {
     redirect("/workspace?error=upload-file");
   }
 
-  let message = "upload-failed";
   try {
     const supabase = await createSupabaseServerClient();
     const { data: { user }, error: authError } = await supabase.auth.getUser();
@@ -76,7 +75,6 @@ export async function uploadArtwork(formData: FormData): Promise<void> {
       await supabase.storage.from("cican-artwork").remove([storageKey]);
       redirect("/workspace?error=upload-record");
     }
-    message = "uploaded";
   } catch (error) {
     if (error && typeof error === "object" && "digest" in error) throw error;
     redirect("/workspace?error=upload-invalid");
