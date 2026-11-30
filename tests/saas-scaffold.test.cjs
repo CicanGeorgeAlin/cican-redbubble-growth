@@ -15,7 +15,11 @@ test('SaaS foundation is isolated from the GitHub Pages root app', () => {
 test('server secrets are protected by a server-only module boundary', () => {
   const env = read('lib/server-env.ts');
   assert.match(env, /^import ["']server-only["'];/);
-  assert.match(env, /SUPABASE_SERVICE_ROLE_KEY/);
+  assert.match(env, /SUPABASE_URL/);
+  assert.match(env, /SUPABASE_ANON_KEY/);
+  assert.doesNotMatch(env.slice(env.indexOf('export function getSupabaseServerConfig'), env.indexOf('/** Privileged key accessor')), /SERVICE_ROLE/);
+  assert.match(env, /export function getSupabaseServiceRoleKey/);
+  assert.match(env, /required\\(\"SUPABASE_SERVICE_ROLE_KEY\"\\)/);
   assert.doesNotMatch(read('app/page.tsx'), /SUPABASE_|SERVICE_ROLE|process\.env/);
   assert.doesNotMatch(read('app/globals.css'), /SUPABASE_SERVICE_ROLE_KEY/);
 });
