@@ -227,3 +227,7 @@ A dedicated CI workflow now builds the Next.js app, launches its production serv
 
 ### Database security scaffold
 The unapplied Supabase migration now explicitly revokes inherited table access from PUBLIC, anon and authenticated before granting minimum table operations to authenticated users, and maintains project update timestamps with a restricted trigger function. Static regression checks cover these rules. This has not been applied to a live database or validated with real separate user accounts; independent SQL review, auth integration and storage policies remain launch gates.
+
+
+### CI assertion correction — 30 November 2026
+The latest root checks exposed one faulty static-test pattern: 36 of 37 tests passed, and the migration's `REVOKE`/`GRANT` SQL was present. The test regex was over-escaped. Corrected the test only in commit `11804b895292fcf48c08b3e140dc4b1c8ab7e2c6`; no production SQL or app code changed. The corrected CI run is pending, so this is not yet marked verified. The SaaS production Chromium transfer test is also still pending.
