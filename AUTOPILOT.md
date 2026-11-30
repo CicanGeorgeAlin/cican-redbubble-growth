@@ -13,6 +13,7 @@ The user can type **Continue** to resume the next development cycle. The assista
 
 ## Current baseline
 - V1 recovery branch: `v1-baseline-2026-11-30`
+- V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
 - Current build: Trend Radar V2 Research Lab.
@@ -36,12 +37,11 @@ Trend Radar Research Lab lets a seller record:
 - Evergreen potential (1–5)
 - Source URLs and dated observation notes
 
-Score weights: demand 30%, competition opportunity 25%, creative fit 30%, evergreen potential 15%. All values are entered by the user. The score is a prioritisation aid, not a sales or ranking prediction. Records use browser local storage and can be exported as JSON.
+Score weights: demand 30%, competition opportunity 25%, creative fit 30%, evergreen potential 15%. All values are entered by the user. The score is a prioritisation aid, not a sales or ranking prediction. Records use browser local storage and can be exported as JSON. Saved research displays observation notes and validated HTTP(S) evidence links. Sellers can select and compare up to four saved niche research assessments side by side. Repeated niche assessments are retained as history.
 
 ## Next milestones
-1. Improve saved research display so evidence and source links are easy to review.
-2. Add comparison of multiple niche hypotheses.
-3. Improve Listing Doctor with more useful listing-quality checks.
+1. Improve Listing Doctor with more useful listing-quality checks.
+2. Add research import/export validation and optional CSV workflows.
 4. Add importable user-provided sales data and simple performance history.
 5. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
