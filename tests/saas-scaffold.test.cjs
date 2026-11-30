@@ -81,7 +81,7 @@ test('private artwork storage migration pins a private bucket and user-owned pat
   assert.match(sql, /'cican-artwork'[\s\S]*false[\s\S]*52428800/);
   assert.match(sql, /allowed_mime_types/);
   assert.match(sql, /configured_bucket\.public is distinct from false/);
-  assert.match(sql, /storage\.foldername\(name\)\)\[1\] = \(select auth\.uid\(\)\)::text/);
+  assert.match(sql, /storage\.foldername\(storage\.objects\.name\)\)\[1\] = \(select auth\.uid\(\)\)::text/);
   for (const operation of ['select', 'insert', 'update', 'delete']) {
     assert.match(sql, new RegExp('on storage\\.objects for ' + operation));
   }
@@ -128,6 +128,6 @@ test('artwork upload validates file bytes and uses private owner-scoped storage'
 
 test('storage object paths must also belong to a real project owned by the session', () => {
   const sql = read('supabase/migrations/0002_private_artwork_storage.sql');
-  assert.equal((sql.match(/p\.id::text = \(storage\.foldername\(name\)\)\[2\]/g) || []).length, 5);
+  assert.equal((sql.match(/p\.id::text = \(storage\.foldername\(storage\.objects\.name\)\)\[2\]/g) || []).length, 5);
   assert.equal((sql.match(/p\.owner_id = \(select auth\.uid\(\)\)/g) || []).length, 5);
 });
