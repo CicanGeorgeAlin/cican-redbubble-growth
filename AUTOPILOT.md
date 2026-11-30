@@ -389,3 +389,10 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added a static regression assertion for the short expiry and prohibition on public URL generation.
 - The project-scoped Storage RLS migration and two-user PostgreSQL tests passed in root CI run [46527511364](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527511364). The follow-up exact-policy assertion run [46527712968](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527712968) also passed. Pages deployment [46527709868](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46527709868) succeeded.
 - Preview rendering is implemented but awaits the next SaaS build and regression run. No hosted Supabase project has been connected; signed URL generation and actual image display remain unverified against a live Supabase service.
+
+
+### Website-first CI scope correction — 30 November 2026
+- The Next.js/Supabase SaaS scaffold is paused under the user's zero-cost website-first decision. The root `npm test` command now runs the existing static website smoke, production ZIP/export, browser workflow and image validation suites only; it no longer runs the paused SaaS scaffold assertions as part of the website release gate.
+- The paused SaaS source and its tests remain in the repository for possible future review, but are not the current product or release criteria.
+- The current public Pages website remains the only active product. The next website milestone is a careful audit and incremental migration of the existing tabs/features toward Discover, Create, Optimize and Grow without removing working functionality.
+- No app, hosted backend, paid service or billing work is active.
