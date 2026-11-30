@@ -122,5 +122,5 @@ test('artwork upload validates file bytes and uses private owner-scoped storage'
   assert.match(validator, /image\/webp/);
   assert.match(validator, /MAX_BYTES = 50 \* 1024 \* 1024/);
   assert.match(validator, /MAX_DIMENSION = 13500/);
-  assert.match(config, /bodySizeLimit: "50mb"/);
+  assert.match(config, /bodySizeLimit: "51mb"/);
 });
