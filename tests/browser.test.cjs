@@ -103,3 +103,45 @@ test('browser artwork upload displays a local preview without sending the file t
   assert.equal(requests.length, 0, 'selected artwork should remain local to the browser');
   await page.close();
 });
+
+
+test('production canvas renderer exports exact product pixels and preserves contain transparency', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const result = await page.evaluate(async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="200"><rect x="20" y="0" width="60" height="200" fill="#ff0000"/></svg>';
+    const file = new File([svg], 'transparent-art.svg', { type: 'image/svg+xml' });
+    const rendered = await renderProductCanvas(file, 'sticker');
+    const ctx = rendered.canvas.getContext('2d');
+    return {
+      width: rendered.canvas.width,
+      height: rendered.canvas.height,
+      fitMode: productProfiles.sticker.fitMode,
+      cornerAlpha: ctx.getImageData(0, 0, 1, 1).data[3],
+      centerAlpha: ctx.getImageData(1400, 1400, 1, 1).data[3],
+      source: rendered.source
+    };
+  });
+  assert.deepEqual([result.width, result.height], [2800, 2800]);
+  assert.equal(result.fitMode, 'contain');
+  assert.equal(result.cornerAlpha, 0, 'contain rendering should preserve transparent margins');
+  assert.ok(result.centerAlpha > 0, 'artwork should be present in the rendered canvas');
+  await page.close();
+});
+
+test('production PNG export rejects a cover-fit source that exceeds the crop limit', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const message = await page.evaluate(async () => {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="1000"><rect width="100" height="1000" fill="#00aaee"/></svg>';
+    const file = new File([svg], 'extreme-portrait.svg', { type: 'image/svg+xml' });
+    try {
+      await imageToProductPng(file, 'mug');
+      return '';
+    } catch (error) {
+      return error.message;
+    }
+  });
+  assert.match(message, /would crop/i);
+  await page.close();
+});
