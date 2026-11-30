@@ -68,7 +68,8 @@ main{padding:24px 0 55px}.section-head{display:flex;justify-content:space-betwee
   <div class="panel"><div class="eyebrow">Needs attention</div><h3>Views but no recorded sales</h3><div id="intelligenceNoSales" class="list"></div></div>
  </div>
  <div class="panel"><div class="eyebrow">Period comparison</div><h3>Current vs previous period</h3><div id="intelligenceChange" class="list"></div><p class="notice">The comparison uses equal-length calendar periods and only records entered in this browser. It is not a forecast and does not establish why performance changed.</p></div>
- <div class="notice">Signals are descriptive, not guarantees. A listing with views and no recorded sales may need more data, time or review; it is not automatically a poor listing.</div>
+ <div class="panel"><div class="eyebrow">Portfolio / research to results</div><h3>Listing portfolio</h3><p class="muted">Follow each saved listing draft back to its research context and any performance records you've entered. Missing records are shown as not recorded, never as zero.</p><div id="listingPortfolioSummary" class="muted" style="margin:10px 0"></div><div id="listingPortfolio" class="list"></div></div>
+ <div class="notice">Portfolio figures come only from your saved drafts and manually entered performance records. They do not connect to Redbubble or verify sales.</div>
 </section>
 <section id="actions" class="view hidden">
  <div class="section-head"><div><div class="eyebrow">07 / Take action</div><h2>Action Centre</h2><p>Evidence-based review prompts from your own listing records.</p></div></div>
@@ -336,6 +337,34 @@ $('#privacyDelete').addEventListener('click',()=>{
  location.reload();
 });
 
+
+function buildListingPortfolio(drafts,performance,range,todayISO){
+ const days=range==='all'?null:Number(range),cutoff=days?new Date(new Date(todayISO+'T00:00:00').getTime()-(days-1)*86400000).toISOString().slice(0,10):null;
+ const rows=performance.filter(x=>(!cutoff||x.date>=cutoff)&&x.date<=todayISO);
+ const byId=new Map(),byName=new Map();
+ rows.forEach(x=>{
+  const key=x.listingId?'id:'+x.listingId:'name:'+String(x.design||'').trim().toLowerCase();
+  const target=x.listingId?byId:byName;
+  if(!target.has(key))target.set(key,{views:0,sales:0,earnings:0,records:0,firstDate:x.date,lastDate:x.date});
+  const g=target.get(key);g.views+=Number(x.views)||0;g.sales+=Number(x.sales)||0;g.earnings+=Number(x.earnings)||0;g.records++;if(x.date<g.firstDate)g.firstDate=x.date;if(x.date>g.lastDate)g.lastDate=x.date;
+ });
+ return drafts.filter(x=>x.kind==='Listing draft').map(d=>{
+  const metrics=d.listingId?byId.get('id:'+d.listingId):byName.get('name:'+String(d.title||'').trim().toLowerCase());
+  return {listingId:d.listingId||null,title:d.title||'Untitled listing',savedAt:d.savedAt||null,niche:d.niche||'',style:d.style||'',researchTitle:d.researchTitle||'',researchScore:Number.isFinite(d.researchScore)?d.researchScore:null,evidenceType:d.evidenceType||'',confidence:d.confidence||'',researchSources:Array.isArray(d.researchSources)?d.researchSources:[],metrics:metrics||null};
+ }).sort((a,b)=>String(b.savedAt||'').localeCompare(String(a.savedAt||'')));
+}
+function renderListingPortfolio(){
+ const range=$('#intelligenceRange')?.value||'30',today=new Date();today.setHours(0,0,0,0);
+ const rows=buildListingPortfolio(getSaved(),getPerformance(),range,today.toISOString().slice(0,10));
+ const linked=rows.filter(x=>x.researchTitle).length,recorded=rows.filter(x=>x.metrics).length;
+ $('#listingPortfolioSummary').textContent=rows.length+' saved listing draft(s) · '+linked+' with research provenance · '+recorded+' with performance records in this period';
+ $('#listingPortfolio').innerHTML=rows.length?rows.map(x=>{
+  const m=x.metrics,metric=m?m.views+' views · '+m.sales+' sales · €'+m.earnings.toFixed(2)+' · '+m.records+' record(s)':'Performance not recorded in this period';
+  const research=x.researchTitle?'<div class="tag">Research: '+esc(x.researchTitle)+(x.researchScore!==null?' · '+x.researchScore+'/100':'')+'</div><div class="muted">'+esc(x.evidenceType||'Evidence not recorded')+' · '+esc(x.confidence||'Confidence not recorded')+' · '+x.researchSources.length+' source link(s)</div>':'<div class="muted">No linked research provenance recorded</div>';
+  return '<article class="card"><div class="rowitem"><div style="min-width:0;flex:1"><strong>'+esc(x.title)+'</strong><div class="muted">'+esc(x.niche||'Niche not recorded')+' · '+esc(x.style||'Style not recorded')+'</div></div><div class="score">'+(m?m.sales+' sales':'—')+'</div></div>'+research+'<div class="tag">'+metric+'</div>'+(m?'<div class="muted">Recorded dates: '+esc(m.firstDate)+' to '+esc(m.lastDate)+'</div>':'')+'</article>';
+ }).join(''):'<div class="saved-empty">No saved Listing Doctor drafts yet. Create a listing from a saved research assessment to begin your portfolio.</div>';
+}
+
 function listingGroupKey(x){return x.listingId?'id:'+x.listingId:'name:'+String(x.design||'').trim().toLowerCase()}
 function aggregateListingRows(rows){const groups={};rows.forEach(x=>{const key=listingGroupKey(x);if(!groups[key])groups[key]={key,design:x.design||'Untitled listing',listingId:x.listingId||null,views:0,sales:0,earnings:0,records:0};const g=groups[key];g.views+=Number(x.views)||0;g.sales+=Number(x.sales)||0;g.earnings+=Number(x.earnings)||0;g.records++});return Object.values(groups)}
 function renderIntelligence(){
@@ -347,6 +376,7 @@ function renderIntelligence(){
  $('#intelligenceSummary').innerHTML=[['Listings with records',groups.length],['Recorded views',totalViews],['Recorded sales',totalSales],['Recorded earnings',money(totalEarnings)]].map(([k,v])=>'<article class="card"><div class="eyebrow">'+k+'</div><div class="score">'+v+'</div><div class="score-label">Seller-entered data</div></article>').join('');
  const item=g=>'<article class="card"><strong>'+esc(g.design)+'</strong><div class="muted">'+g.views+' views · '+g.sales+' sales · '+g.records+' records</div><div class="score">'+money(g.earnings)+'</div><div class="score-label">Recorded earnings</div></article>';
  $('#intelligenceTop').innerHTML=groups.length?groups.slice(0,5).map(item).join(''):'<div class="saved-empty">No listing records in this period.</div>';
+ renderListingPortfolio();
  const noSales=groups.filter(g=>g.views>0&&g.sales===0).sort((a,b)=>b.views-a.views);
  $('#intelligenceNoSales').innerHTML=noSales.length?noSales.slice(0,8).map(g=>'<article class="card"><strong>'+esc(g.design)+'</strong><div class="muted">'+g.views+' recorded views · no recorded sales</div><div class="score-label">'+g.records+' record(s) · review listing details and collect more data</div></article>').join(''):'<div class="saved-empty">No listings with views and zero recorded sales in this period.</div>';
  if(days){
