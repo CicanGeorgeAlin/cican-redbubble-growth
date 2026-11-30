@@ -348,3 +348,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added fixture tests for PNG/JPEG/WebP identification, malformed/unsupported formats, size/dimension limits and 100-megapixel cap; root test command now includes `.test.mjs` suites.
 - This is code and CI validation only. The app has no hosted Supabase credentials; the bucket migration has not been applied to a live project, and actual upload against Supabase Storage remains unverified. A production image decoder / full pixel decode is not yet included; header-level format/dimension validation does not prove that every compressed image can be fully decoded.
 - Next: run both CI workflows, fix any build/test issues, then add browser tests around upload validation and error states. Live storage acceptance still requires user-approved Supabase credentials and migrations.
+
+
+### Storage authorization hardening — 30 November 2026
+- Reviewed the Storage RLS boundary beyond the first user-folder segment. Each Storage CRUD policy now also requires the second path segment to identify an existing project owned by the authenticated user. This prevents a caller from writing arbitrary objects under a fabricated or another user's project folder, even when the first folder segment is their own user ID.
+- Added a two-user PostgreSQL regression case proving a user cannot upload into another user's project folder while retaining access to their own project folder.
+- Added a database-level artwork pixel-count check (`width * height <= 100,000,000`) as a second line of defence in addition to the server-side header validator.
+- The previous root CI run [46526266681](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46526266681) passed after the malformed test fixture was corrected. An earlier intermediate run failed while that fixture was malformed; it is superseded by the passing latest run.
+- These are local disposable PostgreSQL/RLS simulations, not a hosted Supabase Storage acceptance test. Do not apply migrations to a real project without explicit approval.
