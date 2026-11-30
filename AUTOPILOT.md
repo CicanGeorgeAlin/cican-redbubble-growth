@@ -66,8 +66,8 @@ Status: IN PROGRESS.
 - [x] Inspect README, AUTOPILOT, index.html and experimental worker.
 - [x] Verify source-level DOM references have no unresolved IDs (73 unique referenced IDs; no missing IDs).
 - [x] Confirm four existing workflow tabs and presence of local backup/import and ZIP export paths.
-- [ ] Run reproducible JavaScript syntax and browser-level regression tests.
-- [ ] Test ZIP archive integrity, PNG dimensions, transparency, crop gate and multi-product memory behaviour.
+- [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 checks pass on Node 22 (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).\n- [ ] Add browser-level regression tests.
+- [ ] Test ZIP archive integrity, PNG dimensions, transparency, crop gate and multi-product memory behaviour with generated fixture files.
 - [ ] Test localStorage backup/import and mobile layout in real browsers.
 Exit gate: documented passing tests and a recoverable, tagged baseline.
 
@@ -121,3 +121,4 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - Browser localStorage is the current data store; it is not cloud sync or account storage.
 - worker/worker.js uses a single shared APP_ACCESS_TOKEN pattern and a server-side provider key. This is not sufficient as customer authentication or a subscription gate. Do not connect a public customer-facing UI to this gateway as-is.
 - Existing feature logic is valuable and should be migrated, not discarded.
+\n\n## Latest Phase 1 update — automated smoke tests\n- Added `tests/smoke.test.cjs` with 10 Node built-in tests; no third-party test dependency.\n- Added `.github/workflows/checks.yml` to run smoke tests and check the Worker ES module syntax on main pushes, pull requests and manual dispatch.\n- Added `npm test` command in `package.json`.\n- GitHub Actions run `46452675110` completed successfully on 2026-11-30: smoke tests and Worker syntax check passed.\n- Test suite intentionally recognises one DOM element (`intelOpenTarget`) created dynamically by the Intelligence renderer.\n- Static checks are not a substitute for browser interaction tests, real ZIP extraction, pixel/dimension assertions, storage migration or Android device testing. Those remain Phase 1 tasks.\n- Recent test commits: `5439415` (suite), `9201fd4` (workflow), `1bae847` (test command), `de17639`, `c24df82`, `cd5e2d6` (test corrections). The first CI runs exposed test-authoring issues; these were corrected and the latest run is green.\n
