@@ -66,11 +66,11 @@ Status: IN PROGRESS.
 - [x] Inspect README, AUTOPILOT, index.html and experimental worker.
 - [x] Verify source-level DOM references have no unresolved IDs (73 unique referenced IDs; no missing IDs).
 - [x] Confirm four existing workflow tabs and presence of local backup/import and ZIP export paths.
-- [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 checks pass on Node 22 (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).\n- [ ] Add browser-level regression tests.
+- [x] Add a Node.js smoke-test suite and GitHub Actions workflow; 10 source-level checks pass (syntax, IDs, DOM references, four tabs, 12 product profiles, ZIP/crop safeguards, backup/restore, Worker secret handling and publishing boundary).\n- [x] Add browser-level regression tests (Playwright/Chromium in GitHub Actions).
 - [x] Add fixture-based tests that execute the production ZIP writer, parse local and central ZIP records, independently verify CRC-32, and inspect PNG signature/IHDR dimensions/RGBA colour type.
 - [ ] Exercise real browser canvas exports for exact product pixel dimensions, transparency and the live crop-rejection flow.
 - [ ] Measure multi-product export memory behaviour with representative high-resolution fixtures.
-- [ ] Test localStorage backup/import and mobile layout in real browsers.
+- [x] Test localStorage backup/import and mobile layout in headless Chromium; physical Android-device testing remains open.
 Exit gate: documented passing tests and a recoverable, tagged baseline.
 
 ### Phase 2 — SaaS foundation
@@ -134,3 +134,14 @@ Do not block Phase 1 on these. Build and test with local fixtures and test envir
 - The first archive-parser run exposed a real production defect: the central-directory record omitted its 2-byte internal-attributes field. Fixed in `index.html` commit `f5dbb94`; the local-file offsets now parse correctly.
 - A follow-up test run caught a test-fixture endian mistake when reading PNG IHDR dimensions. Corrected the test to read PNG integers in big-endian order.
 - Final passing run `46454029652` executes all 15 tests and the Worker syntax check. It validates ZIP structure and fixture bytes produced by the real ZIP writer. It does not yet execute browser `createImageBitmap`/canvas rendering or a full UI-driven multi-product download. Those still require browser automation and remain open.
+
+
+## Latest Phase 1 update — browser regression coverage (30 November 2026)
+- Added Playwright/Chromium browser tests for generating the 30-concept batch, switching workflow tabs, localStorage persistence, JSON backup download and restore, 390px mobile layout overflow, and local artwork preview without uploading the selected file.
+- The backup test downloads the actual JSON file through the browser, checks that it contains all 30 concepts, clears the workspace keys, imports the downloaded file, and confirms the concepts return in the UI and localStorage.
+- Browser testing exposed an immediate object-URL revocation issue in the download helper. The production download helper now waits one second before revoking the temporary URL, allowing the browser to complete the download.
+- Latest GitHub Actions run **46462653129** passed on commit `82e09e0649fc7147b11e40b9c0a81e658433382e`: all **19 tests passed** (4 Playwright browser tests + 10 source smoke tests + 5 ZIP/metrics tests), and the Worker ES-module syntax check passed.
+- GitHub Pages deployment for the same commit also succeeded.
+- The browser suite uses headless Chromium in GitHub Actions; this is not a physical Pixel/Android device test.
+- The ZIP tests validate the production ZIP writer's archive structure and fixture payloads, but do not yet render real product images through browser canvas at each product's exact output dimensions or exercise the complete multi-product UI export. High-resolution multi-product memory profiling is also still open.
+- Next Phase 1 work: exercise the production canvas renderer and crop rejection in a browser with controlled fixtures, then profile multi-product export memory. Only after these checks should we tag the stable V42 application baseline and begin Phase 2.
