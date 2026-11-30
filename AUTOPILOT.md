@@ -1,43 +1,123 @@
-# CICAN GROWTH AUTOPILOT
+# CICAN GROWTH — DEVELOPMENT AUTOPILOT
 
-## Operating agreement
-The user can type **Continue** to resume development. Prioritise a working, understandable mobile-first product. Do not invent market data, private sales, search volumes or guaranteed outcomes.
+## User operating agreement
+The user resumes work by typing **CONTINUE**. On each continuation:
+1. Read this file and inspect the live repository before making changes.
+2. Resume the first incomplete milestone in the roadmap.
+3. Make the smallest safe, useful implementation change.
+4. Test the changed behaviour and relevant regression paths.
+5. Commit verified work to GitHub with a clear versioned message.
+6. Update this file and README with the new state.
+7. Report the exact commit, tests, limitations and next milestone.
+Do not claim work is complete unless it has been implemented and verified. Ask the user only for decisions, credentials, approvals or account access that cannot be safely supplied by the assistant.
 
-## Product principles
-- Evidence first: distinguish public observations, seller-entered evidence, estimates and creative hypotheses.
-- No unauthorised scraping, automated uploads, account manipulation or promises of sales.
-- No paid APIs, accounts, API keys or external backend without explicit approval.
-- Keep the product useful without accounts, paid services or external dependencies.
-- Preserve CICAN branding, dark interface and Redbubble-red primary action.
-- Store user workspace locally and provide reliable export/import backups.
-- Preserve recoverable versions before structural changes.
+## Product direction — locked
+- Product: **CICAN GROWTH**, a specialist Redbubble creator subscription workspace.
+- Positioning: Discover opportunities, create product-fit artwork packs, optimize listings, learn from actual creator results.
+- Brand: CICAN. Dark, minimal, mobile-first interface with bright white typography and Redbubble-red accents.
+- Proposed Pro price: €7.99/month, subject to validation. Do not activate charges or represent pricing as live until billing is implemented and approved.
+- No promise of sales, rankings or marketplace demand.
+- No unauthorised scraping, automated Redbubble uploads, account manipulation or unsupported account integrations.
 
-## Current baseline and active build
-- V28 baseline branch: `v28-first-tool-baseline-2026-11-30`
-- V29 research and production workflow; V30 product-aware artwork prompts.
-- V31 branch: `v31-buyer-intent-quality-performance-2026-11-30`
-- Hosting: GitHub Pages, repository root, main branch (merge and deployment pending).
-- V31: buyer-intent phrase angles, product-specific keyword cluster, artwork preview and thumbnail check, ten-point quality gate, social hook/caption/hashtag starter, rolling 7/14/30-day performance comparisons, product-first image requirements, manual research scoring and JSON backup/restore.
+## Repository and current production baseline
+- Repository: https://github.com/CicanGeorgeAlin/cican-redbubble-growth
+- Default branch: main
+- Current production prototype: https://cicangeorgealin.github.io/cican-redbubble-growth/
+- Current main source: index.html (V42)
+- Latest known main source SHA at the start of this roadmap: 0df444b77f5c06d6f4a1de78f9c23ba930ebcea0
+- Current README describes V42.
+- Current UI has four tabs: Discover, Create, Learn, Intelligence. The target SaaS IA is Discover, Create, Optimize, Grow. Migrate capabilities deliberately; do not rename/remove working functions until replacements exist.
+- Existing browser-only app contains 30 design concepts, 12 product profiles, design-specific product plans, artwork previews, product-specific PNG processing, complete ZIP export, listing suggestions, research evidence, quality checks, performance logging, intelligence summaries and JSON backup/restore.
+- Existing persistence is localStorage. There is no customer account system, cloud project storage, subscription entitlement enforcement or production Stripe billing.
+- worker/worker.js is an experimental image-generation gateway. It is not a production customer authentication, billing, rate-limiting or subscription service. Never embed API keys or a shared secret in browser code.
 
-## Data boundaries
-- Redbubble does not provide a public verified global daily/monthly sales leaderboard.
-- Public trending/top-selling pages are discovery signals, not proof of sales counts or date-window sales.
-- Keyword phrase suggestions are not measured search volumes or guaranteed ranking terms.
-- Research scores are seller assessments, not independently verified market scores.
-- No scraper, bot, Redbubble account connection or automatic publishing.
+## Architecture target
+- Frontend: Next.js + TypeScript, responsive mobile-first UI.
+- Database/auth: Supabase PostgreSQL + Supabase Auth with row-level security.
+- File storage: Cloudflare R2 (private object storage, signed access, retention and size limits).
+- Billing: Stripe Billing (hosted checkout/customer portal, verified webhooks, subscription state and cancellation).
+- Server layer: authenticated server routes/functions for authorization, quotas, image processing, billing webhooks and audit events.
+- AI: provider calls only through server-side secrets; usage metering, cost controls and clear failure handling.
+- Source control: GitHub. Keep the existing GitHub Pages prototype available as a stable reference until the new app has passed migration and acceptance tests.
+- No production credentials, paid services or provider accounts may be created or charged without the user's explicit approval.
 
-## Next development priorities
-1. Test the V31 mobile workflow and repair any interaction issues.
-2. Validate local storage migration and backup/import across V29/V30/V31 data.
-3. Improve listing relevance and product-specific keyword quality without keyword stuffing.
-4. Add performance conversion metrics only where enough user-entered data exists.
-5. Consider authorised data integrations only if the user explicitly approves the provider, cost and required infrastructure.
+## Product modules
+1. Discover — opportunity hypotheses, manually verifiable public research, source provenance, evidence confidence and saved ideas.
+2. Create — product suitability, image quality/dimensions/transparency/crop checks, product-specific artwork variants and batch exports.
+3. Optimize — listing title, tags, description, relevance checks, duplicate/irrelevant tag warnings and quality score.
+4. Grow — creator-entered or legitimately imported performance, product/design comparisons, time windows and evidence-based next actions.
 
-## Verification checklist
-- JavaScript syntax check.
-- Confirm all three workflow tabs exist.
-- Confirm the 30 concept generator creates 30 entries.
-- Confirm buyer-intent phrase generation and per-phrase search links.
-- Confirm product selector, artwork preview, thumbnail toggle and quality checklist.
-- Confirm research scoring, listing-pack save, prepared status, performance record, 7/14/30 windows, export and import controls are wired.
-- Do not claim real-device/browser testing unless performed.
+## Data integrity and safety rules
+- Separate verified source observations, seller-entered results, estimates and AI hypotheses.
+- Never fabricate search volume, competitor sales, marketplace demand or Redbubble analytics.
+- Preserve original artwork; derived assets are separate and recoverable.
+- Enforce account ownership and subscription limits server-side.
+- Do not expose private storage objects publicly by default.
+- Validate file type, dimensions, file size and image processing limits on the server.
+- Use backups and migrations; never silently discard the existing local workspace.
+- Do not claim real-device/browser testing unless it was performed.
+- Manual upload and final template inspection on Redbubble remain the default unless an authorised integration is confirmed.
+
+## End-to-end roadmap and gates
+
+### Phase 1 — Stabilise and audit existing engine
+Status: IN PROGRESS.
+- [x] Confirm repository, main branch and current V42 baseline.
+- [x] Inspect README, AUTOPILOT, index.html and experimental worker.
+- [x] Verify source-level DOM references have no unresolved IDs (73 unique referenced IDs; no missing IDs).
+- [x] Confirm four existing workflow tabs and presence of local backup/import and ZIP export paths.
+- [ ] Run reproducible JavaScript syntax and browser-level regression tests.
+- [ ] Test ZIP archive integrity, PNG dimensions, transparency, crop gate and multi-product memory behaviour.
+- [ ] Test localStorage backup/import and mobile layout in real browsers.
+Exit gate: documented passing tests and a recoverable, tagged baseline.
+
+### Phase 2 — SaaS foundation
+- Build the new app shell and secure server architecture.
+- Supabase authentication, schema, migrations and row-level security.
+- User-owned projects and private artwork storage.
+- Safe local workspace import from V42 and export/backup.
+- Server-side file validation and quotas.
+Exit gate: two test users cannot access each other's records/files; data survives sign-out and device change.
+
+### Phase 3 — Four-module product experience
+- Implement Discover, Create, Optimize and Grow.
+- Migrate proven V42 product profiles, recommendations, ZIP processing, research and performance logic.
+- Add guided onboarding and responsive mobile navigation.
+Exit gate: a test creator can complete the end-to-end workflow without losing data.
+
+### Phase 4 — Intelligence and quality
+- Explainable artwork suitability and quality checks.
+- Product-specific preparation and listing relevance.
+- Evidence-aware opportunity prioritisation.
+- Performance analysis with minimum-data safeguards.
+Exit gate: recommendations are explainable, reproducible and never misrepresented as live marketplace facts.
+
+### Phase 5 — Payments and entitlements
+- Stripe test mode first; products/prices and checkout.
+- Signed webhook verification and idempotent subscription updates.
+- Free/Pro entitlements and server-enforced monthly limits.
+- Customer portal, cancellation, failed payment and renewal handling.
+- VAT/tax, privacy, terms, refund and support readiness review.
+Exit gate: complete payment lifecycle passes in test mode; live billing only after user approves account credentials and launch.
+
+### Phase 6 — Private beta and launch
+- Invite 10–20 Redbubble creators.
+- Measure activation, completed product packs, repeat use, conversion and renewal intent.
+- Resolve critical defects and accessibility/privacy issues.
+- Publish onboarding, help, pricing and transparent product limitations.
+- Launch only after billing, data protection and operational checks pass.
+Exit gate: users repeatedly complete valuable workflows and the service can be supported reliably.
+
+## Current blockers / approvals eventually required
+- Supabase project creation/connection and credentials.
+- Cloudflare R2 bucket/account and credentials.
+- Stripe account, verified business details, tax/VAT decisions and live-mode approval.
+- Any paid AI provider or usage budget.
+Do not block Phase 1 on these. Build and test with local fixtures and test environments first.
+
+## Latest audit findings
+- Main is V42, while the previous AUTOPILOT document incorrectly described V31 and an outdated branch/deployment state. This file supersedes those stale notes.
+- The application currently has Discover/Create/Learn/Intelligence tabs, not the target Discover/Create/Optimize/Grow structure.
+- Browser localStorage is the current data store; it is not cloud sync or account storage.
+- worker/worker.js uses a single shared APP_ACCESS_TOKEN pattern and a server-side provider key. This is not sufficient as customer authentication or a subscription gate. Do not connect a public customer-facing UI to this gateway as-is.
+- Existing feature logic is valuable and should be migrated, not discarded.
