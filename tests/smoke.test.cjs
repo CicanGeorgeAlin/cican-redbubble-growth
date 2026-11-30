@@ -7,11 +7,11 @@ const path = require('node:path');
 const root = path.resolve(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const worker = fs.readFileSync(path.join(root, 'worker/worker.js'), 'utf8');
-const inlineScripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
+const inlineScripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]);
 
 function staticMarkup() {
-  return html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
-    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, '');
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, '');
 }
 
 test('the application contains one inline application script', () => {
@@ -23,14 +23,14 @@ test('the application JavaScript parses without syntax errors', () => {
 });
 
 test('static HTML element IDs are unique', () => {
-  const ids = [...staticMarkup().matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  const ids = [...staticMarkup().matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
   assert.deepEqual([...new Set(duplicates)], []);
 });
 
 test('all direct application DOM references resolve to a static HTML ID', () => {
-  const ids = new Set([...staticMarkup().matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
-  const refs = [...inlineScripts[0].matchAll(/\\$\\(["']([^"']+)["']\\)/g)].map(match => match[1]);
+  const ids = new Set([...staticMarkup().matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
+  const refs = [...inlineScripts[0].matchAll(/\$\(["']([^"']+)["']\)/g)].map(match => match[1]);
   const dynamicIds = new Set(['intelOpenTarget']);\n  const missing = [...new Set(refs)].filter(id => !ids.has(id) && !dynamicIds.has(id));
   assert.deepEqual(missing, []);
 });
@@ -43,9 +43,9 @@ test('the four product workflow areas are present', () => {
 });
 
 test('all twelve product profiles are defined', () => {
-  const match = inlineScripts[0].match(/const productProfiles\\s*=\\s*\\{([\\s\\S]*?)\\n\\};/);
+  const match = inlineScripts[0].match(/const productProfiles\s*=\s*\{([\s\S]*?)\n\};/);
   assert.ok(match, 'productProfiles object should exist');
-  const keys = [...match[1].matchAll(/^\\s*(?:"([^"]+)"|([a-z][\\w-]*))\\s*:/gm)]
+  const keys = [...match[1].matchAll(/^\s*(?:"([^"]+)"|([a-z][\w-]*))\s*:/gm)]
     .map(item => item[1] || item[2]);
   assert.equal(keys.length, 12, 'expected twelve product profiles');
 });
@@ -66,8 +66,8 @@ test('local workspace backup and restore remain available', () => {
 });
 
 test('the experimental worker keeps provider credentials server-side', () => {
-  assert.match(worker, /env\\.OPENAI_API_KEY/);
-  assert.match(worker, /env\\.APP_ACCESS_TOKEN/);
+  assert.match(worker, /env\.OPENAI_API_KEY/);
+  assert.match(worker, /env\.APP_ACCESS_TOKEN/);
   assert.doesNotMatch(worker, /sk-[A-Za-z0-9]{20,}/);
   assert.match(worker, /safeEqual/);
   assert.match(worker, /ALLOWED_ORIGIN/);
