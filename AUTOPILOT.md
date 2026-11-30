@@ -301,3 +301,9 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The separate SaaS workflow runs `46519896710` and `46520133140` remain stuck at the production Chromium transfer step even though type-check, lint, production build and Chromium installation completed. Job logs were not yet downloadable while those jobs remained active.
 - Hardened `app/tests/workspace-transfer.browser.cjs` in commit `78f2ea462364185c8c960b54ae2cb0e3ca689bfd`: launch the Next server in its own process group, silence unused pipe handles, terminate the full process group in teardown, and bound each browser test to 30 seconds. This prevents an orphaned Next child from keeping CI alive and makes genuine browser hangs fail with a clear timeout.
 - The app-path change triggers a fresh SaaS foundation workflow. Do not mark the production Chromium tests green until that run completes. The earlier stuck runs are superseded by this bounded run.
+
+
+## SQL migration syntax review — 30 November 2026
+- A deeper manual read of `app/supabase/migrations/0001_workspace.sql` found the timestamp trigger function had an invalid single-dollar quote delimiter (`$`). Corrected it to PostgreSQL's valid `$$ ... $$` delimiter in commit `b4ae4d03b36eb0afe40c76a5b521340d48c14cfe`.
+- Added explicit regression assertions for both opening and closing double-dollar delimiters. The first test assertion draft accidentally expected the old single-dollar form; corrected the test in commit `61ac5477b8cd94de8a4d7d59d3f4d03760e96a5e`.
+- The latest root CI run for the corrected assertions is queued/running. Do not consider the migration validated until this run passes. This was static/manual source review only; the migration remains unapplied and has not been parsed/executed by PostgreSQL or Supabase.
