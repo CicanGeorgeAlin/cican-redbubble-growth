@@ -3,20 +3,27 @@
 **Discover. Create. Learn.**  
 A mobile-first, browser-only Redbubble research and creative production workspace.
 
-## V29 workflow
+## V31 workflow
 
-1. **Discover:** Generate 30 original design hypotheses across five research lanes: animals & pets, hobbies & identity, lifestyle & humour, nature & aesthetics, and seasonal & occasions. Each idea links to a Redbubble search for manual validation. Public source links are provided for Redbubble trending, top-selling pages and Google Trends.
-2. **Research scoring:** Record five seller-verified assessments (search interest 25%, buyer intent 25%, competition opportunity 20%, trend timing 15%, creative potential 15%), source URL and observation notes. The score is a transparent prioritisation aid, not a live ranking or sales prediction.
-3. **Create:** Build a complete original-art prompt and listing pack: title, main tag, 14 additional tags and description. Save packs locally and mark designs prepared.
-4. **Learn:** Manually record views, favourites, sales, earnings and notes. Export or import a full JSON workspace backup.
+1. **Discover:** Generate 30 original design hypotheses across five research lanes. Each concept links to a Redbubble search for manual validation.
+2. **Buyer-intent research:** Build phrase angles for core subject, gift intent, audience, style and product searches. Open the public marketplace and trend sources, then record only observations you personally verify.
+3. **Evidence scoring:** Record five seller-verified assessments (search interest 25%, buyer intent 25%, competition opportunity 20%, trend timing 15%, creative potential 15%), source URL and notes. Scores are prioritisation aids, not live ranking or sales predictions.
+4. **Create:** Select a product-first artwork format, generate an original-art prompt and listing pack, review keyword clusters, preview artwork at full and thumbnail size, and complete the print/listing quality gate.
+5. **Promote:** Prepare an optional short-form hook, caption and hashtag starter for the seller's own channels. Review and personalise before publishing.
+6. **Learn:** Manually record views, favourites, sales, earnings and notes. Compare recorded views and sales over the last 7, 14 and 30 days. Export or import a full JSON workspace backup.
+
+## Artwork and listing checks
+
+The quality gate covers canvas dimensions/orientation, transparency, borders and stray pixels, safe areas, thumbnail legibility, product contrast, text accuracy, originality/rights, relevant tags and 100% inspection. The browser preview is a visual aid; it does not certify resolution, print quality, transparency or intellectual-property status.
 
 ## Important data boundaries
 
 - Redbubble does not publish a verified global daily/monthly sales feed for all artists.
 - This tool does not scrape Redbubble, connect to seller accounts, use paid APIs, or automate uploads.
-- The 30 generated directions are creative hypotheses, not confirmed trending products or proven best sellers.
+- Generated concepts and keyword angles are research hypotheses, not confirmed trending products, search volumes or proven best sellers.
 - Research scores depend on the seller's recorded observations and are not independently verified.
-- Performance data is manually entered and stored in the browser on the current device.
+- Performance data is manually entered and stored in the browser on the current device. Period comparisons include only records with dates inside the selected rolling window.
+- Social copy is a starting point, not a guarantee of reach, clicks or sales.
 
 ## Privacy and storage
 
@@ -24,7 +31,7 @@ No account or backend is required. Workspace data is stored in browser localStor
 
 ## Publishing
 
-Use Redbubble's own artist interface to review and publish finished work manually. Check current platform rules, intellectual-property rights, product suitability and listing metadata before publishing.
+Use Redbubble's own artist interface to review and publish finished work manually. Check current platform rules, intellectual-property rights, product suitability, file specifications and listing metadata before publishing.
 
 Hosted on GitHub Pages:
 https://cicangeorgealin.github.io/cican-redbubble-growth/
