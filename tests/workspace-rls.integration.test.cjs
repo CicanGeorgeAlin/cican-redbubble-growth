@@ -56,6 +56,73 @@ test('workspace migration enforces two-user isolation in PostgreSQL', { skip: !p
     const visibleB = await client.query('select id from public.projects');
     assert.deepEqual(visibleB.rows.map(row => row.id), [projectB]);
     await client.query('rollback');
+
+    // Seed one artwork and one audit event for each owner as the database owner.
+    await client.query(
+      'insert into public.artwork_assets(owner_id, project_id, storage_key, original_name, mime_type, byte_size, width, height) values ($1,$2,$3,$4,$5,$6,$7,$8), ($9,$10,$11,$12,$13,$14,$15,$16)',
+      [userA,projectA,'a/own.png','own.png','image/png',100,10,10,userB,projectB,'b/own.png','own.png','image/png',100,10,10]
+    );
+    await client.query(
+      'insert into public.audit_events(owner_id,event_type,resource_type,resource_id) values ($1,$2,$3,$4), ($5,$6,$7,$8)',
+      [userA,'created','project',projectA,userB,'created','project',projectB]
+    );
+
+    // User A can see and manage only their artwork metadata.
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userA]);
+    const ownArtwork = await client.query('select storage_key from public.artwork_assets order by storage_key');
+    assert.deepEqual(ownArtwork.rows.map(row => row.storage_key), ['a/own.png']);
+    const artworkUpdate = await client.query(
+      "update public.artwork_assets set original_name = 'renamed.png' where storage_key = 'a/own.png' returning original_name"
+    );
+    assert.equal(artworkUpdate.rows[0].original_name, 'renamed.png');
+    await client.query('rollback');
+
+    // Audit events are owner-readable/insertable but not updateable or deletable.
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userA]);
+    const ownAudit = await client.query('select owner_id from public.audit_events');
+    assert.deepEqual(ownAudit.rows.map(row => row.owner_id), [userA]);
+    await client.query(
+      "insert into public.audit_events(owner_id,event_type,resource_type) values ($1,'exported','project')",
+      [userA]
+    );
+    await assert.rejects(
+      client.query("insert into public.audit_events(owner_id,event_type,resource_type) values ($1,'spoofed','project')", [userB]),
+      error => error.code === '42501'
+    );
+    await assert.rejects(
+      client.query("update public.audit_events set event_type = 'tampered' where owner_id = $1", [userA]),
+      error => error.code === '42501'
+    );
+    await assert.rejects(
+      client.query('delete from public.audit_events where owner_id = $1', [userA]),
+      error => error.code === '42501'
+    );
+    await client.query('rollback');
+
+    // The timestamp trigger overwrites caller-supplied stale timestamps.
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userA]);
+    const timestamp = await client.query(
+      "update public.projects set updated_at = '2000-01-01T00:00:00Z' where id = $1 returning updated_at",
+      [projectA]
+    );
+    assert.ok(new Date(timestamp.rows[0].updated_at).getTime() > Date.parse('2000-01-01T00:00:00Z'));
+    await client.query('rollback');
+
+    // User B remains isolated from A's artwork and audit records.
+    await client.query('begin');
+    await client.query('set local role authenticated');
+    await client.query("select set_config('request.jwt.claim.sub', $1, true)", [userB]);
+    const bArtwork = await client.query('select storage_key from public.artwork_assets');
+    assert.deepEqual(bArtwork.rows.map(row => row.storage_key), ['b/own.png']);
+    const bAudit = await client.query('select owner_id from public.audit_events');
+    assert.deepEqual(bAudit.rows.map(row => row.owner_id), [userB]);
+    await client.query('rollback');
   } finally {
     await client.end();
   }
