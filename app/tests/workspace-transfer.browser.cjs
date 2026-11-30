@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
+const { setTimeout: delay } = require("node:timers/promises");
 const { chromium } = require("playwright");
 
 const baseURL = "http://127.0.0.1:3100";
@@ -9,25 +10,26 @@ let browser;
 
 test.before(async () => {
   server = spawn("npm", ["run", "start", "--", "--hostname", "127.0.0.1", "--port", "3100"], {
-    cwd: process.cwd(), stdio: ["ignore", "pipe", "pipe"]
+    cwd: process.cwd(), stdio: "ignore", detached: true
   });
   let ready = false;
-  let lastError = "";
   for (let attempt = 0; attempt < 60; attempt++) {
-    if (server.exitCode !== null) throw new Error(`Next.js server exited early: ${lastError}`);
+    if (server.exitCode !== null) throw new Error(`Next.js server exited early with code ${server.exitCode}`);
     try {
       const response = await fetch(baseURL);
       if (response.ok) { ready = true; break; }
     } catch {}
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    await delay(1000);
   }
-  if (!ready) throw new Error(`Next.js server did not become ready: ${lastError}`);
+  if (!ready) throw new Error("Next.js server did not become ready within 60 seconds");
   browser = await chromium.launch({ headless: true });
 });
 
 test.after(async () => {
   if (browser) await browser.close();
-  if (server && server.exitCode === null) server.kill("SIGTERM");
+  if (server && server.pid && server.exitCode === null) {
+    try { process.kill(-server.pid, "SIGTERM"); } catch {}
+  }
 });
 
 async function openPage() {
@@ -44,7 +46,7 @@ const legacyBackup = JSON.stringify({
   performance: [{ designId: "fox", sales: 2 }]
 });
 
-test("valid backup is staged for review and discard leaves current preview unchanged", async () => {
+test("valid backup is staged for review and discard leaves current preview unchanged", { timeout: 30000 }, async () => {
   const page = await openPage();
   const chooser = page.locator('input[type="file"]');
   await chooser.setInputFiles({ name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(legacyBackup) });
@@ -57,7 +59,7 @@ test("valid backup is staged for review and discard leaves current preview uncha
   await page.close();
 });
 
-test("confirmed import updates the page preview and exports a versioned transfer", async () => {
+test("confirmed import updates the page preview and exports a versioned transfer", { timeout: 30000 }, async () => {
   const page = await openPage();
   await page.locator('input[type="file"]').setInputFiles({
     name: "legacy.json", mimeType: "application/json", buffer: Buffer.from(legacyBackup)
