@@ -112,3 +112,11 @@ The website now includes an AI Design Studio prompt workflow. A seller can optio
 
 ## Deployment
 GitHub Pages should publish commits pushed to the configured source branch. Check repository Settings → Pages and the Pages deployment workflow if a commit does not appear on the public site. Never claim a deployment is live solely because a Git commit succeeded.
+
+## V21 — Secure image generation gateway
+Added an optional Cloudflare Worker gateway at worker/worker.js for one-at-a-time GPT Image 2.5 Flare generation. The Worker keeps the OpenAI API key in encrypted Worker secrets, checks a separate bearer access token, restricts browser CORS to the CICAN GitHub Pages origin, validates prompt length and output settings, and returns a WebP data URL directly to the requesting browser without storing it. The Design Studio now accepts the Worker URL and access token, provides a health check, exposes size/quality/background choices, asks for confirmation before every billable request, shows the result and offers a direct download. The access token stays in page memory; only the Worker URL is saved locally. This is an optional paid API feature, not included in the free prompt-only workflow. Deployment and live generation require the founder to deploy the Worker and add their own API key and access token as secrets. Add Cloudflare rate limiting and OpenAI account spending limits before enabling real requests.
+
+## Next milestones
+1. Founder deploys the Worker and verifies the health endpoint without generating an image.
+2. Only after reviewing API pricing and setting spending limits, run one low-quality test generation.
+3. Add image editing/revision and production export after the first real generation is validated.
