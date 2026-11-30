@@ -14,6 +14,9 @@ The user can type **Continue** to resume the next development cycle. The assista
 ## Current baseline
 - V1 recovery branch: `v1-baseline-2026-11-30`
 - V2 recovery branch: `v2-baseline-2026-11-30`
+- V3 recovery branch: `v3-baseline-2026-11-30`
+- V4 recovery branch: `v4-baseline-2026-11-30`
+- V2 recovery branch: `v2-baseline-2026-11-30`
 - Active development branch: `main`
 - Hosting target: GitHub Pages from `main` / repository root.
 - Current build: Trend Radar V2 Research Lab.
@@ -42,10 +45,13 @@ Score weights: demand 30%, competition opportunity 25%, creative fit 30%, evergr
 ## Current V3 feature
 Listing Doctor now checks for a clear title, a suggested editorial title length, repeated meaningful title words, a sufficiently detailed description, a named niche and enough distinct relevant terms. Sellers can enter priority keyword phrases; tag ideas are drawn from those phrases and their own artwork description. The 100-point checklist weights are visible in code (20/15/15/20/15/15) and are editorial guidance only, not Redbubble ranking factors.
 
+## Current V4 feature
+Seller Performance Tracker stores user-entered date, design/listing, views, sales, earnings and notes in local browser storage. It displays aggregate totals and listing-level history, supports deletion, CSV export and CSV import with quoted-field parsing and basic validation. It does not connect to Redbubble or verify figures.
+
 ## Next milestones
-1. Add robust saved listing drafts and editable re-analysis.
-2. Add import/export validation and optional CSV workflows.
-3. Begin user-provided sales history and performance tracking.
+1. Add date-range summaries and per-design trend comparisons.
+2. Improve data backup/restore and duplicate-import protection.
+3. Add a practical workflow linking saved listing drafts to performance records.
 4. Add importable user-provided sales data and simple performance history.
 5. Validate with CICAN ART before considering subscriptions, authentication or paid infrastructure.
 
