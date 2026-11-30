@@ -278,3 +278,12 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The first run (**46519691451**) passed TypeScript checking but failed ESLint because the Node test script uses CommonJS `require` while the application TypeScript rules disallow it. The browser test and build steps were skipped after lint failed; root regression run **46519691444** succeeded.
 - Corrected the lint configuration with a narrowly scoped exception for `tests/**/*.cjs` only. Application source lint rules remain unchanged. The rerun must pass the full build and Chromium test before browser coverage is considered validated.
 - Latest code fix commit: `3996bd65f30cba0c5f377dddc15a9ca7625ba29f`.
+
+
+## Phase 2 — database least-privilege hardening (scaffold only)
+- Reviewed the initial workspace schema's grants and timestamp handling before connecting any service.
+- Updated the unapplied migration to explicitly revoke inherited table privileges from PUBLIC, anon and authenticated before granting only the required operations to authenticated on each table. Projects and artwork metadata support owner-scoped CRUD; audit events support owner-scoped select/insert only.
+- Added a trigger-maintained projects.updated_at timestamp. The trigger function uses an empty search path and its direct execute privilege is revoked from app roles; it is invoked by the table trigger.
+- Added static regression assertions for the revocations, minimum grants, timestamp trigger and existing ownership/RLS constraints.
+- This is a source-level security hardening pass only. The SQL has not been executed against Supabase/PostgreSQL, and a real two-user isolation test, storage bucket policy design, auth/session integration and independent SQL review remain required before production.
+- The first Chromium CI attempt now passes TypeScript, lint and production build and has reached the browser test step; the job has not yet reported a terminal result. Root checks for the prior commit passed. The newest SQL/security changes are running through CI.
