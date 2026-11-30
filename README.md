@@ -70,3 +70,10 @@ Use Redbubble's own artist interface to review and publish finished work manuall
 
 Hosted on GitHub Pages:
 https://cicangeorgealin.github.io/cican-redbubble-growth/
+
+
+## V39 — Interface and backup consistency
+
+- Displays all four workflow tabs in a single row on desktop and a clean two-column layout on narrow mobile screens.
+- Corrects the empty performance table message to span all six columns.
+- Updates exported workspace and backup metadata to version 39.
