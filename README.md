@@ -4,6 +4,7 @@
 Research smarter. Create strategically. Grow with intention.
 
 ## Current modules
+- **AI Design Studio (first beta):** connect an optional saved niche assessment, describe an artwork concept, set audience/style/composition/palette/product direction, generate a structured original-art prompt, copy it, save the brief locally, hand the brief to Listing Doctor, and prepare editable title/description/tag suggestions. Saved design briefs are included in full JSON workspace backups and can also be exported separately. This is a prompt-building workflow, not a live AI or image-generation API integration.
 - **Trend Radar:** curated research prompts plus a structured Research Lab for recording demand signals, competition opportunity, creative fit, evergreen potential, evidence type, confidence level, source links and dated observation notes. Evidence labels are seller assessments, not independently verified source ratings. The score is a transparent prioritisation aid, not live marketplace data.
 - **Listing Doctor:** an editorial checklist with title-length guidance, repeated-word detection, user-prioritised keyword phrases and tag ideas generated from the seller's own description. Save a draft with a unique local identity and link later performance records to that draft. Its score is a transparent writing checklist, not a ranking or sales prediction.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
@@ -30,16 +31,19 @@ Open `index.html` in a modern browser. No build step, dependencies, API keys or 
 Expected URL: https://cicangeorgealin.github.io/cican-redbubble-growth/
 
 ## Important limitations
-- V1 does not connect to Redbubble accounts or scrape Redbubble.
+- The AI Design Studio currently creates structured prompts and editable listing briefs locally; it does not call ChatGPT or an image-generation API.
+- Direct image generation requires a secure server-side API connection and explicit cost controls. Never place an API key in this public static frontend.
+- V1 does not connect to Redbubble accounts or scrape Redbubble. Publishing is a manual seller-controlled step; no automated upload is provided.
 - Trend prompts are not real-time trend data.
 - Scores are heuristic prioritisation aids, not sales, search-volume or ranking predictions.
 - Saved research and performance records stay in the current browser/device unless exported. Clearing site data or losing the device can remove them; use the Data & Privacy Centre to export a full backup.
 - The project is independent and is not affiliated with or endorsed by Redbubble.
 
 ## Development roadmap
-1. Validate V2 research records with the founder's own artwork and actual shop observations.
-2. Add evidence capture, dated research history and importable sales tracking.
-3. Add optional account sync and subscriptions only after proving ongoing user value and confirming platform/privacy requirements.
+1. Test the AI Design Studio prompt and listing workflow with the founder's real CICAN ART concepts.
+2. Add a secure server-side image-generation connection with usage caps and clear per-generation cost visibility.
+3. Add artwork review, revision history and downloadable production packages.
+4. Add account sync and subscriptions only after validating the complete workflow, costs, privacy and ongoing user value.
 
 See [AUTOPILOT.md](./AUTOPILOT.md) for the ongoing build and testing process.
 
