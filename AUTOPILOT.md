@@ -244,3 +244,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - **Asset limitation:** the legacy JSON export contains metadata/workspace records only, not the uploaded artwork image binaries. Users must keep their artwork files separately; the migration panel does not claim to move them.
 - CI is configured to run the repository test suite and a separate Next.js type-check/lint/build workflow. The new workflow results have not yet been confirmed here; do not mark the build validated until GitHub Actions reports success.
 - Next: verify CI, add a browser-level test of the transfer panel and migration preview, then plan the approved Supabase test environment for real authentication and cloud persistence.
+
+
+## Phase 2 CI correction — 30 November 2026
+- The first confirmed SaaS foundation workflow for commit `7eb7248f906a988bd8317b59cc66f87c346f2d7a` passed TypeScript checking but failed lint because the home wordmark used a raw anchor for an internal Next.js route. The build step was skipped after lint failed.
+- Corrected the home navigation to use `next/link` in commit `7a654a77733727f8ab970f0bbc79545249db961b`. The workflow must be rerun and pass type-check, lint and production build before this app scaffold is validated.
+- Clarification: the workspace adapter test file contains **five** tests, not six. Root `npm test` includes them; its most recent run on the prior commit passed. The dedicated app workflow does not execute root tests.
+- The current preview remains local-only. Import validates and holds records in the browser component state; it does not yet write to Supabase or persist the workspace across devices. The SQL migration remains unapplied.
+- Next: verify the corrected CI run, then add stronger transfer UI/browser coverage and finish the local migration checkpoint before asking for an approved Supabase test project.
