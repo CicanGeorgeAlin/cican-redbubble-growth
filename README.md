@@ -5,7 +5,7 @@ Research smarter. Create strategically. Grow with intention.
 
 ## Current modules
 - **Trend Radar:** curated research prompts plus a structured Research Lab for recording demand signals, competition opportunity, creative fit, evergreen potential, source links and observation notes. The score is a transparent prioritisation aid, not live marketplace data.
-- **Listing Doctor:** a browser-side listing completeness checklist and tag brainstorming helper.
+- **Listing Doctor:** an editorial checklist with title-length guidance, repeated-word detection, user-prioritised keyword phrases and tag ideas generated from the seller's own description. Its score is a transparent writing checklist, not a ranking or sales prediction.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
 - **Saved Research:** local browser history, observation notes, evidence links, JSON export and side-by-side comparison of up to four saved niche assessments.
 
