@@ -53,7 +53,7 @@ export function WorkspaceTransfer() {
     <div>
       <p className="eyebrow">SAFE WORKSPACE MIGRATION</p>
       <h2 id="transfer-title">Bring your existing work</h2>
-      <p className="transfer-copy">Validate a V42/V49 browser backup locally, then export a versioned transfer file. This preview does not upload data or connect an account.</p>
+      <p className="transfer-copy">Validate a V42/V49 browser backup locally, then export a versioned transfer file. This preview does not upload data or connect an account. The legacy JSON backup contains workspace records, not the original uploaded artwork files; keep those image files separately.</p>
     </div>
     <div className="transfer-actions">
       <button type="button" onClick={() => inputRef.current?.click()} disabled={busy}>{busy ? "VALIDATING…" : "IMPORT EXISTING BACKUP"}</button>
