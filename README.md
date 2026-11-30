@@ -223,3 +223,7 @@ The new preview stages a valid backup and displays its source version and record
 
 ### Production-browser migration tests
 A dedicated CI workflow now builds the Next.js app, launches its production server and tests the actual workspace import review, discard, confirm and export flow in Chromium. Node CommonJS lint is narrowly permitted for the `tests/**/*.cjs` scripts only; application source lint rules are unchanged. The initial workflow found and exposed this test-script lint issue, which was corrected; the rerun is pending.
+
+
+### Database security scaffold
+The unapplied Supabase migration now explicitly revokes inherited table access from PUBLIC, anon and authenticated before granting minimum table operations to authenticated users, and maintains project update timestamps with a restricted trigger function. Static regression checks cover these rules. This has not been applied to a live database or validated with real separate user accounts; independent SQL review, auth integration and storage policies remain launch gates.
