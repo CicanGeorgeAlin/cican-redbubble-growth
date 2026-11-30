@@ -209,3 +209,8 @@ A separate Next.js + TypeScript application is being built under `/app`; the exi
 The legacy JSON backup carries workspace records, not the original uploaded artwork binaries. Keep original artwork files separately during migration. The initial Supabase schema is a reviewed migration scaffold only and has not been applied to a live project.
 
 The dedicated SaaS CI workflow runs TypeScript, ESLint and a production build. A lint failure caused by internal raw-anchor navigation was corrected with Next.js Link in commit `7a654a77733727f8ab970f0bbc79545249db961b`; the corrected workflow result is pending verification.
+
+
+### Phase 2 build verification
+
+The isolated Next.js application has passed its dedicated GitHub Actions workflow: TypeScript type-check, ESLint and production build all succeeded without cloud credentials (run [46518985312](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46518985312)). This is a build validation only; authentication, cloud persistence and live deployment are not connected. The transfer panel currently validates locally and retains data only in the current page state; it is not yet a durable cloud migration.
