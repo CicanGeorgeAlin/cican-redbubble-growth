@@ -252,3 +252,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Clarification: the workspace adapter test file contains **five** tests, not six. Root `npm test` includes them; its most recent run on the prior commit passed. The dedicated app workflow does not execute root tests.
 - The current preview remains local-only. Import validates and holds records in the browser component state; it does not yet write to Supabase or persist the workspace across devices. The SQL migration remains unapplied.
 - Next: verify the corrected CI run, then add stronger transfer UI/browser coverage and finish the local migration checkpoint before asking for an approved Supabase test project.
+
+
+## Phase 2 CI verification — Next.js foundation build passed
+- Corrected app commit `7a654a77733727f8ab970f0bbc79545249db961b` passed the dedicated SaaS foundation workflow **46518985312** on 30 November 2026.
+- Verified all three required steps succeeded: TypeScript type-check, ESLint, and production `next build` without cloud credentials. This validates the isolated app scaffold at build time; it does not validate live authentication, database connectivity or deployed hosting.
+- The root repository regression workflow `46518985251` was still running when this note was prepared. Its browser regression test step had succeeded; the overall run had not yet reported a terminal conclusion. Do not call it fully green until it completes.
+- The preview's import panel currently validates the JSON and holds the parsed records in client component state so the user can inspect counts and export a versioned file. It is not yet a durable migration into a user account. No Supabase connection is configured and the migration has not been applied.
+- Next: close out the root regression run, then implement a tested local migration review/confirmation step and prepare Supabase Auth integration behind explicit test-project credentials. Keep cloud services disconnected until approval.
