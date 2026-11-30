@@ -1,0 +1,78 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const worker = fs.readFileSync(path.join(root, 'worker/worker.js'), 'utf8');
+const inlineScripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]);
+
+function staticMarkup() {
+  return html.replace(/<script\\b[^>]*>[\\s\\S]*?<\\/script>/gi, '')
+    .replace(/<style\\b[^>]*>[\\s\\S]*?<\\/style>/gi, '');
+}
+
+test('the application contains one inline application script', () => {
+  assert.equal(inlineScripts.length, 1);
+});
+
+test('the application JavaScript parses without syntax errors', () => {
+  assert.doesNotThrow(() => new vm.Script(inlineScripts[0], { filename: 'index.html:inline-script' }));
+});
+
+test('static HTML element IDs are unique', () => {
+  const ids = [...staticMarkup().matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+  const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+  assert.deepEqual([...new Set(duplicates)], []);
+});
+
+test('all direct application DOM references resolve to a static HTML ID', () => {
+  const ids = new Set([...staticMarkup().matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]));
+  const refs = [...inlineScripts[0].matchAll(/\\$\\(["']([^"']+)["']\\)/g)].map(match => match[1]);
+  const missing = [...new Set(refs)].filter(id => !ids.has(id));
+  assert.deepEqual(missing, []);
+});
+
+test('the four product workflow areas are present', () => {
+  for (const tab of ['discover', 'create', 'learn', 'intelligence']) {
+    assert.match(html, new RegExp('data-tab="' + tab + '"'));
+    assert.match(html, new RegExp('id="' + tab + '"'));
+  }
+});
+
+test('all twelve product profiles are defined', () => {
+  const match = inlineScripts[0].match(/const productProfiles\\s*=\\s*\\{([\\s\\S]*?)\\n\\};/);
+  assert.ok(match, 'productProfiles object should exist');
+  const keys = [...match[1].matchAll(/^\\s*(?:"([^"]+)"|([a-z][\\w-]*))\\s*:/gm)]
+    .map(item => item[1] || item[2]);
+  assert.equal(keys.length, 12, 'expected twelve product profiles');
+});
+
+test('product-specific ZIP export and crop protection remain present', () => {
+  assert.match(inlineScripts[0], /exportProductZip/);
+  assert.match(inlineScripts[0], /exportedProductPack/);
+  assert.match(inlineScripts[0], /crop/i);
+  assert.match(inlineScripts[0], /CRC32_TABLE/);
+});
+
+test('local workspace backup and restore remain available', () => {
+  for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance']) {
+    assert.ok(inlineScripts[0].includes(key), 'missing storage key: ' + key);
+  }
+  assert.match(inlineScripts[0], /exportBackup/);
+  assert.match(inlineScripts[0], /importFile/);
+});
+
+test('the experimental worker keeps provider credentials server-side', () => {
+  assert.match(worker, /env\\.OPENAI_API_KEY/);
+  assert.match(worker, /env\\.APP_ACCESS_TOKEN/);
+  assert.doesNotMatch(worker, /sk-[A-Za-z0-9]{20,}/);
+  assert.match(worker, /safeEqual/);
+  assert.match(worker, /ALLOWED_ORIGIN/);
+});
+
+test('the app does not claim automatic Redbubble publishing', () => {
+  assert.match(html, /not automatically uploaded to Redbubble/i);
+});
