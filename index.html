@@ -307,31 +307,38 @@ $('#analyseListing').addEventListener('click',()=>{
 /* Redbubble SEO Listing Engine: one title, one primary tag, fourteen secondary tags */
 function seoCleanTags(raw){return [...new Set(String(raw||'').split(/[\n,;]+/).map(x=>x.trim().replace(/^#/, '').replace(/\s+/g,' ')).filter(Boolean))];}
 function seoTokens(text){const stop=new Set('the and for with from your this that are was has have into about over under its our you who what when where why how gift gifts idea design art style original illustration artwork'.split(' '));return String(text||'').toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g)?.filter(x=>x.length>2&&!stop.has(x))||[];}
-function seoBuild(){const titleInput=$('#artTitle').value.trim(),desc=$('#artDesc').value.trim(),niche=$('#artNiche').value.trim(),style=$('#artStyle').value,keywords=$('#artKeywords').value.split(',').map(x=>x.trim()).filter(Boolean);if(!titleInput&&!desc&&!niche){alert('Add the artwork title, description or subject first.');return}
- const subject=niche||titleInput,cleanSubject=subject.replace(/[|,;]+/g,' ').trim(),title=[cleanSubject,style==='Other / mixed'?'':style].filter(Boolean).join(' — ').replace(/\s+/g,' ').slice(0,100);
- const primary=(keywords[0]||cleanSubject).slice(0,50);
- const candidates=[...keywords.slice(1),...seoTokens(titleInput),...seoTokens(niche),...seoTokens(desc),style];
+function seoBuild(){
+ const titleInput=$('#artTitle').value.trim(),desc=$('#artDesc').value.trim(),niche=$('#artNiche').value.trim(),style=$('#artStyle').value,keywords=$('#artKeywords').value.split(',').map(x=>x.trim()).filter(Boolean);
+ if(!titleInput&&!desc&&!niche){alert('Add the artwork title, description or subject first.');return}
+ const subject=niche||titleInput,cleanSubject=subject.replace(/[|,;]+/g,' ').trim();
+ const titleBase=titleInput||cleanSubject;
+ const title=([titleBase,style!=='Other / mixed'&&!titleBase.toLowerCase().includes(style.toLowerCase())?style:''].filter(Boolean).join(' — ').replace(/\s+/g,' ')).slice(0,100);
+ const primary=(keywords[0]||cleanSubject).trim().slice(0,50);
  const phraseCandidates=[];
  const add=x=>{const t=String(x||'').trim().replace(/\s+/g,' ');if(t&&t.toLowerCase()!==primary.toLowerCase()&&t.length<=50&&!phraseCandidates.some(y=>y.toLowerCase()===t.toLowerCase()))phraseCandidates.push(t)};
- candidates.forEach(add);
- const tokenSet=[...new Set(seoTokens([titleInput,niche,desc,keywords.join(' ')].join(' ')))];
- for(let i=0;i<tokenSet.length;i++){if(i+1<tokenSet.length)add(tokenSet[i]+' '+tokenSet[i+1]);}
- const second=phraseCandidates.slice(0,14);
+ keywords.slice(1).forEach(add);
+ add(cleanSubject);
+ if(style!=='Other / mixed')add(style);
+ const stop=new Set('the and for with from your this that are was has have into about over under its our you who what when where why how a an to of in on by is be as it'.split(' '));
+ const phraseSources=[titleInput,niche,...desc.split(/[.!?;]+/)].filter(Boolean);
+ phraseSources.forEach(source=>{
+  const words=(source.toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g)||[]).filter(w=>w.length>2&&!stop.has(w));
+  for(let n=3;n>=2;n--)for(let k=0;k+n<=words.length;k++)add(words.slice(k,k+n).join(' '));
+ });
  $('#seoTitle').value=title;
  $('#seoPrimaryTag').value=primary;
- $('#seoSecondaryTags').value=second.join('\n');
- $('#seoDescription').value=desc||('Original '+style.toLowerCase()+' featuring '+cleanSubject+'. A design for people interested in '+cleanSubject+'.');
+ $('#seoSecondaryTags').value=phraseCandidates.slice(0,14).join('\n');
+ $('#seoDescription').value=desc||('Original '+style.toLowerCase()+' featuring '+cleanSubject+'. Describe the visible details and intended audience before publishing.');
  seoUpdateCount();
  seoValidate();
-}
-function seoUpdateCount(){const tags=seoCleanTags($('#seoSecondaryTags').value);$('#seoTagCount').textContent=tags.length+' / 14 secondary tags';$('#seoTagCount').style.color=tags.length===14?'var(--lime)':'var(--muted)';}
+}function seoUpdateCount(){const tags=seoCleanTags($('#seoSecondaryTags').value);$('#seoTagCount').textContent=tags.length+' / 14 secondary tags';$('#seoTagCount').style.color=tags.length===14?'var(--lime)':'var(--muted)';}
 function seoValidate(){const title=$('#seoTitle').value.trim(),primary=$('#seoPrimaryTag').value.trim(),raw=$('#seoSecondaryTags').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean),tags=seoCleanTags($('#seoSecondaryTags').value),desc=$('#seoDescription').value.trim(),issues=[];if(!title)issues.push('Add a title.');if(title.length>100)issues.push('Title exceeds 100 characters.');if(!primary)issues.push('Add one primary tag.');if(primary.length>50)issues.push('Primary tag exceeds 50 characters.');if(raw.length!==14)issues.push('Enter exactly 14 secondary tags; currently '+raw.length+'.');if(tags.length!==raw.length)issues.push('Remove duplicate secondary tags.');if(tags.length!==14)issues.push('The secondary tags must be unique and total 14.');if(tags.some(t=>t.length>50))issues.push('Every tag must be 50 characters or fewer.');if(tags.some(t=>t.toLowerCase()===primary.toLowerCase()))issues.push('The primary tag is duplicated among secondary tags.');if(!desc)issues.push('Add a description.');if(desc.length<40)issues.push('Description is very short; add accurate detail about the actual design.');const ok=issues.length===0;const out=$('#seoPackResult');out.classList.add('show');out.innerHTML='<div class="score">'+(ok?'READY TO REVIEW':'NEEDS ATTENTION')+'</div><div class="score-label">Listing structure check · not a ranking prediction</div><p>'+(ok?'One title, one primary tag, fourteen unique secondary tags and a description are present.':'Please fix the following before copying:')+'</p>'+(issues.length?'<ul>'+issues.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="muted">All tags are within the 50-character limit and the pack contains 15 total tags.</p>');return{ok,issues,title,primary,secondary:tags,description:desc};}
 function seoPackText(p){return 'TITLE\n'+p.title+'\n\nPRIMARY TAG\n'+p.primary+'\n\nSECONDARY TAGS (14)\n'+p.secondary.map((t,i)=>(i+1)+'. '+t).join('\n')+'\n\nDESCRIPTION\n'+p.description;}
 $('#seoBuildPack').addEventListener('click',seoBuild);
 $('#seoValidatePack').addEventListener('click',seoValidate);
 $('#seoSecondaryTags').addEventListener('input',seoUpdateCount);
 $('#seoCopyPack').addEventListener('click',()=>{const p=seoValidate();if(p.ok)copy(seoPackText(p));else alert('Fix the listing checks before copying the complete pack.')});
-$('#seoSavePack').addEventListener('click',()=>{const p=seoValidate();if(!p.ok){alert('Fix the listing checks before saving.');return}const id='seo-'+Date.now();save({listingId:id,title:p.title,kind:'Listing draft',detail:'SEO listing pack · 15 tags',description:p.description,primaryTag:p.primary,tags:[p.primary,...p.secondary],niche:$('#artNiche').value.trim(),style:$('#artStyle').value,seoPack:true});alert('Complete SEO listing pack saved in your local listing portfolio.')});
+$('#seoSavePack').addEventListener('click',()=>{const p=seoValidate();if(!p.ok){alert('Fix the listing checks before saving.');return}const id='seo-'+Date.now();save({listingId:id,title:p.title,kind:'Listing draft',detail:'SEO listing pack · 15 tags',description:p.description,primaryTag:p.primary,tags:[p.primary,...p.secondary],niche:$('#artNiche').value.trim(),style:$('#artStyle').value,seoPack:true},true);alert('Complete SEO listing pack saved in your local listing portfolio.')});
 
 $('#clearListing').onclick=()=>{linkedResearchContext=null;$('#artTitle').value=$('#artDesc').value=$('#artNiche').value=$('#artKeywords').value='';$('#listingResult').classList.remove('show')};
 $('#scoreIdea').addEventListener('click',()=>{const name=$('#niche').value.trim();if(!name){alert('Enter a niche or design idea first.');return}const d=+$('#demand').value,c=+$('#competition').value,f=+$('#fit').value,e=+$('#evergreen').value;const score=Math.round((d*30+c*20+f*30+e*20)/5);const label=score>=80?'Strong candidate to investigate':score>=65?'Worth a small test':score>=45?'Needs more evidence':'Low priority for now';const actions=[];if(d<3)actions.push('Gather better demand evidence using Google Trends and relevant marketplace searches.');if(c<3)actions.push('Narrow the niche or find a distinctive visual angle in a crowded field.');if(f<3)actions.push('Check whether you can make genuinely original, high-quality artwork for this audience.');if(e<3)actions.push('Plan timing carefully and consider whether the idea has year-round appeal.');if(!actions.length)actions.push('Create a small, differentiated design set and record actual listing performance over time.');const r=$('#ideaResult');r.classList.add('show');r.innerHTML='<div class="score">'+score+'/100</div><div class="score-label">Input-based opportunity priority score</div><h3 style="margin-top:12px">'+label+'</h3><div class="list">'+[['Demand evidence',d],['Competition advantage',c],['Creative fit',f],['Evergreen potential',e]].map(([n,v])=>'<div>'+n+' <strong style="float:right">'+v+'/5</strong><div class="meter"><span style="width:'+(v*20)+'%"></span></div></div>').join('')+'</div><h3 style="margin-top:16px">Recommended next steps</h3><ul>'+actions.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="actions"><a class="btn secondary small" target="_blank" rel="noopener" href="https://trends.google.com/trends/explore?q='+encodeURIComponent(name)+'">Research this niche ↗</a><button class="btn small" id="saveOpportunity">Save opportunity</button></div>';$('#saveOpportunity').onclick=()=>save({title:name,kind:'Opportunity assessment',detail:'Priority score '+score+'/100 · '+label});});
