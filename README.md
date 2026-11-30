@@ -8,6 +8,7 @@ Research smarter. Create strategically. Grow with intention.
 - **Listing Doctor:** an editorial checklist with title-length guidance, repeated-word detection, user-prioritised keyword phrases and tag ideas generated from the seller's own description. Its score is a transparent writing checklist, not a ranking or sales prediction.
 - **Opportunity Finder:** transparent prioritisation score based on user-entered evidence.
 - **Saved Research:** local browser history, observation notes, evidence links, JSON export and side-by-side comparison of up to four saved niche assessments.
+- **Seller Performance Tracker:** manually record listing-level views, sales, earnings and notes; review totals; import/export CSV. No Redbubble account connection or scraping.
 
 ## Run locally
 Open `index.html` in a modern browser. No build step, dependencies, API keys or paid services.
