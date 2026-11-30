@@ -41,3 +41,10 @@
 .project-card small{display:block;margin-top:18px;color:#777;font-size:9px;overflow-wrap:anywhere}
 @media(max-width:700px){.project-panel{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:420px){.projects-grid{grid-template-columns:1fr}.project-panel{padding:17px}}
+
+.artwork-upload{display:grid;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid #303030}
+.artwork-upload label{color:#aaa;font-size:9px;font-weight:900;letter-spacing:.14em}
+.artwork-upload input[type=file]{width:100%;min-width:0;color:#bbb;font-size:10px}
+.artwork-upload input[type=file]::file-selector-button{margin-right:8px;padding:8px;border:1px solid #444;border-radius:6px;background:#1a1a1a;color:#eee;font-size:10px}
+.artwork-upload button{padding:10px;border:1px solid #703039;border-radius:7px;background:#321116;color:#fff;font-size:9px;font-weight:900;letter-spacing:.1em;cursor:pointer}
+.asset-note{margin:8px 0 0;color:#aaa;font-size:10px;overflow-wrap:anywhere}
