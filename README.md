@@ -278,3 +278,6 @@ The initial SaaS storage choice is Supabase Storage private bucket, to share the
 The separate SaaS workspace now includes per-project upload controls for PNG, JPEG and WebP. The server checks the actual file signature and dimensions, enforces a 50 MiB file limit, 13,500-pixel side limit and 100-megapixel total dimension ceiling, then stores the file in the private Supabase Storage bucket and records its metadata under the authenticated owner. Object keys are constructed on the server, not accepted from the browser. If metadata insertion fails, the action attempts to remove the uploaded object.
 
 These upload controls are not yet connected to a hosted Supabase project. The bucket migration is not applied live and real cloud upload has not been tested. Validation currently inspects format headers and dimensions; it is not a full decode/print-quality certification. The legacy Pages app remains unchanged.
+
+
+Storage access is additionally constrained by the project folder: each private object policy checks that the second path segment is an existing project owned by the authenticated user. Artwork metadata also has a database-level 100-megapixel ceiling. These protections are exercised in the disposable PostgreSQL CI harness; hosted Supabase acceptance is still outstanding.
