@@ -305,7 +305,7 @@ $('#analyseListing').addEventListener('click',()=>{
 });
 
 /* Redbubble SEO Listing Engine: one title, one primary tag, fourteen secondary tags */
-function seoCleanTags(raw){return [...new Set(String(raw||'').split(/[\n,;]+/).map(x=>x.trim().replace(/^#/, '').replace(/\s+/g,' ')).filter(Boolean).map(x=>x.slice(0,50)))];}
+function seoCleanTags(raw){return [...new Set(String(raw||'').split(/[\n,;]+/).map(x=>x.trim().replace(/^#/, '').replace(/\s+/g,' ')).filter(Boolean))];}
 function seoTokens(text){const stop=new Set('the and for with from your this that are was has have into about over under its our you who what when where why how gift gifts idea design art style original illustration artwork'.split(' '));return String(text||'').toLowerCase().match(/[a-z0-9]+(?:['’-][a-z0-9]+)*/g)?.filter(x=>x.length>2&&!stop.has(x))||[];}
 function seoBuild(){const titleInput=$('#artTitle').value.trim(),desc=$('#artDesc').value.trim(),niche=$('#artNiche').value.trim(),style=$('#artStyle').value,keywords=$('#artKeywords').value.split(',').map(x=>x.trim()).filter(Boolean);if(!titleInput&&!desc&&!niche){alert('Add the artwork title, description or subject first.');return}
  const subject=niche||titleInput,cleanSubject=subject.replace(/[|,;]+/g,' ').trim(),title=[cleanSubject,style==='Other / mixed'?'':style].filter(Boolean).join(' — ').replace(/\s+/g,' ').slice(0,100);
