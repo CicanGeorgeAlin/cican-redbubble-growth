@@ -168,3 +168,10 @@ https://cicangeorgealin.github.io/cican-redbubble-growth/
 - The V48 large-canvas test is a controlled functional smoke test, **not** representative complex-art or peak-memory profiling. That memory measurement remains open.
 - Physical Pixel 6 / Android Chrome acceptance remains open: test the 30-idea batch, full product ZIP export and PNG inspection, backup/restore, and mobile overflow.
 - The V42 baseline is not yet tagged. Phase 2 will begin after device acceptance and explicit resolution/acceptance of the remaining memory limitation.
+
+
+## V49 — Export canvas resource release
+- The production export path explicitly releases its full-resolution canvas after PNG encoding, even on failure. Product preview generation also releases its full-size intermediate canvas after creating the smaller preview.
+- A Playwright test verifies the actual export still returns a non-empty PNG and the source canvas is reset to zero dimensions after export.
+- GitHub Actions run `46497391403` passed (24 tests: 9 browser, 10 source smoke and 5 ZIP/metrics), and Pages deployment run `46497390326` succeeded.
+- This improves resource-release hygiene but does not measure peak memory or certify Android memory behaviour. Pixel 6 testing and representative memory measurement remain Phase 1 gates.
