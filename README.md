@@ -417,3 +417,12 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - CI [46621001644](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621001644) passed **58 tests, 0 failed**.
 - GitHub Pages deployment [46620998931](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620998931) succeeded for commit `a705575`.
 - This is automated viewport coverage, not physical-device certification.
+
+
+### Pixel 6-sized touch emulation — 1 December 2026
+
+- Added a Chromium mobile-emulation test using a 412 × 915 CSS-pixel viewport, 2.625 device-pixel ratio and touch input.
+- The test switches workflow stages by touch, generates all 30 ideas and confirms no horizontal overflow.
+- CI [46621456580](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621456580) passed **59 tests, 0 failed**.
+- GitHub Pages deployment [46621454204](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621454204) succeeded for commit `78ee747`.
+- This is Pixel 6-sized browser emulation, not a test on the physical handset.
