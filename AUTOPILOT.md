@@ -459,3 +459,15 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Zero-cost boundary: do not deploy/configure `worker/worker.js` under the €0 requirement; it calls a paid image-generation API when configured. The `app/` Next.js/Supabase foundation is separate from the active GitHub Pages website and is not deployed there.
 - Remaining website acceptance work: physical Android Chrome review, keyboard/screen-reader/contrast review, and real-device complex-art memory/export profiling. Do not equate headless viewport tests with physical-device acceptance.
 - Next: keep the active website stable while completing the remaining physical-device, accessibility and memory/export acceptance gates; then prepare the final release checklist.
+
+
+### Accessibility keyboard and upload-label pass — 1 December 2026
+
+- Added tablist/tab/tabpanel semantics and explicit selected/hidden states for Discover, Create, Optimize and Grow.
+- Implemented ArrowLeft/ArrowRight plus Home/End navigation with roving focus and stage activation.
+- Added a high-contrast keyboard focus outline, polite status announcements for key dynamic progress, and explicit labels for main and per-product artwork file inputs.
+- Added two browser tests: workflow tab keyboard/ARIA behaviour and accessible labels for every generated artwork file picker.
+- Full regression CI [46620414360](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620414360) passed **56/56**.
+- GitHub Pages deployment [46620412179](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620412179) succeeded.
+- Commits: app `29c02e9`, upload label `2d80ba6`, browser tests `f4eb347` and `39dda5a`.
+- Remaining: real Android Chrome acceptance, contrast and screen-reader sampling, and large-art export memory profiling. This pass is not a full WCAG certification.
