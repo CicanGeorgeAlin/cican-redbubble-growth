@@ -70,6 +70,27 @@ test('browser backup export and import restores the saved workspace', async () =
   await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
 
+  // Populate all workspace categories before exporting, not just generated ideas.
+  await page.locator('#ideas [data-open]').first().click();
+  await page.locator('#saveDesign').click();
+  await page.locator('[data-tab="learn"]').click();
+  await page.locator('#perfName').fill('Backup fidelity check');
+  await page.locator('#perfProduct').selectOption({ label: 'Sticker' });
+  await page.locator('#perfViews').fill('120');
+  await page.locator('#perfSales').fill('6');
+  await page.locator('#perfEarnings').fill('24');
+  await page.locator('#performanceForm button[type="submit"]').click();
+  await page.waitForFunction(() =>
+    JSON.parse(localStorage.getItem('cican29_saved') || '[]').length === 1 &&
+    JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1
+  );
+  const workspaceBefore = await page.evaluate(() => ({
+    ideas: localStorage.getItem('cican29_ideas'),
+    prepared: localStorage.getItem('cican29_prepared'),
+    saved: localStorage.getItem('cican29_saved'),
+    performance: localStorage.getItem('cican29_performance')
+  }));
+
   await page.locator('#intelligence').evaluate(el => el.classList.add('active'));
   await page.waitForFunction(() => document.querySelector('#intelligence')?.classList.contains('active'));
   const downloadPromise = page.waitForEvent('download');
@@ -78,7 +99,11 @@ test('browser backup export and import restores the saved workspace', async () =
   const backupPath = await download.path();
   assert.ok(backupPath);
   const backup = fs.readFileSync(backupPath, 'utf8');
-  assert.equal(JSON.parse(backup).ideas.length, 30);
+  const exported = JSON.parse(backup);
+  assert.equal(exported.ideas.length, 30);
+  assert.equal(exported.saved.length, 1, 'backup should include saved designs');
+  assert.equal(exported.performance.length, 1, 'backup should include performance records');
+  assert.ok(Array.isArray(exported.prepared), 'backup should include prepared design IDs');
 
   await page.evaluate(() => {
     for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance']) localStorage.removeItem(key);
@@ -88,7 +113,18 @@ test('browser backup export and import restores the saved workspace', async () =
     mimeType: 'application/json',
     buffer: Buffer.from(backup)
   });
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
+  await page.waitForFunction(() =>
+    JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30 &&
+    JSON.parse(localStorage.getItem('cican29_saved') || '[]').length === 1 &&
+    JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1
+  );
+  const workspaceAfter = await page.evaluate(() => ({
+    ideas: localStorage.getItem('cican29_ideas'),
+    prepared: localStorage.getItem('cican29_prepared'),
+    saved: localStorage.getItem('cican29_saved'),
+    performance: localStorage.getItem('cican29_performance')
+  }));
+  assert.deepEqual(workspaceAfter, workspaceBefore, 'restore must preserve every workspace category exactly');
   assert.equal(await page.locator('#ideas .idea').count(), 30);
   await context.close();
 });
