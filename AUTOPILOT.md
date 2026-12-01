@@ -404,3 +404,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Added a smoke-test assertion covering the visible four-stage wording and legacy IDs.
 - Next: verify CI and Pages deployment, then implement a concrete Optimize workflow (listing metadata checks) rather than treating the existing priority dashboard as the entire Optimize stage. Follow with a Grow usability audit and mobile end-to-end testing.
 - No new dependencies, backend, paid service, app or billing were introduced.
+
+
+### Optimize listing quality workbench — 1 December 2026
+- Added a practical Optimize editor for saved design packs: title, tags and description can be reviewed and edited in-browser.
+- Added checks for missing listing fields, duplicate tags, excessively long title/tag/description entries and basic title/tag subject overlap. Results are framed as editorial guidance, not verified Redbubble ranking or metadata rules.
+- Saves optimized values in additive fields (optimizedTitle, optimizedTags, optimizedDescription, optimizedAt) on the existing saved record. Original productTitle, mainTag, tags and description remain untouched; localStorage keys and V42 backup envelope are unchanged.
+- Added smoke-test coverage for the Optimize editor and saved-field preservation.
+- Next: verify CI and Pages deployment. Then test the full mobile flow in a real browser, refine Grow data entry/record review and run an end-to-end backup/restore acceptance pass.
