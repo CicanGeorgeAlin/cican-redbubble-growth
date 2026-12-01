@@ -332,3 +332,12 @@ The active release target is the free GitHub Pages website only. The Next.js/Sup
 - Mapped the existing intelligence/ranking workspace to Optimize and the manual performance log to Grow. Existing section IDs (`intelligence`, `learn`) and data keys remain unchanged for compatibility.
 - Added a regression assertion for the visible stage labels and preserved legacy section IDs.
 - This is a navigation/positioning milestone, not a claim that automated listing optimisation or live marketplace analytics exist.
+
+
+## 1 December 2026 — Optimize listing quality workbench
+
+- Added a saved-listing editor inside Optimize for title, comma-separated tags and product description.
+- Added local editorial checks for missing fields, repeated tags, unusually long entries and whether tags share a subject term with the title.
+- Optimized values are saved as separate fields on the existing saved-pack record. Original listing fields and all existing localStorage keys remain intact.
+- The checks are deliberately described as editorial heuristics. They do not claim current Redbubble metadata limits, live keyword demand, trademark clearance or ranking outcomes.
+- The Optimize workspace works from saved packs on this device. Save a pack in Create before using it.
