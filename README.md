@@ -408,3 +408,12 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - The full form-control audit passed, including dynamically generated product-specific artwork upload controls.
 - Latest CI [46620717899](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620717899): **57 tests passed, 0 failed**.
 - Latest GitHub Pages deployment [46620714419](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620714419): succeeded for commit `1e55a3a`.
+
+
+### Responsive viewport regression — 1 December 2026
+
+- Extended the browser regression suite across **320, 360, 390, 520, 768, 1024 and 1440 px** viewport widths.
+- Each of the four workflow stages was checked at every width for horizontal page overflow.
+- CI [46621001644](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621001644) passed **58 tests, 0 failed**.
+- GitHub Pages deployment [46620998931](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620998931) succeeded for commit `a705575`.
+- This is automated viewport coverage, not physical-device certification.
