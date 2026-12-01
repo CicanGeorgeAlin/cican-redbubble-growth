@@ -85,6 +85,15 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div class="panel"><h2>Recent performance windows</h2><p class="muted">Compares manually entered observations dated within each period. These are your records, not marketplace-wide benchmarks.</p><div class="periods"><div class="period"><b id="period7">0</b><span>Views · last 7 days</span><p class="tiny" id="sales7">0 sales</p></div><div class="period"><b id="period14">0</b><span>Views · last 14 days</span><p class="tiny" id="sales14">0 sales</p></div><div class="period"><b id="period30">0</b><span>Views · last 30 days</span><p class="tiny" id="sales30">0 sales</p></div></div></div>\n<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
 </section>
 <section id="intelligence" class="view">
+<div class="panel"><div class="eyebrow">OPTIMIZE · LISTING QUALITY WORKBENCH</div><h2>Review a saved listing before publishing</h2><p class="muted">Choose a saved design pack, edit its title, tags and description, and run practical checks for missing details, repeated tags and weak relevance. These are editorial checks—not Redbubble ranking data or guaranteed platform rules.</p>
+<div class="field"><label for="optDesign">SAVED DESIGN PACK</label><select id="optDesign"><option value="">Save a design pack in Create first</option></select></div>
+<div class="field"><label for="optTitle">LISTING TITLE</label><textarea id="optTitle" rows="2" placeholder="A clear, accurate title describing the artwork"></textarea><p class="tiny" id="optTitleCount">0 characters</p></div>
+<div class="field"><label for="optTags">TAGS · SEPARATE WITH COMMAS</label><textarea id="optTags" rows="3" placeholder="Relevant subject, audience, style and product-intent phrases"></textarea><p class="tiny" id="optTagCount">0 tags</p></div>
+<div class="field"><label for="optDescription">PRODUCT DESCRIPTION</label><textarea id="optDescription" rows="5" placeholder="Describe what is actually shown and who may enjoy it"></textarea><p class="tiny" id="optDescriptionCount">0 characters</p></div>
+<div class="row"><button class="btn red" id="runListingCheck" type="button">CHECK LISTING</button><button class="btn" id="saveOptimizedListing" type="button" disabled>SAVE OPTIMIZED LISTING</button></div>
+<div id="listingCheckResults" class="note" aria-live="polite">Choose a saved design pack to begin. Your edits are not saved until you select Save optimized listing.</div>
+</div>
+
 <div class="panel"><div class="eyebrow">OPTIMIZE · LISTING & OPPORTUNITY INTELLIGENCE</div><h2>Make the next decision smarter</h2><p class="muted">CICAN analyses your saved research, listing packs and manually recorded shop results. It separates evidence from creative hypotheses and explains why it recommends each next step.</p><div class="note"><b>Honest data rule:</b> This engine uses only information in your workspace. It does not have live Redbubble sales data, external search-volume data or access to your seller account. Recommendations become more reliable as you record real observations.</div></div>
 <div class="kpi" id="intelKpis"><div><b id="intelEvidence">0</b><span>Evidence-backed designs</span></div><div><b id="intelPacks">0</b><span>Saved listing packs</span></div><div><b id="intelSales">0</b><span>Recorded sales</span></div></div>
 <div class="panel"><div class="spread"><div><h2>What should we do next?</h2><p class="muted">The engine ranks the designs already in your current batch. It does not claim these are market-wide winners.</p></div><button class="btn" id="refreshIntel" type="button">RECALCULATE</button></div><div id="intelDecision"></div></div>
@@ -398,6 +407,58 @@ function renderIntelligence(){
  $("intelPatterns").innerHTML='<div class="intelgrid">'+laneHtml+'</div><h3 style="margin-top:16px">Product performance from linked records</h3>'+(productRows||'<p class="tiny">No product-linked results yet. Select a product when recording future performance.</p>')+'<p class="tiny" style="margin-top:12px">'+(repeated.length?'Repeated theme words across the batch: '+repeated.map(x=>esc(x[0])+' ('+x[1]+')').join(', ')+'. Treat these as repetition signals to review, not proof of market saturation.':'No repeated theme words detected by this simple title/tag scan.')+'</p>';
  $("intelConfidence").innerHTML='<div class="intelgrid"><div class="intelcard"><h3>Known from your workspace</h3><p>Saved research scores, source URLs, observation notes, saved listing packs, and performance records you enter.</p></div><div class="intelcard"><h3>Inferred by CICAN</h3><p>Relative priority, repeated theme words, and next-step suggestions. These are decision aids, not verified market facts.</p></div><div class="intelcard"><h3>Not available automatically</h3><p>Live Redbubble search volume, competitor sales, account analytics, real-time bestseller data or guaranteed future sales.</p></div><div class="intelcard"><h3>How confidence improves</h3><p>Link performance records to the correct design and product, record observations consistently, and compare results over time.</p></div></div>';
 }
+function selectedOptimizePack(){return saved.find(x=>x.id===$("optDesign").value)||null;}
+function renderListingOptimizer(){
+ const select=$("optDesign");if(!select)return;const previous=select.value;
+ select.innerHTML='<option value="">Choose a saved design pack</option>'+saved.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title||x.id)+'</option>').join("");
+ select.value=saved.some(x=>x.id===previous)?previous:(saved[0]?.id||"");
+ loadOptimizePack();
+}
+function loadOptimizePack(){
+ const pack=selectedOptimizePack(),enabled=!!pack;
+ $("optTitle").value=pack?(pack.optimizedTitle??pack.productTitle??""):"";
+ $("optTags").value=pack?(pack.optimizedTags??[pack.mainTag,pack.tags].filter(Boolean).join(", ")):"";
+ $("optDescription").value=pack?(pack.optimizedDescription??pack.description??""):"";
+ ["optTitle","optTags","optDescription","runListingCheck"].forEach(id=>$(id).disabled=!enabled);
+ $("saveOptimizedListing").disabled=!enabled;
+ $("listingCheckResults").textContent=enabled?"Review the listing, run the checks, then save your edits.":"Save a design pack in Create before using the listing quality workbench.";
+ updateListingCounts();
+}
+function updateListingCounts(){
+ const title=$("optTitle").value.trim(),tags=$("optTags").value.split(",").map(x=>x.trim()).filter(Boolean),description=$("optDescription").value.trim();
+ $("optTitleCount").textContent=title.length+" characters";
+ $("optTagCount").textContent=tags.length+" tags";
+ $("optDescriptionCount").textContent=description.length+" characters";
+}
+function checkOptimizedListing(){
+ const title=$("optTitle").value.trim(),raw=$("optTags").value.split(",").map(x=>x.trim()).filter(Boolean),description=$("optDescription").value.trim();
+ const normalized=raw.map(x=>x.toLocaleLowerCase()),duplicates=normalized.filter((x,i)=>normalized.indexOf(x)!==i);
+ const unique=[...new Set(normalized)],titleWords=new Set(title.toLocaleLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2));
+ const overlap=unique.filter(tag=>titleWords.has(tag));
+ const issues=[];
+ if(!title)issues.push("Add a clear title.");
+ if(title.length>120)issues.push("Title is very long; consider making it more concise.");
+ if(!raw.length)issues.push("Add relevant tags separated by commas.");
+ if(duplicates.length)issues.push("Remove repeated tags: "+[...new Set(duplicates)].join(", ")+".");
+ if(raw.some(x=>x.length>40))issues.push("Review unusually long tag phrases; use concise, natural phrases.");
+ if(!description)issues.push("Add a description of the actual artwork.");
+ if(description.length>1000)issues.push("Consider shortening the description so the key information is easy to scan.");
+ if(title&&overlap.length===0)issues.push("Check that at least one tag clearly matches the title's subject.");
+ if(!issues.length)issues.push("No basic editorial issues detected. Confirm every phrase accurately describes the artwork and review it in Redbubble's uploader.");
+ const pass=!issues.some(x=>/Add |Remove |very long|unusually long|shortening|at least one tag/.test(x));
+ $("listingCheckResults").innerHTML='<b>'+ (pass?"Review looks consistent":"Items to review")+'</b><ul>'+issues.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p class="tiny">Checks are local editorial heuristics. They do not measure search volume, verify trademarks or establish Redbubble's current metadata limits.</p>';
+ return {title,tags:raw,description};
+}
+$("optDesign").addEventListener("change",loadOptimizePack);
+["optTitle","optTags","optDescription"].forEach(id=>$(id).addEventListener("input",updateListingCounts));
+$("runListingCheck").addEventListener("click",checkOptimizedListing);
+$("saveOptimizedListing").addEventListener("click",()=>{
+ const pack=selectedOptimizePack();if(!pack)return;
+ const checked=checkOptimizedListing();
+ const index=saved.findIndex(x=>x.id===pack.id);if(index<0)return;
+ saved[index]={...saved[index],optimizedTitle:checked.title,optimizedTags:checked.tags.join(", "),optimizedDescription:checked.description,optimizedAt:new Date().toISOString()};
+ persist();renderIntelligence();alert("Optimized listing saved on this device. Your original listing fields are preserved.");
+});
 $("refreshIntel").addEventListener("click",renderIntelligence);
 
 function refreshCounts(){$("preparedCount").textContent=prepared.size;$("savedCount").textContent=saved.length;$("remainingCount").textContent=Math.max(0,30-prepared.size);$("progressText").textContent=prepared.size+" of 30 concepts marked prepared. Aim for original, checked and finished artwork—not just generated prompts."}
@@ -413,7 +474,7 @@ $("exportBackup").addEventListener("click",()=>download("cican-growth-backup.jso
 $("importFile").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!Array.isArray(x.ideas)||!Array.isArray(x.saved)||!Array.isArray(x.performance))throw Error("Invalid backup");ideas=x.ideas;prepared=new Set(x.prepared||[]);saved=x.saved;performance=x.performance;persist();renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();alert("Backup restored.")}catch(err){alert("Could not import this backup file.")}e.target.value=""});
 $("performanceForm").addEventListener("submit",e=>{e.preventDefault();performance.unshift({name:$("perfName").value,designId:$("perfDesignId").value,product:$("perfProduct").value,date:$("perfDate").value,views:+$("perfViews").value,sales:+$("perfSales").value,earnings:+$("perfEarnings").value,favourites:+$("perfFaves").value,notes:$("perfNotes").value});persist();renderPerformance();e.target.reset();$("perfDate").value=new Date().toISOString().slice(0,10)});
 function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td><td>'+esc(x.product||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="muted">No performance records yet.</td></tr>'}
-read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();
+read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();renderListingOptimizer();
 
 /* V31: buyer intent, quality gate, promotion and period analysis */
 function buildKeywordAngles(subject,product){
