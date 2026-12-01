@@ -396,3 +396,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The paused SaaS source and its tests remain in the repository for possible future review, but are not the current product or release criteria.
 - The current public Pages website remains the only active product. The next website milestone is a careful audit and incremental migration of the existing tabs/features toward Discover, Create, Optimize and Grow without removing working functionality.
 - No app, hosted backend, paid service or billing work is active.
+
+
+### Four-stage website navigation — 1 December 2026
+- Updated the live website hero and navigation to **Discover → Create → Optimize → Grow**. The existing opportunity-intelligence/ranking view is now presented as Optimize; manual performance logging is presented as Grow.
+- Preserved the legacy DOM section IDs (`learn`, `intelligence`), event wiring and localStorage keys so this navigation migration does not invalidate existing work or browser backups.
+- Added a smoke-test assertion covering the visible four-stage wording and legacy IDs.
+- Next: verify CI and Pages deployment, then implement a concrete Optimize workflow (listing metadata checks) rather than treating the existing priority dashboard as the entire Optimize stage. Follow with a Grow usability audit and mobile end-to-end testing.
+- No new dependencies, backend, paid service, app or billing were introduced.
