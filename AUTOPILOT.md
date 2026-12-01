@@ -420,3 +420,9 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The table is strictly derived from manually entered workspace records; it does not connect to Redbubble or forecast future results. Existing record shape and V42 backup compatibility remain unchanged.
 - Added source-level regression coverage for the new Grow panel and zero-view/zero-sale guards.
 - Next: verify current workflow runs; then add browser coverage for Optimize save/reload and Grow aggregation, and complete the backup/restore + mobile acceptance pass.
+
+
+### Regression correction — 1 December 2026
+- The first Grow breakdown commit exposed a JavaScript parse error in the newly added Optimize subject-token expression. GitHub CI showed the inline script did not parse; downstream browser failures were consequences of the app script not loading, not independent browser regressions.
+- Replaced the Unicode property-escape expression with a simpler ASCII token split and clarified the related editorial warning copy. Fix commit: 536d0b5.
+- The next CI run is queued/in progress; do not mark the correction as verified until the complete website checks pass. The Grow breakdown and smoke assertions remain in place.
