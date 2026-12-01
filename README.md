@@ -354,3 +354,14 @@ The active release target is the free GitHub Pages website only. The Next.js/Sup
 ## 1 December 2026 — Regression note
 
 The Grow breakdown change exposed a parse issue in the new Optimize subject matching expression. This was corrected in commit 536d0b5; verification is pending in GitHub Actions. The earlier failed test run is not counted as a pass.
+
+
+## 1 December 2026 — Browser startup recovery and full regression pass
+
+- Fixed a JavaScript parse-breaking apostrophe in the Optimize quality-check message. The syntax error prevented the entire application script from executing, which caused the downstream Generate, backup, artwork preview, canvas and listing tests to fail together.
+- Corrected the string without changing the app's workflow, data schema, product profiles or localStorage/backup compatibility.
+- Added/retained a first-running browser boot diagnostic that checks for uncaught page errors and confirms the production generation/canvas helpers are exposed.
+- GitHub Actions run [46583866342](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46583866342) passed: **33 tests passed, 0 failed**. This includes browser startup, workflow generation, backup/restore, artwork preview, canvas/PNG/ZIP export, Optimize save/edit preservation, Grow product aggregation and source-level safeguards.
+- GitHub Pages deployment [46583864374](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46583864374) completed successfully.
+- Fix commit: [7561eaa](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/commit/7561eaa11ee9d8831d07a24f2a4dec3a93333721).
+- The public website remains a static, browser-local tool. Marketplace research is not live scraping; performance is manually entered; Redbubble publishing remains manual.
