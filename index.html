@@ -447,7 +447,7 @@ function checkOptimizedListing(){
  if(title&&overlap.length===0)issues.push("Check that at least one tag clearly matches the listing subject.");
  if(!issues.length)issues.push("No basic editorial issues detected. Confirm every phrase accurately describes the artwork and review it in the Redbubble uploader.");
  const pass=!issues.some(x=>/Add |Remove |very long|unusually long|shortening|at least one tag/.test(x));
- $("listingCheckResults").innerHTML='<b>'+ (pass?"Review looks consistent":"Items to review")+'</b><ul>'+issues.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p class="tiny">Checks are local editorial heuristics. They do not measure search volume, verify trademarks or establish Redbubble's current metadata limits.</p>';
+ $("listingCheckResults").innerHTML='<b>'+ (pass?"Review looks consistent":"Items to review")+'</b><ul>'+issues.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p class="tiny">Checks are local editorial heuristics. They do not measure search volume, verify trademarks or establish Redbubble’s current metadata limits.</p>';
  return {title,tags:raw,description};
 }
 $("optDesign").addEventListener("change",loadOptimizePack);
