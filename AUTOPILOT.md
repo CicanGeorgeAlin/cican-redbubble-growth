@@ -453,9 +453,9 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Expanded root CI run [46619008526](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46619008526) passed **54 tests, 0 failed** on `f0acd97`.
 - The expanded run verifies the PostgreSQL two-user isolation test, artwork validation, backup compatibility and migration, private storage safeguards, all active browser flows and ZIP/PNG integrity.
 - Fixed the experimental workspace page to render private artwork previews with a short-lived signed URL and descriptive alt text. The previously failing preview test now passes.
-- The separate Next.js foundation passed type-check, lint and build without cloud credentials; its Playwright transfer/auth browser checks are a separate pipeline.
+- The separate Next.js foundation passed type-check, lint and build without cloud credentials, plus its Playwright production-transfer and private-auth browser checks. SaaS foundation run [46619008329](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46619008329) succeeded.
 - GitHub Pages deployment [46619006010](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46619006010) succeeded for `f0acd97`.
 - Current static website: V42; 30 concepts; 12 product profiles; 3–5 tailored product types per concept. Browser-local data; no live Redbubble account connection, marketplace scraping or automated publishing.
 - Zero-cost boundary: do not deploy/configure `worker/worker.js` under the €0 requirement; it calls a paid image-generation API when configured. The `app/` Next.js/Supabase foundation is separate from the active GitHub Pages website and is not deployed there.
 - Remaining website acceptance work: physical Android Chrome review, keyboard/screen-reader/contrast review, and real-device complex-art memory/export profiling. Do not equate headless viewport tests with physical-device acceptance.
-- Next: finish the separate foundation browser checks; keep the active website stable while completing the remaining acceptance gates; then prepare the final release checklist.
+- Next: keep the active website stable while completing the remaining physical-device, accessibility and memory/export acceptance gates; then prepare the final release checklist.
