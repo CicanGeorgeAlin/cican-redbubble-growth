@@ -331,3 +331,65 @@ test('production PNG export releases its full-resolution canvas after encoding',
   assert.equal(result.heightAfterExport, 0, 'full-size canvas height should be released');
   await page.close();
 });
+
+
+test('Optimize loads a newly saved pack and preserves original listing fields after edits', async () => {
+  const page = await browser.newPage();
+  page.on('dialog', dialog => dialog.accept());
+  await page.goto(origin);
+  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  await page.locator('#ideas [data-open]').first().click();
+  await page.locator('#saveDesign').click();
+
+  const savedBefore = await page.evaluate(() => JSON.parse(localStorage.getItem('cican29_saved') || '[]')[0]);
+  assert.ok(savedBefore);
+  await page.locator('[data-tab="intelligence"]').click();
+  await page.waitForFunction(() => document.querySelectorAll('#optDesign option').length > 1);
+  await page.locator('#optDesign').selectOption(savedBefore.id);
+
+  await page.locator('#optTitle').fill('Woodland Fox Illustration');
+  await page.locator('#optTags').fill('fox, woodland, fox');
+  await page.locator('#optDescription').fill('An original woodland fox illustration with a warm forest palette.');
+  await page.locator('#runListingCheck').click();
+  assert.match(await page.locator('#listingCheckResults').textContent(), /repeated tags/i);
+  await page.locator('#saveOptimizedListing').click();
+
+  const savedAfter = await page.evaluate(() => JSON.parse(localStorage.getItem('cican29_saved') || '[]')[0]);
+  assert.equal(savedAfter.optimizedTitle, 'Woodland Fox Illustration');
+  assert.equal(savedAfter.optimizedTags, 'fox, woodland, fox');
+  assert.equal(savedAfter.optimizedDescription, 'An original woodland fox illustration with a warm forest palette.');
+  assert.equal(savedAfter.productTitle, savedBefore.productTitle, 'original title must remain unchanged');
+  assert.equal(savedAfter.tags, savedBefore.tags, 'original tags must remain unchanged');
+  assert.equal(savedAfter.description, savedBefore.description, 'original description must remain unchanged');
+  await page.close();
+});
+
+test('Grow aggregates manually entered results by product with safe conversion calculations', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  await page.locator('[data-tab="learn"]').click();
+
+  await page.locator('#perfName').fill('Test Fox');
+  await page.locator('#perfProduct').selectOption({ label: 'Sticker' });
+  await page.locator('#perfViews').fill('100');
+  await page.locator('#perfSales').fill('5');
+  await page.locator('#perfEarnings').fill('20');
+  await page.locator('#performanceForm button[type="submit"]').click();
+
+  await page.locator('#perfName').fill('Test Fox');
+  await page.locator('#perfProduct').selectOption({ label: 'Mug' });
+  await page.locator('#perfViews').fill('50');
+  await page.locator('#perfSales').fill('2');
+  await page.locator('#perfEarnings').fill('8');
+  await page.locator('#performanceForm button[type="submit"]').click();
+
+  const rows = await page.locator('#growProductRows').innerText();
+  assert.match(rows, /Sticker/);
+  assert.match(rows, /Mug/);
+  assert.match(rows, /5\.00%/);
+  assert.match(rows, /4\.00%/);
+  assert.match(rows, /€4\.00/);
+  assert.match(await page.locator('#growProductNote').textContent(), /2 manually entered records across 2 product groups/);
+  await page.close();
+});
