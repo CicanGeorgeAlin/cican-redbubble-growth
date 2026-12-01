@@ -387,3 +387,16 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - **Zero-cost boundary:** the GitHub Pages website does not call the optional Worker. The experimental Worker calls a paid image-generation API if configured and deployed; do not enable it under the €0 requirement. The separate `app/` Next.js/Supabase scaffold is not the active website and is not deployed by GitHub Pages.
 - Remaining acceptance gates: perform physical Android Chrome review, complete accessibility/keyboard review, and profile complex artwork export on a real device. CI's simulated mobile viewport and representative large-image tests do not replace those checks.
 - Audit commit: `f0acd97`; expanded test-runner commit: `8f4586a`.
+
+
+## 1 December 2026 — Accessibility keyboard and upload-label pass
+
+- Added semantic tablist, tab and tabpanel roles to the four workflow stages, with programmatic tab/panel relationships and an explicit active-panel state.
+- Added keyboard navigation for Left/Right arrows and Home/End, using roving tab focus and automatic stage activation.
+- Added a high-contrast visible keyboard focus outline to interactive controls and links.
+- Added polite live status announcements for the opportunity count, production progress, quality checklist and product ZIP status.
+- Associated the main artwork file picker and each generated product-specific file picker with a visible label.
+- Added browser regression coverage for keyboard navigation, selected/hidden tab states, visible focus and all artwork upload labels.
+- CI run [46620414360](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620414360) passed **56 tests, 0 failed** on commit `39dda5a`.
+- GitHub Pages deployment [46620412179](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620412179) succeeded on the same commit.
+- This is a targeted keyboard and form-label improvement, not a full WCAG certification. Contrast sampling with assistive technology and physical Android Chrome acceptance remain outstanding.
