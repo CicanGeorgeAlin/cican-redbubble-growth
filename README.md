@@ -373,3 +373,17 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - GitHub Actions run [46584559111](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584559111) passed **34 tests, 0 failed** on commit d4630e9. This includes malformed-backup rejection without overwriting the current workspace.
 - GitHub Pages build and deployment [46584558251](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584558251) succeeded on the same commit.
 - The next change corrects the tab order only; it does not add a backend, paid service, or live Redbubble integration.
+
+
+## 1 December 2026 — Full repository audit and expanded verification
+
+- Audited the active GitHub Pages website, repository test configuration, experimental Next.js scaffold and optional Worker.
+- Corrected the root `npm test` command to include every `tests/*.test.cjs` and `tests/*.test.mjs` suite. Previously, several existing backup, migration, PostgreSQL isolation and SaaS security tests were present but not included in the standard command.
+- Expanded CI passed: **54 tests passed, 0 failed** on commit `f0acd97`. This includes browser workflows, artwork validation, complete workspace backup/restore, malformed-backup rejection, PostgreSQL two-user isolation, private storage checks, ZIP/PNG validation and static app checks.
+- Fixed the experimental workspace page to render private artwork previews using short-lived signed URLs and descriptive alternative text; the preview test now passes.
+- The separate Next.js foundation passed TypeScript, lint and production build checks without cloud credentials. Its additional Playwright workflow is being verified separately.
+- GitHub Pages deployment for `f0acd97` succeeded.
+- Active website baseline remains V42: 30 design concepts, 12 product profiles, and tailored plans of 3–5 product types per concept. Artwork preparation and workspace data remain browser-local; marketplace results and seller performance are not live integrations.
+- **Zero-cost boundary:** the GitHub Pages website does not call the optional Worker. The experimental Worker calls a paid image-generation API if configured and deployed; do not enable it under the €0 requirement. The separate `app/` Next.js/Supabase scaffold is not the active website and is not deployed by GitHub Pages.
+- Remaining acceptance gates: complete the separate scaffold browser workflow, perform physical Android Chrome review, complete accessibility/keyboard review, and profile complex artwork export on a real device. CI's simulated mobile viewport and representative large-image tests do not replace those checks.
+- Audit commit: `f0acd97`; expanded test-runner commit: `8f4586a`.
