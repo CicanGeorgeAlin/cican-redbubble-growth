@@ -511,3 +511,24 @@ test('workflow tabs expose tab semantics, keyboard navigation and visible focus'
   assert.equal(focusStyle.outlineWidth, '3px');
   await page.close();
 });
+
+
+test('artwork upload controls have programmatic labels after a design is opened', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  await page.locator('#ideas [data-open]').first().click();
+
+  const fileInputs = await page.locator('#pack input[type="file"]').evaluateAll(inputs =>
+    inputs.map(input => ({
+      id: input.id,
+      labels: [...(input.labels || [])].map(label => label.textContent.trim()).filter(Boolean)
+    }))
+  );
+  assert.ok(fileInputs.length > 1, 'main artwork and product-specific upload controls should be present');
+  for (const input of fileInputs) {
+    assert.ok(input.labels.length > 0, input.id + ' should have an associated label');
+  }
+  await page.close();
+});
