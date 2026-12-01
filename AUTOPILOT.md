@@ -471,3 +471,12 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - GitHub Pages deployment [46620412179](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620412179) succeeded.
 - Commits: app `29c02e9`, upload label `2d80ba6`, browser tests `f4eb347` and `39dda5a`.
 - Remaining: real Android Chrome acceptance, contrast and screen-reader sampling, and large-art export memory profiling. This pass is not a full WCAG certification.
+
+
+### Full form-control accessibility audit — 1 December 2026
+
+- Added a browser audit across every input, select and textarea after opening a real generated design. Each control must have a non-empty associated label or explicit accessible name.
+- All controls passed, including the main artwork picker and dynamically generated product-specific file inputs.
+- Latest full CI [46620717899](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620717899): **57 passed, 0 failed**.
+- GitHub Pages deployment [46620714419](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620714419) succeeded for `1e55a3a`.
+- Next remaining work remains real Android Chrome acceptance, assistive-technology sampling and physical-device high-resolution export/memory profiling.
