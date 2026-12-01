@@ -412,3 +412,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Saves optimized values in additive fields (optimizedTitle, optimizedTags, optimizedDescription, optimizedAt) on the existing saved record. Original productTitle, mainTag, tags and description remain untouched; localStorage keys and V42 backup envelope are unchanged.
 - Added smoke-test coverage for the Optimize editor and saved-field preservation.
 - Next: verify CI and Pages deployment. Then test the full mobile flow in a real browser, refine Grow data entry/record review and run an end-to-end backup/restore acceptance pass.
+
+
+### Grow product performance breakdown — 1 December 2026
+- Added a product-level summary table to Grow, aggregating creator-entered views, sales and earnings by product type.
+- Added descriptive sales/views and earnings/sale calculations with safe handling for zero denominators. Unspecified products remain visible as a separate group.
+- The table is strictly derived from manually entered workspace records; it does not connect to Redbubble or forecast future results. Existing record shape and V42 backup compatibility remain unchanged.
+- Added source-level regression coverage for the new Grow panel and zero-view/zero-sale guards.
+- Next: verify current workflow runs; then add browser coverage for Optimize save/reload and Grow aggregation, and complete the backup/restore + mobile acceptance pass.
