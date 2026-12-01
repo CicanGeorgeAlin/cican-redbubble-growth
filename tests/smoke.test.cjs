@@ -64,6 +64,14 @@ test('Optimize includes a saved-listing editor and explicit local quality checks
   assert.match(inlineScripts[0], /original listing fields are preserved/);
 });
 
+test('Grow includes a product-level performance breakdown with safe zero-view handling', () => {
+  for (const id of ['growProductRows', 'growProductNote']) assert.match(html, new RegExp('id="' + id + '"'));
+  assert.match(html, /function renderGrowProductBreakdown/);
+  assert.match(inlineScripts[0], /x\.views\?\(x\.sales\/x\.views\*100\)\.toFixed\(2\)/);
+  assert.match(inlineScripts[0], /x\.sales\?'€'\+\(x\.earnings\/x\.sales\)\.toFixed\(2\)/);
+  assert.match(inlineScripts[0], /Not specified/);
+});
+
 test('all twelve product profiles are defined', () => {
   const match = inlineScripts[0].match(/const productProfiles\s*=\s*\{([\s\S]*?)\n\};/);
   assert.ok(match, 'productProfiles object should exist');
