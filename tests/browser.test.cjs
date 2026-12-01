@@ -570,3 +570,29 @@ test('responsive layout avoids horizontal overflow at narrow, tablet and desktop
   }
   await page.close();
 });
+
+
+test('Pixel 6-sized touch emulation can switch stages and generate the daily batch', async () => {
+  const page = await browser.newPage({
+    viewport: { width: 412, height: 915 },
+    deviceScaleFactor: 2.625,
+    isMobile: true,
+    hasTouch: true
+  });
+  await page.goto(origin);
+  await page.locator('#tab-create').tap();
+  assert.equal(await page.locator('#tab-create').getAttribute('aria-selected'), 'true');
+  await page.locator('#tab-discover').tap();
+  await page.locator('#generate').tap();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  const metrics = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    page: document.documentElement.scrollWidth,
+    pixelRatio: devicePixelRatio,
+    ideas: document.querySelectorAll('#ideas .idea').length
+  }));
+  assert.equal(metrics.pixelRatio, 2.625);
+  assert.equal(metrics.ideas, 30);
+  assert.ok(metrics.page <= metrics.viewport + 1, 'touch layout should not overflow: ' + JSON.stringify(metrics));
+  await page.close();
+});
