@@ -532,3 +532,22 @@ test('artwork upload controls have programmatic labels after a design is opened'
   }
   await page.close();
 });
+
+
+test('form controls have an associated label or explicit accessible name', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  await page.locator('#ideas [data-open]').first().click();
+
+  const unlabeled = await page.locator('input:not([type="hidden"]), select, textarea').evaluateAll(elements =>
+    elements.filter(element => {
+      const explicit = element.getAttribute('aria-label') || element.getAttribute('aria-labelledby');
+      const labels = [...(element.labels || [])].some(label => label.textContent.trim());
+      return !explicit && !labels;
+    }).map(element => ({ tag: element.tagName, type: element.type || '', id: element.id }))
+  );
+  assert.deepEqual(unlabeled, [], 'all form controls should have an accessible name');
+  await page.close();
+});
