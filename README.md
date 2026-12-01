@@ -349,3 +349,8 @@ The active release target is the free GitHub Pages website only. The Next.js/Sup
 - The table groups views, sales and earnings by product and calculates sales/views and earnings/sale only when the denominator is non-zero.
 - Records without a product selection are grouped as Not specified; no data is inferred or imported from Redbubble.
 - Existing performance records and backup format are unchanged.
+
+
+## 1 December 2026 — Regression note
+
+The Grow breakdown change exposed a parse issue in the new Optimize subject matching expression. This was corrected in commit 536d0b5; verification is pending in GitHub Actions. The earlier failed test run is not counted as a pass.
