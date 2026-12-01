@@ -415,3 +415,28 @@ test('Grow aggregates manually entered results by product with safe conversion c
   await page.close();
 });
 
+
+
+test('backup import rejects malformed records without replacing the current workspace', async () => {
+  const page = await browser.newPage();
+  page.on('dialog', dialog => dialog.accept());
+  await page.goto(origin);
+  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
+  const before = await page.evaluate(() => localStorage.getItem('cican29_ideas'));
+  await page.locator('#importFile').setInputFiles({
+    name: 'malformed-backup.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({
+      version: 42,
+      ideas: [],
+      prepared: [],
+      saved: [null],
+      performance: []
+    }))
+  });
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  const after = await page.evaluate(() => localStorage.getItem('cican29_ideas'));
+  assert.equal(after, before, 'invalid backup must not overwrite existing ideas');
+  await page.close();
+});
