@@ -476,3 +476,38 @@ test('backup import rejects malformed records without replacing the current work
   assert.equal(after, before, 'invalid backup must not overwrite existing ideas');
   await page.close();
 });
+
+
+test('workflow tabs expose tab semantics, keyboard navigation and visible focus', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+
+  const tabs = page.getByRole('tab');
+  assert.equal(await tabs.count(), 4);
+  assert.equal(await page.getByRole('tablist', { name: 'Workflow' }).count(), 1);
+  assert.equal(await page.getByRole('tabpanel', { name: /01 DISCOVER/i }).getAttribute('aria-hidden'), 'false');
+
+  await page.locator('#tab-discover').focus();
+  await page.keyboard.press('ArrowRight');
+  assert.equal(await page.locator('#tab-create').getAttribute('aria-selected'), 'true');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-create');
+  assert.equal(await page.locator('#create').getAttribute('aria-hidden'), 'false');
+  assert.equal(await page.locator('#discover').getAttribute('aria-hidden'), 'true');
+
+  await page.keyboard.press('End');
+  assert.equal(await page.locator('#tab-learn').getAttribute('aria-selected'), 'true');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'tab-learn');
+
+  await page.keyboard.press('ArrowLeft');
+  assert.equal(await page.locator('#tab-intelligence').getAttribute('aria-selected'), 'true');
+  await page.keyboard.press('Home');
+  assert.equal(await page.locator('#tab-discover').getAttribute('aria-selected'), 'true');
+
+  const focusStyle = await page.locator('#tab-discover').evaluate(element => {
+    const style = getComputedStyle(element);
+    return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth };
+  });
+  assert.equal(focusStyle.outlineStyle, 'solid');
+  assert.equal(focusStyle.outlineWidth, '3px');
+  await page.close();
+});
