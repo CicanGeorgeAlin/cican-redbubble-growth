@@ -480,3 +480,12 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Latest full CI [46620717899](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620717899): **57 passed, 0 failed**.
 - GitHub Pages deployment [46620714419](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620714419) succeeded for `1e55a3a`.
 - Next remaining work remains real Android Chrome acceptance, assistive-technology sampling and physical-device high-resolution export/memory profiling.
+
+
+### Responsive viewport regression — 1 December 2026
+
+- Expanded the mobile-layout browser test to cover 320, 360, 390, 520, 768, 1024 and 1440 px widths across Discover, Create, Optimize and Grow.
+- All viewport/stage combinations passed with no horizontal page overflow.
+- CI [46621001644](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621001644): **58/58 passed**.
+- Pages deployment [46620998931](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620998931): success.
+- Physical Pixel 6 / Android Chrome validation remains outstanding.
