@@ -53,6 +53,17 @@ test('the visible workflow uses Discover, Create, Optimize and Grow without chan
   }
 });
 
+test('Optimize includes a saved-listing editor and explicit local quality checks', () => {
+  for (const id of ['optDesign', 'optTitle', 'optTags', 'optDescription', 'runListingCheck', 'saveOptimizedListing', 'listingCheckResults']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.match(inlineScripts[0], /function checkOptimizedListing/);
+  assert.match(inlineScripts[0], /optimizedTitle/);
+  assert.match(inlineScripts[0], /optimizedTags/);
+  assert.match(inlineScripts[0], /optimizedDescription/);
+  assert.match(inlineScripts[0], /original listing fields are preserved/);
+});
+
 test('all twelve product profiles are defined', () => {
   const match = inlineScripts[0].match(/const productProfiles\s*=\s*\{([\s\S]*?)\n\};/);
   assert.ok(match, 'productProfiles object should exist');
