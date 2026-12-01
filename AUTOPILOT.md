@@ -436,3 +436,11 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Fix commit: [7561eaa](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/commit/7561eaa11ee9d8831d07a24f2a4dec3a93333721).
 - **Next incomplete website milestone:** real-device Android Chrome acceptance and an end-to-end backup/restore acceptance pass; then audit Optimize/Grow usability, accessibility and performance. Headless mobile-layout tests are not a substitute for physical-device testing.
 - Do not claim peak memory limits have been established. Representative complex-art stress profiling remains a pre-beta requirement.
+
+
+### Release verification and workflow order correction — 1 December 2026
+- Verified CI run [46584559111](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584559111): **34 tests passed, 0 failed**. Browser coverage includes startup, idea generation, local artwork preview, product canvas and ZIP export, Optimize edit/save preservation, Grow product aggregation, backup export/import, malformed-backup rejection, and mobile viewport overflow checks.
+- Verified GitHub Pages build/deployment [46584558251](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584558251): build, deploy and status-report jobs all succeeded.
+- Found and corrected a navigation-order inconsistency: the hero stated Discover → Create → Optimize → Grow, while the visible tabs placed Grow before Optimize. The tab sequence is now 01 Discover, 02 Create, 03 Optimize, 04 Grow. Legacy section IDs, event handlers and localStorage keys remain unchanged.
+- Added a regression assertion for the corrected tab order.
+- Next: run CI and Pages deployment for the navigation correction; then complete remaining website acceptance work, including Android Chrome real-device review (not simulated), accessibility/performance review, and a final backup/restore acceptance pass. Do not claim physical-device acceptance from headless tests.
