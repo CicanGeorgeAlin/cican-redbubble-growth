@@ -365,3 +365,11 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - GitHub Pages deployment [46583864374](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46583864374) completed successfully.
 - Fix commit: [7561eaa](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/commit/7561eaa11ee9d8831d07a24f2a4dec3a93333721).
 - The public website remains a static, browser-local tool. Marketplace research is not live scraping; performance is manually entered; Redbubble publishing remains manual.
+
+
+## 1 December 2026 — Navigation order and release verification
+
+- Corrected the visible tab order to match the stated product journey: **Discover → Create → Optimize → Grow**. Optimize now appears as stage 03 and Grow as stage 04; their existing internal section IDs and browser storage remain unchanged.
+- GitHub Actions run [46584559111](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584559111) passed **34 tests, 0 failed** on commit d4630e9. This includes malformed-backup rejection without overwriting the current workspace.
+- GitHub Pages build and deployment [46584558251](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46584558251) succeeded on the same commit.
+- The next change corrects the tab order only; it does not add a backend, paid service, or live Redbubble integration.
