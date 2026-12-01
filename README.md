@@ -1,7 +1,16 @@
-# CICAN GROWTH — Guided Design-to-Listing Studio
+# CICAN GROWTH — Redbubble Creator Studio
 
-**Discover. Create. Learn.**  
-A mobile-first, browser-only Redbubble research and creative production workspace.
+**Discover. Create. Optimize. Grow.**  
+A mobile-first, browser-only Redbubble research, artwork preparation, listing optimisation and creator growth workspace.
+
+## Current website workflow
+
+- **Discover:** Generate original design hypotheses and validate buyer-intent phrases against public sources.
+- **Create:** Prepare design-specific product artwork, inspect previews and export complete product PNG packs.
+- **Optimize:** Review evidence-backed opportunity priorities, listing readiness and repetition signals before deciding what to improve.
+- **Grow:** Record your own published listing views, favourites, sales and earnings; compare your own observations over time.
+
+The Optimize and Grow navigation labels now match these stages. Existing internal section identifiers and localStorage keys are deliberately preserved so existing browser data and workflows continue to work. This remains a free static website; the performance records are manual, not a live Redbubble account connection.
 
 ## V36 Design Intelligence
 
@@ -315,3 +324,11 @@ See [AUTOPILOT.md](./AUTOPILOT.md) for the active roadmap and operating constrai
 ### Active development and release checks
 
 The active release target is the free GitHub Pages website only. The Next.js/Supabase experiment is paused and is not required to run the website. Root CI focuses on the website's source checks, browser workflow, artwork canvas and ZIP export tests. The four-stage website experience is being developed incrementally while preserving the existing workflow.
+
+
+## 1 December 2026 — Four-stage navigation
+
+- Updated the public-facing workflow labels and hero copy to **Discover → Create → Optimize → Grow**.
+- Mapped the existing intelligence/ranking workspace to Optimize and the manual performance log to Grow. Existing section IDs (`intelligence`, `learn`) and data keys remain unchanged for compatibility.
+- Added a regression assertion for the visible stage labels and preserved legacy section IDs.
+- This is a navigation/positioning milestone, not a claim that automated listing optimisation or live marketplace analytics exist.
