@@ -87,7 +87,14 @@ export default async function WorkspacePage({
                   <button type="submit">UPLOAD PRIVATE FILE</button>
                 </form>
                 {artworkError ? <p className="asset-note">Artwork records are unavailable.</p> : artworks.filter(asset => asset.project_id === project.id).map(asset => (
-                  <p className="asset-note" key={asset.id}>{asset.original_name} · {asset.width} × {asset.height} px</p>
+                  <div className="asset-preview" key={asset.id}>
+                    {asset.previewUrl ? (
+                      <img src={asset.previewUrl} alt={asset.original_name} />
+                    ) : (
+                      <p className="asset-note">Private preview is temporarily unavailable.</p>
+                    )}
+                    <p className="asset-note">{asset.original_name} · {asset.width} × {asset.height} px</p>
+                  </div>
                 ))}
               </article>
             ))}
