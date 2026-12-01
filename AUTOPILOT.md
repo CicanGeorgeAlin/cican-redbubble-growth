@@ -426,3 +426,13 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - The first Grow breakdown commit exposed a JavaScript parse error in the newly added Optimize subject-token expression. GitHub CI showed the inline script did not parse; downstream browser failures were consequences of the app script not loading, not independent browser regressions.
 - Replaced the Unicode property-escape expression with a simpler ASCII token split and clarified the related editorial warning copy. Fix commit: 536d0b5.
 - The next CI run is queued/in progress; do not mark the correction as verified until the complete website checks pass. The Grow breakdown and smoke assertions remain in place.
+
+
+### Browser startup recovery and full regression pass — 1 December 2026
+- Fixed the parse-breaking apostrophe in the Optimize quality-check message. The browser's single inline application script had failed to parse, so multiple downstream UI tests were cascading failures rather than separate feature defects.
+- Kept a first-running Playwright boot diagnostic to capture uncaught browser errors and verify the production generation and canvas helpers are available.
+- Verified by GitHub Actions run [46583866342](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46583866342): **33 passed, 0 failed**. Browser flows covered startup, idea generation, workspace backup/restore, local artwork preview, product canvas and PNG/ZIP export, Optimize save/edit preservation, Grow product-level calculations, and mobile layout.
+- GitHub Pages deployment [46583864374](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46583864374) succeeded.
+- Fix commit: [7561eaa](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/commit/7561eaa11ee9d8831d07a24f2a4dec3a93333721).
+- **Next incomplete website milestone:** real-device Android Chrome acceptance and an end-to-end backup/restore acceptance pass; then audit Optimize/Grow usability, accessibility and performance. Headless mobile-layout tests are not a substitute for physical-device testing.
+- Do not claim peak memory limits have been established. Representative complex-art stress profiling remains a pre-beta requirement.
