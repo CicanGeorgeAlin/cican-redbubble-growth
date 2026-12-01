@@ -43,6 +43,16 @@ test('the four product workflow areas are present', () => {
   }
 });
 
+test('the visible workflow uses Discover, Create, Optimize and Grow without changing legacy section IDs', () => {
+  assert.match(html, /Discover\. Create\. Optimize\. Grow\./);
+  assert.match(html, />03 GROW<small>Track real results<\/small>/);
+  assert.match(html, />04 OPTIMIZE<small>Improve listing decisions<\/small>/);
+  for (const legacyId of ['learn', 'intelligence']) {
+    assert.match(html, new RegExp('data-tab="' + legacyId + '"'));
+    assert.match(html, new RegExp('id="' + legacyId + '"'));
+  }
+});
+
 test('all twelve product profiles are defined', () => {
   const match = inlineScripts[0].match(/const productProfiles\s*=\s*\{([\s\S]*?)\n\};/);
   assert.ok(match, 'productProfiles object should exist');
