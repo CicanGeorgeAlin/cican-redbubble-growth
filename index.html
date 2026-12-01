@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909">
-<title>CICAN GROWTH — 30 Design Studio</title><meta name="description" content="Research original Redbubble design opportunities, prepare 30 daily listing packs and learn from your own performance.">
-<meta property="og:title" content="CICAN GROWTH — 30 Design Studio"><meta property="og:description" content="Discover. Create. Learn. Thirty original design opportunities, one focused workflow.">
+<title>CICAN GROWTH — Redbubble Creator Studio</title><meta name="description" content="Research original Redbubble design opportunities, prepare 30 daily listing packs and learn from your own performance.">
+<meta property="og:title" content="CICAN GROWTH — 30 Design Studio"><meta property="og:description" content="Discover. Create. Optimize. Grow. A free, evidence-first Redbubble creator workflow.">
 <style>
 :root{color-scheme:dark;--red:#e41321;--red2:#ff4652;--bg:#090909;--panel:#151515;--panel2:#1c1c1c;--line:#303030;--muted:#a3a3a3;--white:#fafafa;--green:#80d6a2}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#3b0a0e 0,transparent 42%),var(--bg);color:var(--white);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -28,12 +28,12 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 </style></head>
 <body><main>
 <header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V42</div></header>
-<section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Learn.</h1><p>Find promising buyer interests, turn them into original artwork concepts, prepare complete listings and learn from your own results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
+<section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Optimize. Grow.</h1><p>Find promising buyer interests, create product-fit artwork, optimize listings and grow through your own recorded results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
 <nav class="tabs" aria-label="Workflow">
 <button class="tab" data-tab="discover" aria-selected="true">01 DISCOVER<small>Find opportunities</small></button>
 <button class="tab" data-tab="create" aria-selected="false">02 CREATE<small>Build listing packs</small></button>
-<button class="tab" data-tab="learn" aria-selected="false">03 LEARN<small>Track results</small></button>
-<button class="tab" data-tab="intelligence" aria-selected="false">04 INTELLIGENCE<small>Decide what next</small></button>
+<button class="tab" data-tab="learn" aria-selected="false">03 GROW<small>Track real results</small></button>
+<button class="tab" data-tab="intelligence" aria-selected="false">04 OPTIMIZE<small>Improve listing decisions</small></button>
 </nav>
 <section id="discover" class="view active">
 <div class="panel" id="nextAction"><div class="eyebrow">YOUR NEXT BEST ACTION</div><h2>Start today's production batch</h2><p class="muted">CICAN will guide you through the next decision, one step at a time.</p><button class="btn red" id="nextActionButton">GENERATE 30 IDEAS</button></div>
@@ -72,7 +72,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div class="panel"><h2>Daily production checklist</h2><div id="progressText" class="muted">Generate a batch to begin.</div><div class="kpi" style="margin-top:12px"><div><b id="preparedCount">0</b><span>Prepared</span></div><div><b id="savedCount">0</b><span>Saved packs</span></div><div><b id="remainingCount">30</b><span>Remaining</span></div></div></div>
 </section>
 <section id="learn" class="view">
-<div class="panel"><div class="eyebrow">PERFORMANCE LEARNING LOOP</div><h2>What actually gets attention?</h2><p class="muted">Record your own listing results after publishing. This turns your real shop data into tomorrow's better decisions. No Redbubble account connection is used.</p>
+<div class="panel"><div class="eyebrow">GROW · PERFORMANCE TRACKING</div><h2>What actually gets attention?</h2><p class="muted">Record your own listing results after publishing. This turns your real shop data into tomorrow's better decisions. No Redbubble account connection is used.</p>
 <form id="performanceForm"><div class="formgrid">
 <div><label for="perfName">Design name</label><input id="perfName" required placeholder="e.g. Happy Fox"></div><div><label for="perfDesignId">Link to a CICAN design (recommended)</label><select id="perfDesignId"><option value="">Not linked / enter name only</option></select></div><div><label for="perfProduct">Product type (optional)</label><select id="perfProduct"><option value="">Not specified</option><option>Sticker</option><option>T-shirt</option><option>Phone case</option><option>Mug</option><option>Art print</option><option>Greeting card</option><option>Tote bag</option><option>Journal</option><option>Magnet</option><option>Postcard</option><option>Coaster</option></select></div>
 <div><label for="perfDate">Observation date</label><input id="perfDate" type="date" required></div>
@@ -85,7 +85,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div class="panel"><h2>Recent performance windows</h2><p class="muted">Compares manually entered observations dated within each period. These are your records, not marketplace-wide benchmarks.</p><div class="periods"><div class="period"><b id="period7">0</b><span>Views · last 7 days</span><p class="tiny" id="sales7">0 sales</p></div><div class="period"><b id="period14">0</b><span>Views · last 14 days</span><p class="tiny" id="sales14">0 sales</p></div><div class="period"><b id="period30">0</b><span>Views · last 30 days</span><p class="tiny" id="sales30">0 sales</p></div></div></div>\n<div class="panel"><h2>Backup & restore</h2><p class="muted">Your work is stored in this browser on this device. Export regularly so you can keep a backup.</p><div class="row"><button class="btn" id="exportBackup">DOWNLOAD BACKUP</button><label class="btn" for="importFile">IMPORT BACKUP</label><input id="importFile" type="file" accept="application/json" style="display:none"></div></div>
 </section>
 <section id="intelligence" class="view">
-<div class="panel"><div class="eyebrow">CICAN DESIGN INTELLIGENCE</div><h2>Make the next decision smarter</h2><p class="muted">CICAN analyses your saved research, listing packs and manually recorded shop results. It separates evidence from creative hypotheses and explains why it recommends each next step.</p><div class="note"><b>Honest data rule:</b> This engine uses only information in your workspace. It does not have live Redbubble sales data, external search-volume data or access to your seller account. Recommendations become more reliable as you record real observations.</div></div>
+<div class="panel"><div class="eyebrow">OPTIMIZE · LISTING & OPPORTUNITY INTELLIGENCE</div><h2>Make the next decision smarter</h2><p class="muted">CICAN analyses your saved research, listing packs and manually recorded shop results. It separates evidence from creative hypotheses and explains why it recommends each next step.</p><div class="note"><b>Honest data rule:</b> This engine uses only information in your workspace. It does not have live Redbubble sales data, external search-volume data or access to your seller account. Recommendations become more reliable as you record real observations.</div></div>
 <div class="kpi" id="intelKpis"><div><b id="intelEvidence">0</b><span>Evidence-backed designs</span></div><div><b id="intelPacks">0</b><span>Saved listing packs</span></div><div><b id="intelSales">0</b><span>Recorded sales</span></div></div>
 <div class="panel"><div class="spread"><div><h2>What should we do next?</h2><p class="muted">The engine ranks the designs already in your current batch. It does not claim these are market-wide winners.</p></div><button class="btn" id="refreshIntel" type="button">RECALCULATE</button></div><div id="intelDecision"></div></div>
 <div class="panel"><h2>Opportunity ranking</h2><p class="muted">Priority combines your recorded research score, product readiness and any linked performance observations. Missing evidence is shown as unknown, not treated as zero demand.</p><div id="intelRanking"></div></div>
@@ -347,7 +347,7 @@ function refreshNextAction(){
  if(total){title="Verify the strongest opportunity";detail="Open a design, inspect the live marketplace search, then save the source URL and what you actually observed. Unverified ideas are never treated as proven demand.";label="OPEN FIRST UNVERIFIED IDEA";action=()=>{const next=ideas.find(x=>!x.research||!x.research.source||!x.research.note)||ideas[0];openIdea(next.id);};}
  if(total&&checked===total&&packs<total){title="Turn verified ideas into listing packs";detail="Your research notes are recorded. Open a design, review its product prompts and save the listing pack.";label="OPEN A VERIFIED DESIGN";action=()=>{const next=ideas.find(x=>x.research&&!saved.some(y=>y.id===x.id))||ideas[0];openIdea(next.id);};}
  if(total&&packs>=total&&done<total){title="Finish artwork and product quality checks";detail="Prepare every recommended product version, export the complete ZIP and complete all ten quality checks before marking a design prepared.";label="CONTINUE PRODUCTION";action=()=>{const next=ideas.find(x=>!prepared.has(x.id))||ideas[0];openIdea(next.id);};}
- if(total&&done===total){title="Review performance and plan the next batch";detail="All 30 concepts are marked prepared. Record published listing results in Learn so future decisions can use your real shop data.";label="OPEN PERFORMANCE LEARNING";action=()=>switchTab("learn");}
+ if(total&&done===total){title="Review performance and plan the next batch";detail="All 30 concepts are marked prepared. Record published listing results in Grow so future decisions can use your real shop data.";label="OPEN PERFORMANCE LEARNING";action=()=>switchTab("learn");}
  host.innerHTML='<div class="eyebrow">YOUR NEXT BEST ACTION</div><h2>'+esc(title)+'</h2><p class="muted">'+esc(detail)+'</p><div class="row"><button class="btn red" id="nextActionButton">'+label+'</button><span class="tiny">'+checked+'/'+total+' evidence checks · '+packs+' packs · '+done+' prepared</span></div>';
  $("nextActionButton").addEventListener("click",action);
 }
