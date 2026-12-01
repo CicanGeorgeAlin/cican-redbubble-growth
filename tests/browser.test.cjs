@@ -551,3 +551,22 @@ test('form controls have an associated label or explicit accessible name', async
   assert.deepEqual(unlabeled, [], 'all form controls should have an accessible name');
   await page.close();
 });
+
+
+test('responsive layout avoids horizontal overflow at narrow, tablet and desktop widths', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  for (const width of [320, 360, 390, 520, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const tab of ['discover', 'create', 'intelligence', 'learn']) {
+      await page.locator('[data-tab="' + tab + '"]').click();
+      const metrics = await page.evaluate(() => ({
+        viewport: document.documentElement.clientWidth,
+        page: document.documentElement.scrollWidth
+      }));
+      assert.ok(metrics.page <= metrics.viewport + 1,
+        'horizontal overflow at ' + width + 'px in ' + tab + ': ' + JSON.stringify(metrics));
+    }
+  }
+  await page.close();
+});
