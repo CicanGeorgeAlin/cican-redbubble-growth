@@ -341,3 +341,11 @@ The active release target is the free GitHub Pages website only. The Next.js/Sup
 - Optimized values are saved as separate fields on the existing saved-pack record. Original listing fields and all existing localStorage keys remain intact.
 - The checks are deliberately described as editorial heuristics. They do not claim current Redbubble metadata limits, live keyword demand, trademark clearance or ranking outcomes.
 - The Optimize workspace works from saved packs on this device. Save a pack in Create before using it.
+
+
+## 1 December 2026 — Grow product performance breakdown
+
+- Added a product-level summary to Grow using manually entered performance records.
+- The table groups views, sales and earnings by product and calculates sales/views and earnings/sale only when the denominator is non-zero.
+- Records without a product selection are grouped as Not specified; no data is inferred or imported from Redbubble.
+- Existing performance records and backup format are unchanged.
