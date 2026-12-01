@@ -444,3 +444,18 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - Found and corrected a navigation-order inconsistency: the hero stated Discover → Create → Optimize → Grow, while the visible tabs placed Grow before Optimize. The tab sequence is now 01 Discover, 02 Create, 03 Optimize, 04 Grow. Legacy section IDs, event handlers and localStorage keys remain unchanged.
 - Added a regression assertion for the corrected tab order.
 - Next: run CI and Pages deployment for the navigation correction; then complete remaining website acceptance work, including Android Chrome real-device review (not simulated), accessibility/performance review, and a final backup/restore acceptance pass. Do not claim physical-device acceptance from headless tests.
+
+
+### Full repository audit and expanded verification — 1 December 2026
+
+- Audited the active V42 GitHub Pages app and the repository's parked Next.js/Supabase scaffold and optional image Worker.
+- Found that the root test script omitted existing `.cjs` suites for workspace backup, migration, PostgreSQL isolation and SaaS security. Updated `package.json` so `npm test` runs all `tests/*.test.cjs` and `tests/*.test.mjs`.
+- Expanded root CI run [46619008526](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46619008526) passed **54 tests, 0 failed** on `f0acd97`.
+- The expanded run verifies the PostgreSQL two-user isolation test, artwork validation, backup compatibility and migration, private storage safeguards, all active browser flows and ZIP/PNG integrity.
+- Fixed the experimental workspace page to render private artwork previews with a short-lived signed URL and descriptive alt text. The previously failing preview test now passes.
+- The separate Next.js foundation passed type-check, lint and build without cloud credentials; its Playwright transfer/auth browser checks are a separate pipeline.
+- GitHub Pages deployment [46619006010](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46619006010) succeeded for `f0acd97`.
+- Current static website: V42; 30 concepts; 12 product profiles; 3–5 tailored product types per concept. Browser-local data; no live Redbubble account connection, marketplace scraping or automated publishing.
+- Zero-cost boundary: do not deploy/configure `worker/worker.js` under the €0 requirement; it calls a paid image-generation API when configured. The `app/` Next.js/Supabase foundation is separate from the active GitHub Pages website and is not deployed there.
+- Remaining website acceptance work: physical Android Chrome review, keyboard/screen-reader/contrast review, and real-device complex-art memory/export profiling. Do not equate headless viewport tests with physical-device acceptance.
+- Next: finish the separate foundation browser checks; keep the active website stable while completing the remaining acceptance gates; then prepare the final release checklist.
