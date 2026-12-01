@@ -434,7 +434,7 @@ function updateListingCounts(){
 function checkOptimizedListing(){
  const title=$("optTitle").value.trim(),raw=$("optTags").value.split(",").map(x=>x.trim()).filter(Boolean),description=$("optDescription").value.trim();
  const normalized=raw.map(x=>x.toLocaleLowerCase()),duplicates=normalized.filter((x,i)=>normalized.indexOf(x)!==i);
- const unique=[...new Set(normalized)],titleWords=new Set(title.toLocaleLowerCase().split(/[^\\p{L}\\p{N}]+/u).filter(x=>x.length>2));
+ const unique=[...new Set(normalized)],titleWords=new Set(title.toLocaleLowerCase().split(/[^a-z0-9]+/g).filter(x=>x.length>2));
  const overlap=unique.filter(tag=>titleWords.has(tag));
  const issues=[];
  if(!title)issues.push("Add a clear title.");
@@ -444,8 +444,8 @@ function checkOptimizedListing(){
  if(raw.some(x=>x.length>40))issues.push("Review unusually long tag phrases; use concise, natural phrases.");
  if(!description)issues.push("Add a description of the actual artwork.");
  if(description.length>1000)issues.push("Consider shortening the description so the key information is easy to scan.");
- if(title&&overlap.length===0)issues.push("Check that at least one tag clearly matches the title's subject.");
- if(!issues.length)issues.push("No basic editorial issues detected. Confirm every phrase accurately describes the artwork and review it in Redbubble's uploader.");
+ if(title&&overlap.length===0)issues.push("Check that at least one tag clearly matches the listing subject.");
+ if(!issues.length)issues.push("No basic editorial issues detected. Confirm every phrase accurately describes the artwork and review it in the Redbubble uploader.");
  const pass=!issues.some(x=>/Add |Remove |very long|unusually long|shortening|at least one tag/.test(x));
  $("listingCheckResults").innerHTML='<b>'+ (pass?"Review looks consistent":"Items to review")+'</b><ul>'+issues.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul><p class="tiny">Checks are local editorial heuristics. They do not measure search volume, verify trademarks or establish Redbubble's current metadata limits.</p>';
  return {title,tags:raw,description};
