@@ -400,3 +400,11 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - CI run [46620414360](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620414360) passed **56 tests, 0 failed** on commit `39dda5a`.
 - GitHub Pages deployment [46620412179](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620412179) succeeded on the same commit.
 - This is a targeted keyboard and form-label improvement, not a full WCAG certification. Contrast sampling with assistive technology and physical Android Chrome acceptance remain outstanding.
+
+
+### Follow-up form-label audit — 1 December 2026
+
+- Added an automated browser audit that opens a design and checks every input, select and textarea for an associated visible label or explicit accessible name.
+- The full form-control audit passed, including dynamically generated product-specific artwork upload controls.
+- Latest CI [46620717899](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620717899): **57 tests passed, 0 failed**.
+- Latest GitHub Pages deployment [46620714419](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620714419): succeeded for commit `1e55a3a`.
