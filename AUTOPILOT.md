@@ -489,3 +489,12 @@ Phase 2 first exit checkpoint: the new app boots locally without cloud credentia
 - CI [46621001644](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621001644): **58/58 passed**.
 - Pages deployment [46620998931](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46620998931): success.
 - Physical Pixel 6 / Android Chrome validation remains outstanding.
+
+
+### Pixel 6-sized touch emulation — 1 December 2026
+
+- Added mobile Chromium emulation at 412 × 915 CSS px, DPR 2.625, with touch input.
+- Verified touch stage switching, generation of the full 30-idea batch and no horizontal overflow.
+- CI [46621456580](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621456580): **59/59 passed**.
+- Pages deployment [46621454204](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621454204): success.
+- This remains a browser emulation; physical Android Chrome testing and high-resolution export/memory profiling on the handset are still required.
