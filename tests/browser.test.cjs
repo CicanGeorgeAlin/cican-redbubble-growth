@@ -393,3 +393,24 @@ test('Grow aggregates manually entered results by product with safe conversion c
   assert.match(await page.locator('#growProductNote').textContent(), /2 manually entered records across 2 product groups/);
   await page.close();
 });
+
+
+test('application boots without uncaught browser errors and exposes its production canvas helpers', async () => {
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.stack || error.message));
+  await page.goto(origin);
+  await page.waitForTimeout(100);
+  const helpers = await page.evaluate(() => ({
+    makeIdeas: typeof window.makeIdeas,
+    renderProductCanvas: typeof window.renderProductCanvas,
+    imageToProductPng: typeof window.imageToProductPng,
+    generateButton: !!document.querySelector('#generate')
+  }));
+  assert.deepEqual(errors, [], 'uncaught browser errors: ' + errors.join('\n'));
+  assert.equal(helpers.generateButton, true);
+  assert.equal(helpers.makeIdeas, 'function');
+  assert.equal(helpers.renderProductCanvas, 'function');
+  assert.equal(helpers.imageToProductPng, 'function');
+  await page.close();
+});
