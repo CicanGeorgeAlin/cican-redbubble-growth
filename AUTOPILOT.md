@@ -19,13 +19,18 @@ This is the active user-approved strategy and supersedes the older general-niche
 - High-volume low-effort/repetitive uploads and inaccurate metadata can hurt account classification. Thirty daily briefs must be distinct and quality-reviewed; do not treat 30 as a quota to fill.
 - €0 constraint remains locked. GitHub Pages and browser-local storage remain the production architecture. No paid APIs, paid hosting, subscriptions, external databases or paid image-generation service.
 
-## V43 implementation state
+## V44 implementation state
 
 - [x] Reframed the website hero and workflow labels around the celebrity/event strategy.
 - [x] Added the Celebrity Event Radar form and local candidate shortlist.
 - [x] Added manual Redbubble result count, interest signal, event certainty/date and evidence capture.
 - [x] Added explainable competition/event/timing priority score and result-count bands.
 - [x] Added rights-status capture and visible hold state when no permission route is recorded.
+- [x] Added official event source URL and factual event evidence as required candidate fields.
+- [x] Added a 30-brief candidate-specific generator gated on a user-attested written commercial licence for name, likeness and event terms.
+- [x] Added five creative lanes, unique prompts and product-fit recommendations for each 30-brief batch.
+- [x] Added per-candidate batch archive so switching celebrities does not discard unsaved briefs.
+- [x] Added six event-timed social campaign drafts with manual copy actions; no automatic posting.
 - [x] Added rights-evidence reference requirement for partner/licensed/approved statuses and HTTPS Redbubble URL validation.
 - [x] Added listing checks for the current 15-tag / 50-character guidance.
 - [x] Added official Redbubble upload, tag-spam and search-visibility policy links to the website and README.
@@ -33,9 +38,10 @@ This is the active user-approved strategy and supersedes the older general-niche
 - [x] Included radar candidates in browser backup/export and restore.
 - [ ] Run the full browser regression suite and fix any issues.
 - [ ] Extend the radar test suite to cover backup/restore and malformed candidate data.
-- [ ] Build candidate-specific 30-design brief generation, with rights-gated production and duplicate detection.
-- [ ] Build Redbubble listing research and metadata checks around the selected candidate, without scraping or invented ranking data.
-- [ ] Build event timeline / campaign calendar and X/social post preparation tied to verified event dates.
+- [ ] Verify the candidate-specific 30-design generator, rights gate, archive switching and backup/restore in the full browser suite.
+- [x] Build Redbubble search phrase expansion and metadata checks around the selected candidate, without scraping or invented ranking data.
+- [x] Build event timeline / campaign calendar and X/social post preparation tied to verified event dates.
+- [ ] Add duplicate-title / duplicate-prompt warnings across different candidate batches.
 - [ ] Audit every design prompt against the exact rights route and Redbubble content rules.
 - [ ] Re-run mobile, accessibility, backup/restore, ZIP and deployment tests.
 
