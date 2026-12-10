@@ -10,6 +10,24 @@ let server;
 let origin;
 let browser;
 
+
+async function seedLicensedOpportunity(page, celebrity = 'Test Celebrity') {
+  await page.locator('[data-tab="discover"]').click();
+  await page.locator('#radarCelebrity').fill(celebrity);
+  await page.locator('#radarEvent').fill('Confirmed upcoming public event');
+  await page.locator('#radarDate').fill(new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10));
+  await page.locator('#radarEventSource').fill('https://example.com/official-event');
+  await page.locator('#radarEventEvidence').fill('Official announcement confirms the event date and public appearance.');
+  await page.locator('#radarCertainty').selectOption('confirmed');
+  await page.locator('#radarCount').fill('74');
+  await page.locator('#radarSignal').selectOption('top-selling');
+  await page.locator('#radarRights').selectOption('licensed');
+  await page.locator('#radarRightsEvidence').fill('Test licence reference: name, likeness and event terms authorised for merchandise.');
+  await page.locator('#radarSource').fill('https://www.redbubble.com/shop/?query=' + encodeURIComponent(celebrity));
+  await page.locator('#radarEvidence').fill('Manual Redbubble check: 74 results and visible related listings.');
+  await page.locator('#saveRadarCandidate').click();
+}
+
 test.before(async () => {
   server = http.createServer((req, res) => {
     res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
@@ -49,7 +67,8 @@ test('application boots without uncaught browser errors and exposes its producti
 test('browser workflow generates ideas, switches tabs and persists workspace data', async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   assert.match(await page.locator('#count').textContent(), /30/);
 
@@ -87,6 +106,8 @@ test('browser backup export and import restores the saved workspace', async () =
   await page.locator('[data-tab="discover"]').click();
   await page.locator('#radarCelebrity').fill('Backup Actor');
   await page.locator('#radarEvent').fill('Upcoming anniversary');
+  await page.locator('#radarEventSource').fill('https://example.com/official-anniversary');
+  await page.locator('#radarEventEvidence').fill('Official source confirms the anniversary event.');
   await page.locator('#radarDate').fill(new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10));
   await page.locator('#radarCount').fill('120');
   await page.locator('#radarSource').fill('https://www.redbubble.com/shop/?query=Backup%20Actor');
@@ -615,6 +636,8 @@ test('celebrity event radar records Redbubble competition, evidence, rights stat
   const eventDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
   await page.locator('#radarCelebrity').fill('Example Actor');
   await page.locator('#radarEvent').fill('Confirmed upcoming film release');
+  await page.locator('#radarEventSource').fill('https://example.com/official-film-announcement');
+  await page.locator('#radarEventEvidence').fill('Official source confirms the release date.');
   await page.locator('#radarDate').fill(eventDate);
   await page.locator('#radarCertainty').selectOption('confirmed');
   await page.locator('#radarCount').fill('74');
