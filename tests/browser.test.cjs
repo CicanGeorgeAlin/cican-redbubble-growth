@@ -103,6 +103,18 @@ test('a documented written licence unlocks exactly 30 distinct event-specific de
   assert.equal(await page.locator('#campaignTimeline .radar-card').count(), 6, 'campaign calendar should include six event-timed posts');
   assert.match(await page.locator('#socialCaption').textContent(), /Licensed Actor/);
   assert.match(await page.locator('#artPrompt').textContent(), /RIGHTS SCOPE/);
+  await page.locator('[data-tab="discover"]').click();
+  await page.locator('#newRadarCandidate').click();
+  await seedLicensedOpportunity(page, 'Licensed Actor');
+  const duplicateCard = page.locator('#radarCandidates .radar-card').filter({ hasText: 'Licensed Actor' }).last();
+  const duplicateDialog = page.waitForEvent('dialog');
+  const duplicateClick = duplicateCard.locator('[data-radar-build]').click();
+  const duplicateAlert = await duplicateDialog;
+  assert.match(duplicateAlert.message(), /already has a 30-brief batch/);
+  await duplicateAlert.accept();
+  await duplicateClick;
+  assert.equal(Object.keys(JSON.parse(await page.evaluate(() => localStorage.getItem('cican43_batches') || '{}'))).length, 1);
+  assert.equal(await page.locator('#ideas .idea').count(), 0, 'duplicate candidate must not create another batch');
   await page.close();
 });
 
