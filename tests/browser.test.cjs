@@ -175,9 +175,10 @@ test('browser backup export and import restores the saved workspace', async () =
     buffer: Buffer.from(backup)
   });
   await page.waitForFunction(() =>
-    JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30 &&
+    JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 0 &&
     JSON.parse(localStorage.getItem('cican29_saved') || '[]').length === 1 &&
-    JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1
+    JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1 &&
+    Object.keys(JSON.parse(localStorage.getItem('cican43_batches') || '{}')).length === 1
   );
   const workspaceAfter = await page.evaluate(() => ({
     ideas: localStorage.getItem('cican29_ideas'),
