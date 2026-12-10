@@ -14,7 +14,7 @@ This is the active user-approved strategy and supersedes the older general-niche
 - If the rights route is not documented, keep the candidate in research-only status. Do not create or publish protected celebrity merchandise.
 - Redbubble is the marketplace signal source. Do not scrape, automate account activity, claim private competitor sales or invent results. The website records manual public observations and creator-entered performance.
 - Promote around confirmed event milestones using original social copy. Respect platform rules and licence limits; some Fan Art Program permissions apply only to Redbubble.
-- Redbubble's current hard limit is 30 uploads per day per artist account, across all accounts. Never automate uploads or account management: Redbubble prohibits bots, scrapers and scripts. The artist must upload manually.
+- Redbubble's current hard limit is 30 uploads per day total across all of the artist's Redbubble accounts. Never automate uploads or account management: Redbubble prohibits bots, scrapers and scripts. The artist must upload manually.
 - Redbubble's current tagging guidance allows up to 15 relevant tags per work, maximum 50 characters each. Avoid irrelevant, repeated, numbered or misleading tags and never use other artists' names.
 - High-volume low-effort/repetitive uploads and inaccurate metadata can hurt account classification. Thirty daily briefs must be distinct and quality-reviewed; do not treat 30 as a quota to fill.
 - €0 constraint remains locked. GitHub Pages and browser-local storage remain the production architecture. No paid APIs, paid hosting, subscriptions, external databases or paid image-generation service.
