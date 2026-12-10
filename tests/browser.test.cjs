@@ -84,6 +84,7 @@ test('browser backup export and import restores the saved workspace', async () =
     JSON.parse(localStorage.getItem('cican29_saved') || '[]').length === 1 &&
     JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1
   );
+  await page.locator('[data-tab="discover"]').click();
   await page.locator('#radarCelebrity').fill('Backup Actor');
   await page.locator('#radarEvent').fill('Upcoming anniversary');
   await page.locator('#radarDate').fill(new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10));
