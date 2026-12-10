@@ -23,7 +23,17 @@ The website is being redesigned around this strategy. It is not a general niche-
 - Displays competition bands: under 100, under 250, under 500, under 1,000 and 1,000+.
 - Saves the radar shortlist in browser localStorage and includes it in workspace backup/restore.
 - Does not scrape Redbubble, claim live sales/search volume, automate uploads or grant rights.
+- Validates that research links are HTTPS Redbubble URLs; requires a rights-evidence reference for partner/licensed/approved candidate statuses.
+- Listing checks flag more than 15 tags and tags longer than 50 characters.
 - The existing Create, Optimize and Results workflows are retained while the next milestone builds the candidate-specific 30-design production engine.
+
+### Current Redbubble operating limits (checked 10 December 2026)
+
+- Maximum upload allowance: **30 works per day per artist account**, across all accounts. Treat this as a ceiling, not a target to fill with repetitive work.
+- Redbubble prohibits uploads or account management through bots, scrapers, scripts or other automated means. CICAN prepares drafts and checklists only; the artist performs the upload manually.
+- Current tagging guidance: up to **15 relevant tags per work**, with a maximum of **50 characters per tag**. Avoid irrelevant, repeated, numbered or misleading tags and never use other artists' names as tags.
+- Redbubble says search inclusion is not guaranteed. A low result count does not guarantee visibility, ranking or sales.
+- Redbubble's account-tier guidance identifies high volumes of low-effort or repetitive designs and inaccurate tags as negative quality signals. The 30-design daily target therefore means 30 genuinely distinct, quality-reviewed briefs—not minor variations.
 
 ## Redbubble compliance references
 
@@ -31,6 +41,10 @@ The website is being redesigned around this strategy. It is not a general niche-
 - [Fan Art Program](https://help.redbubble.com/hc/en-us/articles/360000938143-Fan-Art-Program)
 - [IP / Publicity Rights Policy](https://help.redbubble.com/hc/en-us/articles/201579195-Redbubble-IP-Publicity-Rights-Policy)
 - [Can I use someone else's name, image or likeness?](https://help.redbubble.com/hc/en-us/articles/360052264831-Can-I-use-someone-else-s-name-image-or-likeness-in-my-own-artwork)
+- [Community and Content Guidelines — daily upload limit and no bots/scripts](https://help.redbubble.com/hc/en-us/articles/202270929-Community-and-Content-Guidelines)
+- [Tagging guide — up to 15 tags, 50 characters each](https://help.redbubble.com/hc/en-us/articles/360047166432-How-do-I-tag-my-designs)
+- [What is tag spamming?](https://help.redbubble.com/hc/en-us/articles/4402729282068-What-is-Tag-Spamming)
+- [Why search visibility is not guaranteed](https://help.redbubble.com/hc/en-us/articles/15802770096020-Why-isn-t-my-work-showing-up-in-Redbubble-s-search-results)
 
 **Discover. Create. Optimize. Grow.**  
 A mobile-first, browser-only Redbubble research, artwork preparation, listing optimisation and creator growth workspace.
