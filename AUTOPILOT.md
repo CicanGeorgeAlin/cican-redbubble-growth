@@ -14,6 +14,9 @@ This is the active user-approved strategy and supersedes the older general-niche
 - If the rights route is not documented, keep the candidate in research-only status. Do not create or publish protected celebrity merchandise.
 - Redbubble is the marketplace signal source. Do not scrape, automate account activity, claim private competitor sales or invent results. The website records manual public observations and creator-entered performance.
 - Promote around confirmed event milestones using original social copy. Respect platform rules and licence limits; some Fan Art Program permissions apply only to Redbubble.
+- Redbubble's current hard limit is 30 uploads per day per artist account, across all accounts. Never automate uploads or account management: Redbubble prohibits bots, scrapers and scripts. The artist must upload manually.
+- Redbubble's current tagging guidance allows up to 15 relevant tags per work, maximum 50 characters each. Avoid irrelevant, repeated, numbered or misleading tags and never use other artists' names.
+- High-volume low-effort/repetitive uploads and inaccurate metadata can hurt account classification. Thirty daily briefs must be distinct and quality-reviewed; do not treat 30 as a quota to fill.
 - €0 constraint remains locked. GitHub Pages and browser-local storage remain the production architecture. No paid APIs, paid hosting, subscriptions, external databases or paid image-generation service.
 
 ## V43 implementation state
@@ -23,6 +26,9 @@ This is the active user-approved strategy and supersedes the older general-niche
 - [x] Added manual Redbubble result count, interest signal, event certainty/date and evidence capture.
 - [x] Added explainable competition/event/timing priority score and result-count bands.
 - [x] Added rights-status capture and visible hold state when no permission route is recorded.
+- [x] Added rights-evidence reference requirement for partner/licensed/approved statuses and HTTPS Redbubble URL validation.
+- [x] Added listing checks for the current 15-tag / 50-character guidance.
+- [x] Added official Redbubble upload, tag-spam and search-visibility policy links to the website and README.
 - [x] Removed Google Trends as a research-source shortcut; Redbubble is the primary marketplace.
 - [x] Included radar candidates in browser backup/export and restore.
 - [ ] Run the full browser regression suite and fix any issues.
