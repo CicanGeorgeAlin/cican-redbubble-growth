@@ -99,6 +99,10 @@ test('a documented written licence unlocks exactly 30 distinct event-specific de
   assert.ok(batch.every(x => x.eventName === 'Confirmed upcoming public event'));
   assert.ok(batch.every(x => x.recommendation && x.recommendation.primary));
   assert.equal(new Set(batch.map(x => x.lane)).size, 5);
+  await page.locator('#ideas [data-open]').first().click();
+  assert.equal(await page.locator('#campaignTimeline .radar-card').count(), 6, 'campaign calendar should include six event-timed posts');
+  assert.match(await page.locator('#socialCaption').textContent(), /Licensed Actor/);
+  assert.match(await page.locator('#artPrompt').textContent(), /RIGHTS SCOPE/);
   await page.close();
 });
 
