@@ -48,6 +48,13 @@ This is the active user-approved strategy and supersedes the older general-niche
 - [ ] Add a manual upload counter so the artist can track the 30-work daily cap across candidate batches.
 - [x] Block a second 30-brief batch for the same celebrity + event under a duplicate candidate ID; include the event name in generated listing titles.
 
+## Initial example screen — Joseph Zada (10 December 2026)
+
+- Live Redbubble search: [Joseph Zada results](https://www.redbubble.com/shop/joseph%2Bzada) currently displays **661 items** and sorts by “Most Relevant”. This is above the preferred 500-result ceiling, so exclude it from the first production batch. The page shows marketplace supply/visibility, not verified sales.
+- The obvious event trigger, *The Hunger Games: Sunrise on the Reaping*, had its official release date on **20 November 2026**; that launch has passed as of this review. A new future event would need independent confirmation before reconsidering the candidate.
+- The current [Redbubble Fan Art partner list](https://help.redbubble.com/hc/en-us/articles/360001021543-Current-Brand-Partnerships) does not list The Hunger Games/Lionsgate. No written commercial licence for Joseph Zada's name/likeness has been recorded. Keep this candidate research-only.
+- Redbubble's [IP/Publicity Rights Policy](https://help.redbubble.com/hc/en-us/articles/201579195-Redbubble-IP-Publicity-Rights-Policy) says publicity rights protect an individual's name, image and likeness and require consent for commercial use. Do not prepare or publish direct celebrity merchandise without the appropriate permission.
+
 ## Continuation operating agreement
 The user resumes work by typing **CONTINUE**. On each continuation:
 1. Read this file and inspect the live repository before making changes.
