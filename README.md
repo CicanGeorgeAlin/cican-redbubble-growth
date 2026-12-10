@@ -47,6 +47,7 @@ The website is being redesigned around this strategy. It is not a general niche-
 - [Community and Content Guidelines — daily upload limit and no bots/scripts](https://help.redbubble.com/hc/en-us/articles/202270929-Community-and-Content-Guidelines)
 - [Tagging guide — up to 15 tags, 50 characters each](https://help.redbubble.com/hc/en-us/articles/360047166432-How-do-I-tag-my-designs)
 - [What is tag spamming?](https://help.redbubble.com/hc/en-us/articles/4402729282068-What-is-Tag-Spamming)
+- [What are Account Tiers? — quality and repetitive-upload signals](https://help.redbubble.com/hc/en-us/articles/50959744156948-What-are-Account-Tiers)
 - [Why search visibility is not guaranteed](https://help.redbubble.com/hc/en-us/articles/15802770096020-Why-isn-t-my-work-showing-up-in-Redbubble-s-search-results)
 
 **Discover. Create. Optimize. Grow.**  
