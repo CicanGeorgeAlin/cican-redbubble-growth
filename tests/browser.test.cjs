@@ -106,7 +106,8 @@ test('browser backup export and import restores the saved workspace', async () =
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
 
   // Populate all workspace categories before exporting, not just generated ideas.
@@ -271,7 +272,8 @@ test('complete multi-product UI workflow exports every recommended PNG in one va
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   await page.locator('#ideas [data-open]').first().click();
   await page.waitForFunction(() => document.querySelectorAll('#variantUploads [data-vfile]').length >= 3);
@@ -447,7 +449,8 @@ test('Optimize loads a newly saved pack and preserves original listing fields af
   const page = await browser.newPage();
   page.on('dialog', dialog => dialog.accept());
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   await page.locator('#ideas [data-open]').first().click();
   await page.locator('#saveDesign').click();
@@ -510,7 +513,8 @@ test('backup import rejects malformed records without replacing the current work
   const page = await browser.newPage();
   page.on('dialog', dialog => dialog.accept());
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]').length === 30);
   const before = await page.evaluate(() => localStorage.getItem('cican29_ideas'));
   await page.locator('#importFile').setInputFiles({
@@ -569,7 +573,8 @@ test('workflow tabs expose tab semantics, keyboard navigation and visible focus'
 test('artwork upload controls have programmatic labels after a design is opened', async () => {
   const page = await browser.newPage();
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   await page.locator('#ideas [data-open]').first().click();
 
@@ -590,7 +595,8 @@ test('artwork upload controls have programmatic labels after a design is opened'
 test('form controls have an associated label or explicit accessible name', async () => {
   const page = await browser.newPage();
   await page.goto(origin);
-  await page.getByRole('button', { name: /GENERATE TODAY'S 30/i }).click();
+  await seedLicensedOpportunity(page);
+  await page.getByRole('button', { name: /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/i }).click();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   await page.locator('#ideas [data-open]').first().click();
 
