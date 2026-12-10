@@ -1,4 +1,36 @@
-# CICAN GROWTH — Redbubble Creator Studio
+# CICAN GROWTH — Celebrity Event Redbubble Engine
+
+**One strategy: find the next celebrity attention event early, validate the opportunity inside Redbubble, clear the rights, prepare 30 original design briefs per day, and measure real listing results.**
+
+The website is being redesigned around this strategy. It is not a general niche-idea generator or a broad Redbubble course.
+
+## Strategy rules
+
+1. **Find a celebrity + a specific event.** Prioritise confirmed upcoming releases, tours, awards, anniversaries, reunions, documentaries, career milestones and other credible attention triggers.
+2. **Research inside Redbubble first.** Search the celebrity name, event phrase and relevant combinations. Record the visible result count, date checked, relevant product types, trending/top-selling visibility and a written observation. Google Trends and generic niche discovery are not part of this strategy.
+3. **Competition thresholds:** investigate under 100 first; prioritise under 250; target under 500; treat 500–999 as secondary; normally reject 1,000 or more.
+4. **Predict demand carefully.** Score event certainty, timing, Redbubble competition and visible Redbubble interest. A score is a research priority—not measured search volume, a sales forecast or a ranking promise.
+5. **Rights gate before production and publishing.** A celebrity's name, photo, likeness, quotes, logos, music, film titles, fictional characters and other protected material are not automatically available for commercial use. Check Redbubble's current Fan Art partners and exact guidelines, obtain written permission where needed, and wait for any required per-work approval. If there is no permission, do not create or publish merchandise using that identity or protected property.
+6. **Daily production target: 30 original design briefs.** Build a batch only for a selected opportunity with a documented rights route. Avoid duplicate uploads and low-effort variations; every design must add distinct creative value and be reviewed against the applicable rules.
+7. **Promote around the verified event.** Prepare original social posts for X and other suitable channels, timed to confirmed announcements and milestones. Respect each rights holder's licence restrictions; Fan Art Program permission may be limited to Redbubble only.
+8. **Learn from real outcomes.** Record actual Redbubble views, favourites, sales and earnings. Do not invent marketplace-wide demand or competitor sales.
+
+## V43 — Celebrity Event Radar
+
+- Replaces the old broad opportunity framing with a Redbubble-first celebrity/event candidate pipeline.
+- Records celebrity, event, date, event certainty, manually observed Redbubble result count, Redbubble interest signal, evidence URL/note and rights status.
+- Calculates an explainable 0–100 research-priority score: competition 30%, Redbubble interest 30%, event certainty 25%, timing 15%.
+- Displays competition bands: under 100, under 250, under 500, under 1,000 and 1,000+.
+- Saves the radar shortlist in browser localStorage and includes it in workspace backup/restore.
+- Does not scrape Redbubble, claim live sales/search volume, automate uploads or grant rights.
+- The existing Create, Optimize and Results workflows are retained while the next milestone builds the candidate-specific 30-design production engine.
+
+## Redbubble compliance references
+
+- [Current Brand Partnerships](https://help.redbubble.com/hc/en-us/articles/360001021543-Current-Brand-Partnerships)
+- [Fan Art Program](https://help.redbubble.com/hc/en-us/articles/360000938143-Fan-Art-Program)
+- [IP / Publicity Rights Policy](https://help.redbubble.com/hc/en-us/articles/201579195-Redbubble-IP-Publicity-Rights-Policy)
+- [Can I use someone else's name, image or likeness?](https://help.redbubble.com/hc/en-us/articles/360052264831-Can-I-use-someone-else-s-name-image-or-likeness-in-my-own-artwork)
 
 **Discover. Create. Optimize. Grow.**  
 A mobile-first, browser-only Redbubble research, artwork preparation, listing optimisation and creator growth workspace.
