@@ -594,8 +594,8 @@ function buildKeywordAngles(subject,product,event){
  ];
  return rows.filter(x=>x[1].length>2);
 }
-function showKeywordAngles(target,subject,product){
- const rows=buildKeywordAngles(subject,product);
+function showKeywordAngles(target,subject,product,event){
+ const rows=buildKeywordAngles(subject,product,event);
  $(target).innerHTML=rows.map(x=>'<div class="keyword"><b>'+esc(x[0])+'</b>'+esc(x[1])+' <a class="tiny" target="_blank" rel="noopener" href="https://www.redbubble.com/shop/?query='+encodeURIComponent(x[1])+'">Check phrase ↗</a></div>').join("");
 }
 $("buildKeywords").addEventListener("click",()=>{const c=radarCandidates.find(x=>x.id===activeRadarId);if(!c){alert("Select a celebrity + event candidate in the Radar first.");return;}$("researchNiche").value=c.celebrity;showKeywordAngles("keywordResults",c.celebrity,$("researchProduct").value,c.event);});
