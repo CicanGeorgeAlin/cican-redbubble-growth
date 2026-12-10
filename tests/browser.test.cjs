@@ -646,6 +646,7 @@ test('Pixel 6-sized touch emulation can switch stages and generate the daily bat
   await page.locator('#tab-create').tap();
   assert.equal(await page.locator('#tab-create').getAttribute('aria-selected'), 'true');
   await page.locator('#tab-discover').tap();
+  await seedLicensedOpportunity(page, 'Pixel Test Celebrity');
   await page.locator('#generate').tap();
   await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
   const metrics = await page.evaluate(() => ({
@@ -689,10 +690,11 @@ test('celebrity event radar records Redbubble competition, evidence, rights stat
   assert.equal(await page.locator('#radarCountLabel').textContent(), '1 CANDIDATES');
   assert.equal(await page.locator('[data-radar-build]').isDisabled(), true, 'unlicensed celebrity candidate must not unlock a batch');
   const rightsDialog = page.waitForEvent('dialog');
-  await page.locator('#generate').click();
+  const blockedClick = page.locator('#generate').click();
   const blocked = await rightsDialog;
   assert.match(blocked.message(), /written commercial licence/);
   await blocked.accept();
+  await blockedClick;
   assert.equal(await page.locator('#ideas .idea').count(), 0, 'unlicensed candidate must not generate celebrity designs');
 
   await page.reload();
