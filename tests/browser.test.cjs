@@ -596,3 +596,36 @@ test('Pixel 6-sized touch emulation can switch stages and generate the daily bat
   assert.ok(metrics.page <= metrics.viewport + 1, 'touch layout should not overflow: ' + JSON.stringify(metrics));
   await page.close();
 });
+
+test('celebrity event radar records Redbubble competition, evidence, rights status and a transparent priority score', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  const eventDate = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10);
+  await page.locator('#radarCelebrity').fill('Example Actor');
+  await page.locator('#radarEvent').fill('Confirmed upcoming film release');
+  await page.locator('#radarDate').fill(eventDate);
+  await page.locator('#radarCertainty').selectOption('confirmed');
+  await page.locator('#radarCount').fill('74');
+  await page.locator('#radarSignal').selectOption('top-selling');
+  await page.locator('#radarRights').selectOption('unverified');
+  await page.locator('#radarSource').fill('https://www.redbubble.com/shop/?query=Example%20Actor');
+  await page.locator('#radarEvidence').fill('Manual Redbubble check: 74 results and visible related listings.');
+  await page.locator('#saveRadarCandidate').click();
+
+  const candidate = await page.evaluate(() => JSON.parse(localStorage.getItem('cican43_radar') || '[]')[0]);
+  assert.equal(candidate.celebrity, 'Example Actor');
+  assert.equal(candidate.redbubbleCount, 74);
+  assert.equal(candidate.signal, 'top-selling');
+  assert.equal(candidate.rights, 'unverified');
+  assert.equal(await page.locator('#radarCandidates .radar-card').count(), 1);
+  assert.match(await page.locator('#radarCandidates').textContent(), /RIGHTS HOLD/);
+  assert.match(await page.locator('#radarCandidates').textContent(), /UNDER 100/);
+  assert.match(await page.locator('#radarCandidates').textContent(), /100\/100/);
+  assert.equal(await page.locator('#radarCountLabel').textContent(), '1 CANDIDATES');
+
+  await page.reload();
+  assert.equal(await page.locator('#radarCandidates .radar-card').count(), 1, 'candidate should survive a reload');
+  assert.match(await page.locator('#radarCandidates').textContent(), /100\/100/);
+  await page.close();
+});
+
