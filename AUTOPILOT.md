@@ -46,7 +46,7 @@ This is the active user-approved strategy and supersedes the older general-niche
 - [x] Re-run mobile, accessibility, backup/restore, ZIP and deployment tests; 62/62 passed. Pixel 6-sized emulation: 412 × 915 CSS px, DPR 2.625, touch navigation and 30-brief generation.
 - [x] GitHub Pages deployment succeeded for `522f718`.
 - [ ] Add a manual upload counter so the artist can track the 30-work daily cap across candidate batches.
-- [ ] Add duplicate-title / duplicate-prompt warnings across different candidate batches.
+- [x] Block a second 30-brief batch for the same celebrity + event under a duplicate candidate ID; include the event name in generated listing titles.
 
 ## Continuation operating agreement
 The user resumes work by typing **CONTINUE**. On each continuation:
