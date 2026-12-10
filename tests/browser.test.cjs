@@ -82,6 +82,26 @@ test('browser workflow generates ideas, switches tabs and persists workspace dat
   await page.close();
 });
 
+
+test('a documented written licence unlocks exactly 30 distinct event-specific design briefs', async () => {
+  const page = await browser.newPage();
+  await page.goto(origin);
+  await seedLicensedOpportunity(page, 'Licensed Actor');
+  const build = page.locator('[data-radar-build]');
+  assert.equal(await build.isDisabled(), false);
+  await build.click();
+  await page.waitForFunction(() => document.querySelectorAll('#ideas .idea').length === 30);
+  const batch = await page.evaluate(() => JSON.parse(localStorage.getItem('cican29_ideas') || '[]'));
+  assert.equal(batch.length, 30);
+  assert.equal(new Set(batch.map(x => x.id)).size, 30);
+  assert.equal(new Set(batch.map(x => x.title)).size, 30);
+  assert.ok(batch.every(x => x.candidateName === 'Licensed Actor'));
+  assert.ok(batch.every(x => x.eventName === 'Confirmed upcoming public event'));
+  assert.ok(batch.every(x => x.recommendation && x.recommendation.primary));
+  assert.equal(new Set(batch.map(x => x.lane)).size, 5);
+  await page.close();
+});
+
 test('browser backup export and import restores the saved workspace', async () => {
   const context = await browser.newContext({ acceptDownloads: true });
   const page = await context.newPage();
@@ -657,6 +677,13 @@ test('celebrity event radar records Redbubble competition, evidence, rights stat
   assert.match(await page.locator('#radarCandidates').textContent(), /UNDER 100/);
   assert.match(await page.locator('#radarCandidates').textContent(), /100\/100/);
   assert.equal(await page.locator('#radarCountLabel').textContent(), '1 CANDIDATES');
+  assert.equal(await page.locator('[data-radar-build]').isDisabled(), true, 'unlicensed celebrity candidate must not unlock a batch');
+  const rightsDialog = page.waitForEvent('dialog');
+  await page.locator('#generate').click();
+  const blocked = await rightsDialog;
+  assert.match(blocked.message(), /written commercial licence/);
+  await blocked.accept();
+  assert.equal(await page.locator('#ideas .idea').count(), 0, 'unlicensed candidate must not generate celebrity designs');
 
   await page.reload();
   assert.equal(await page.locator('#radarCandidates .radar-card').count(), 1, 'candidate should survive a reload');
