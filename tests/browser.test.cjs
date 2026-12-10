@@ -183,10 +183,14 @@ test('browser backup export and import restores the saved workspace', async () =
     prepared: localStorage.getItem('cican29_prepared'),
     saved: localStorage.getItem('cican29_saved'),
     performance: localStorage.getItem('cican29_performance'),
-    radar: localStorage.getItem('cican43_radar')
+    radar: localStorage.getItem('cican43_radar'),
+    batches: localStorage.getItem('cican43_batches')
   }));
   assert.deepEqual(workspaceAfter, workspaceBefore, 'restore must preserve every workspace category exactly');
-  assert.equal(await page.locator('#ideas .idea').count(), 30);
+  assert.equal(await page.locator('#ideas .idea').count(), 0, 'active unlicensed candidate should not show another candidate’s batch');
+  const firstCandidate = page.locator('#radarCandidates .radar-card').filter({ hasText: 'Test Celebrity' });
+  await firstCandidate.locator('[data-radar-select]').click();
+  assert.equal(await page.locator('#ideas .idea').count(), 30, 'archived licensed batch should be restored when its candidate is selected');
   await context.close();
 });
 
