@@ -1,15 +1,48 @@
 # CICAN GROWTH — DEVELOPMENT AUTOPILOT
 
-## User operating agreement
+## STRATEGY RESET — CELEBRITY EVENT REDBUBBLE ONLY (10 DECEMBER 2026)
+
+This is the active user-approved strategy and supersedes the older general-niche opportunity workflow wherever they conflict.
+
+- The only acquisition strategy is to identify celebrities/public figures with a specific major event happening now or in the future, then research the related search opportunity **inside Redbubble first**.
+- Do not use generic niche discovery, unrelated evergreen subjects or Google Trends as the opportunity source.
+- Prioritise Redbubble result counts below 100, then below 250, then below 500. Treat 500–999 as secondary. Normally reject 1,000+.
+- The research record must include celebrity, specific event, event date, certainty, Redbubble search URL, manually observed result count, observed Redbubble interest signal, evidence note and rights status.
+- The engine's 0–100 priority score is a transparent research triage score: competition 30%, observed Redbubble interest 30%, event certainty 25%, timing 15%. It is not a forecast, search-volume metric or ranking guarantee.
+- Daily production target: **30 distinct original design briefs** for the selected opportunity. Do not create duplicates or mass-upload near-identical works to manipulate search. Each design must have real creative distinction and pass quality and rights review.
+- A celebrity name, likeness, photograph, quote, logo, song lyric, film title, fictional character or related protected property is not automatically usable commercially. Check Redbubble's current Fan Art Program partner list and exact guidelines. Written permission or applicable licence is required where relevant; Fan Art Program submissions may need per-work review and approval. A candidate's presence in the program does not mean every design is automatically approved.
+- If the rights route is not documented, keep the candidate in research-only status. Do not create or publish protected celebrity merchandise.
+- Redbubble is the marketplace signal source. Do not scrape, automate account activity, claim private competitor sales or invent results. The website records manual public observations and creator-entered performance.
+- Promote around confirmed event milestones using original social copy. Respect platform rules and licence limits; some Fan Art Program permissions apply only to Redbubble.
+- €0 constraint remains locked. GitHub Pages and browser-local storage remain the production architecture. No paid APIs, paid hosting, subscriptions, external databases or paid image-generation service.
+
+## V43 implementation state
+
+- [x] Reframed the website hero and workflow labels around the celebrity/event strategy.
+- [x] Added the Celebrity Event Radar form and local candidate shortlist.
+- [x] Added manual Redbubble result count, interest signal, event certainty/date and evidence capture.
+- [x] Added explainable competition/event/timing priority score and result-count bands.
+- [x] Added rights-status capture and visible hold state when no permission route is recorded.
+- [x] Removed Google Trends as a research-source shortcut; Redbubble is the primary marketplace.
+- [x] Included radar candidates in browser backup/export and restore.
+- [ ] Run the full browser regression suite and fix any issues.
+- [ ] Extend the radar test suite to cover backup/restore and malformed candidate data.
+- [ ] Build candidate-specific 30-design brief generation, with rights-gated production and duplicate detection.
+- [ ] Build Redbubble listing research and metadata checks around the selected candidate, without scraping or invented ranking data.
+- [ ] Build event timeline / campaign calendar and X/social post preparation tied to verified event dates.
+- [ ] Audit every design prompt against the exact rights route and Redbubble content rules.
+- [ ] Re-run mobile, accessibility, backup/restore, ZIP and deployment tests.
+
+## Continuation operating agreement
 The user resumes work by typing **CONTINUE**. On each continuation:
 1. Read this file and inspect the live repository before making changes.
-2. Resume the first incomplete milestone in the roadmap.
+2. Resume the first incomplete milestone above.
 3. Make the smallest safe, useful implementation change.
 4. Test the changed behaviour and relevant regression paths.
-5. Commit verified work to GitHub with a clear versioned message.
+5. Commit verified work to GitHub with a clear message.
 6. Update this file and README with the new state.
-7. Report the exact commit, tests, limitations and next milestone.
-Do not claim work is complete unless it has been implemented and verified. Ask the user only for decisions, credentials, approvals or account access that cannot be safely supplied by the assistant.
+7. Report exact commit, tests, limitations and next milestone.
+Do not claim work is complete unless implemented and verified. Ask only for decisions, credentials, approvals or account access that cannot safely be supplied by the assistant.
 
 
 ## USER DECISION — ZERO-COST WEBSITE FIRST (30 NOVEMBER 2026)
