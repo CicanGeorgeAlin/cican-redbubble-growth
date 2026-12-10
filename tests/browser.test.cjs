@@ -106,9 +106,9 @@ test('a documented written licence unlocks exactly 30 distinct event-specific de
   await page.locator('[data-tab="discover"]').click();
   await page.locator('#newRadarCandidate').click();
   await seedLicensedOpportunity(page, 'Licensed Actor');
-  const duplicateCard = page.locator('#radarCandidates .radar-card').filter({ hasText: 'Licensed Actor' }).last();
+  const duplicateId = await page.evaluate(() => localStorage.getItem('cican43_active_radar'));
   const duplicateDialog = page.waitForEvent('dialog');
-  const duplicateClick = duplicateCard.locator('[data-radar-build]').click();
+  const duplicateClick = page.locator('[data-radar-build="' + duplicateId + '"]').click();
   const duplicateAlert = await duplicateDialog;
   assert.match(duplicateAlert.message(), /already has a 30-brief batch/);
   await duplicateAlert.accept();
