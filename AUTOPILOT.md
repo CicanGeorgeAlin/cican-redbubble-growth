@@ -14,7 +14,7 @@ This is the active user-approved strategy and supersedes the older general-niche
 - If the rights route is not documented, keep the candidate in research-only status. Do not create or publish protected celebrity merchandise.
 - Redbubble is the marketplace signal source. Do not scrape, automate account activity, claim private competitor sales or invent results. The website records manual public observations and creator-entered performance.
 - Promote around confirmed event milestones using original social copy. Respect platform rules and licence limits; some Fan Art Program permissions apply only to Redbubble.
-- Redbubble's current hard limit is 30 uploads per day total across all of the artist's Redbubble accounts. Never automate uploads or account management: Redbubble prohibits bots, scrapers and scripts. The artist must upload manually.
+- Redbubble's current hard limit is 30 uploads per day total across all of the artist's Redbubble accounts. Zero search results are not a demand signal; record actual Redbubble interest separately. Never automate uploads or account management: Redbubble prohibits bots, scrapers and scripts. The artist must upload manually.
 - Redbubble's current tagging guidance allows up to 15 relevant tags per work, maximum 50 characters each. Avoid irrelevant, repeated, numbered or misleading tags and never use other artists' names.
 - High-volume low-effort/repetitive uploads and inaccurate metadata can hurt account classification. Thirty daily briefs must be distinct and quality-reviewed; do not treat 30 as a quota to fill.
 - €0 constraint remains locked. GitHub Pages and browser-local storage remain the production architecture. No paid APIs, paid hosting, subscriptions, external databases or paid image-generation service.
@@ -36,14 +36,17 @@ This is the active user-approved strategy and supersedes the older general-niche
 - [x] Added official Redbubble upload, tag-spam and search-visibility policy links to the website and README.
 - [x] Removed Google Trends as a research-source shortcut; Redbubble is the primary marketplace.
 - [x] Included radar candidates in browser backup/export and restore.
-- [ ] Run the full browser regression suite and fix any issues.
-- [ ] Extend the radar test suite to cover backup/restore and malformed candidate data.
-- [ ] Verify the candidate-specific 30-design generator, rights gate, archive switching and backup/restore in the full browser suite.
+- [x] Run the full browser regression suite: **62 passed, 0 failed** on commit `522f718`.
+- [x] Extend the radar test suite to cover candidate backup/restore and archived-batch recovery.
+- [ ] Add malformed candidate / malformed batch import rejection tests.
+- [x] Verify the candidate-specific 30-design generator, rights gate, archive switching and backup/restore in the full browser suite.
 - [x] Build Redbubble search phrase expansion and metadata checks around the selected candidate, without scraping or invented ranking data.
 - [x] Build event timeline / campaign calendar and X/social post preparation tied to verified event dates.
-- [ ] Add duplicate-title / duplicate-prompt warnings across different candidate batches.
 - [ ] Audit every design prompt against the exact rights route and Redbubble content rules.
-- [ ] Re-run mobile, accessibility, backup/restore, ZIP and deployment tests.
+- [x] Re-run mobile, accessibility, backup/restore, ZIP and deployment tests; 62/62 passed. Pixel 6-sized emulation: 412 × 915 CSS px, DPR 2.625, touch navigation and 30-brief generation.
+- [x] GitHub Pages deployment succeeded for `522f718`.
+- [ ] Add a manual upload counter so the artist can track the 30-work daily cap across candidate batches.
+- [ ] Add duplicate-title / duplicate-prompt warnings across different candidate batches.
 
 ## Continuation operating agreement
 The user resumes work by typing **CONTINUE**. On each continuation:
