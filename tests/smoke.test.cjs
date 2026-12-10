@@ -46,6 +46,7 @@ test('the four product workflow areas are present', () => {
 test('the visible workflow is centred on the celebrity event strategy and preserves legacy section IDs', () => {
   assert.match(html, /ONE STRATEGY · EVENT-LED REDBUBBLE GROWTH/);
   assert.match(html, />01 RADAR<small>Find the next event<\/small>/);
+  assert.match(html, /PREPARE SELECTED OPPORTUNITY · 30 BRIEFS/);
   assert.match(html, />02 PRODUCE<small>Build 30 design briefs<\/small>/);
   assert.match(html, />03 RIGHTS &amp; LISTING<small>Clear before publishing<\/small>/);
   assert.match(html, />04 RESULTS<small>Measure what sells<\/small>/);
@@ -56,11 +57,14 @@ test('the visible workflow is centred on the celebrity event strategy and preser
 });
 
 test('celebrity event radar captures Redbubble evidence, competition and rights status', () => {
-  for (const id of ['radarCelebrity', 'radarEvent', 'radarDate', 'radarCount', 'radarSignal', 'radarRights', 'radarSource', 'radarEvidence', 'saveRadarCandidate', 'radarCandidates']) {
+  for (const id of ['radarCelebrity', 'radarEvent', 'radarDate', 'radarEventSource', 'radarEventEvidence', 'radarCount', 'radarSignal', 'radarRights', 'radarRightsEvidence', 'radarSource', 'radarEvidence', 'saveRadarCandidate', 'radarCandidates']) {
     assert.match(html, new RegExp('id="' + id + '"'));
   }
   assert.match(inlineScripts[0], /function radarScore/);
   assert.match(inlineScripts[0], /function radarRightsReady/);
+  assert.match(inlineScripts[0], /function makeRadarIdeas/);
+  assert.match(inlineScripts[0], /radarDesignTemplates=\[/);
+  assert.match(inlineScripts[0], /candidate\.rights!=="licensed"/);
   assert.match(inlineScripts[0], /competition\*30\+demand\*30\+certainty\*25\+timing\*15/);
   assert.match(inlineScripts[0], /cican43_radar/);
   assert.doesNotMatch(html, /trends\.google\.com/);
