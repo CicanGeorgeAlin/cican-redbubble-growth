@@ -158,7 +158,7 @@ test('browser backup export and import restores the saved workspace', async () =
   assert.ok(backupPath);
   const backup = fs.readFileSync(backupPath, 'utf8');
   const exported = JSON.parse(backup);
-  assert.equal(exported.ideas.length, 30);
+  assert.equal(exported.ideas.length, 0, 'active unlicensed candidate should not expose another candidate batch');
   assert.equal(exported.saved.length, 1, 'backup should include saved designs');
   assert.equal(exported.performance.length, 1, 'backup should include performance records');
   assert.ok(Array.isArray(exported.prepared), 'backup should include prepared design IDs');
