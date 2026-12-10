@@ -19,7 +19,7 @@ The website is being redesigned around this strategy. It is not a general niche-
 
 - Radar candidates require a celebrity, a specific event, an official HTTPS event-source URL, a factual event note, a Redbubble search URL, and an observed marketplace note.
 - Records the Redbubble result count, event certainty/date, visible Redbubble interest signal and user-entered rights evidence.
-- Calculates an explainable 0–100 research-priority score: competition 30%, Redbubble interest 30%, event certainty 25%, timing 15%. It is a prioritisation aid, not a demand or sales forecast.
+- Calculates an explainable 0–100 research-priority score: competition 30%, Redbubble interest 30%, event certainty 25%, timing 15%. It is a prioritisation aid, not a demand or sales forecast. Zero results alone is not a positive demand signal; the Redbubble interest field must be supported by observable marketplace evidence.
 - Prioritises under 100 results, then under 250, then under 500; 500–999 is secondary; 1,000+ is normally rejected.
 - Expands search phrases around the selected celebrity, event and product directly on Redbubble. No Google Trends workflow and no generic niche generator is part of the strategy.
 - Generates 30 distinct event-specific design briefs only when the user records a written commercial licence that expressly covers the celebrity name, likeness, event terms and merchandise use. Fan Art Program partner access or approval of one work does not unlock a 30-work celebrity batch.
