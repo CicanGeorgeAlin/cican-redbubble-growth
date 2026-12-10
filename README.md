@@ -15,6 +15,13 @@ The website is being redesigned around this strategy. It is not a general niche-
 7. **Promote around the verified event.** Prepare original social posts for X and other suitable channels, timed to confirmed announcements and milestones. Respect each rights holder's licence restrictions; Fan Art Program permission may be limited to Redbubble only.
 8. **Learn from real outcomes.** Record actual Redbubble views, favourites, sales and earnings. Do not invent marketplace-wide demand or competitor sales.
 
+## Verification status
+
+- Automated regression suite: **62 passed, 0 failed** on code commit `522f718`.
+- GitHub Pages deployment: succeeded for `522f718`.
+- Mobile browser emulation: Pixel 6-sized viewport (412 × 915 CSS px, DPR 2.625), touch navigation and 30-brief generation passed.
+- This is browser emulation, not a physical-device test. Actual Pixel 6 Chrome testing, screen-reader sampling and high-resolution export/memory profiling remain outstanding.
+
 ## V44 — Celebrity Event Production & Campaign Engine
 
 - Radar candidates require a celebrity, a specific event, an official HTTPS event-source URL, a factual event note, a Redbubble search URL, and an observed marketplace note.
