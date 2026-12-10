@@ -55,6 +55,23 @@ This is the active user-approved strategy and supersedes the older general-niche
 - The current [Redbubble Fan Art partner list](https://help.redbubble.com/hc/en-us/articles/360001021543-Current-Brand-Partnerships) does not list The Hunger Games/Lionsgate. No written commercial licence for Joseph Zada's name/likeness has been recorded. Keep this candidate research-only.
 - Redbubble's [IP/Publicity Rights Policy](https://help.redbubble.com/hc/en-us/articles/201579195-Redbubble-IP-Publicity-Rights-Policy) says publicity rights protect an individual's name, image and likeness and require consent for commercial use. Do not prepare or publish direct celebrity merchandise without the appropriate permission.
 
+## Initial Redbubble-first opportunity scan — 10 December 2026
+
+These are first-pass candidates, not approved production batches. Result counts are live Redbubble marketplace supply snapshots; they are not sales figures or proof of demand.
+
+| Celebrity | Redbubble results | Verified upcoming trigger | Rights route | Decision |
+|---|---:|---|---|---|
+| Isabel May | 9 | Lionsgate lists *Karoshi* for 5 February 2027; its official trailer identifies Isabel May in the cast. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Highest upside to monitor**, but no batch until rights are secured. |
+| Madelyn Cline | 207 | Lionsgate lists *Day Drinker* for 26 March 2027; official teaser names Madelyn Cline. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Strong watchlist candidate**, rights hold. |
+| Chris Farley | 210 | 30th anniversary of his death falls on 18 December 2027. This is a confirmed calendar milestone, not an announced public event. | Current Redbubble Fan Art partner with specific guidelines and per-work review. | **Best existing partner route to investigate**, but no assumption of a large anniversary spike. |
+| Joseph Zada | 661 | *The Hunger Games: Sunrise on the Reaping* released 20 November 2026; the main launch is past. | Not found on current Fan Art partner list; written name/likeness and film rights required. | **Reject for first batch**: above 500-result threshold and late to the release trigger. |
+
+### Partner-specific warning: Chris Farley
+
+The official [Chris Farley Fan Art guidelines](https://help.redbubble.com/hc/en-us/articles/360001315003-Guidelines-Chris-Farley) permit original work inspired by Chris Farley and Matt Foley, but prohibit third-party mashups, SNL references other than Matt Foley, Paramount film content, and death-scene imagery. Required tags include `ChrisFarley` and `MattFoley`. Every work remains subject to Redbubble's review and the Fan Art Program licence is Redbubble-only. The 20th anniversary in 2017 was reported to have passed quietly in Chicago, so do not treat the 30th anniversary as guaranteed demand.
+
+Official event calendar: [Lionsgate movies](https://www.lionsgate.com/movies). Redbubble result pages: [Isabel May](https://www.redbubble.com/shop/isabel%2Bmay), [Madelyn Cline](https://www.redbubble.com/shop/madelyn%2Bcline), [Chris Farley](https://www.redbubble.com/shop/chris%2Bfarley), [Joseph Zada](https://www.redbubble.com/shop/joseph%2Bzada). These counts must be rechecked immediately before any decision because marketplace results change.
+
 ## Continuation operating agreement
 The user resumes work by typing **CONTINUE**. On each continuation:
 1. Read this file and inspect the live repository before making changes.
