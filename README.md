@@ -15,25 +15,28 @@ The website is being redesigned around this strategy. It is not a general niche-
 7. **Promote around the verified event.** Prepare original social posts for X and other suitable channels, timed to confirmed announcements and milestones. Respect each rights holder's licence restrictions; Fan Art Program permission may be limited to Redbubble only.
 8. **Learn from real outcomes.** Record actual Redbubble views, favourites, sales and earnings. Do not invent marketplace-wide demand or competitor sales.
 
-## V43 — Celebrity Event Radar
+## V44 — Celebrity Event Production & Campaign Engine
 
-- Replaces the old broad opportunity framing with a Redbubble-first celebrity/event candidate pipeline.
-- Records celebrity, event, date, event certainty, manually observed Redbubble result count, Redbubble interest signal, evidence URL/note and rights status.
-- Calculates an explainable 0–100 research-priority score: competition 30%, Redbubble interest 30%, event certainty 25%, timing 15%.
-- Displays competition bands: under 100, under 250, under 500, under 1,000 and 1,000+.
-- Saves the radar shortlist in browser localStorage and includes it in workspace backup/restore.
-- Does not scrape Redbubble, claim live sales/search volume, automate uploads or grant rights.
-- Validates that research links are HTTPS Redbubble URLs; requires a rights-evidence reference for partner/licensed/approved candidate statuses.
-- Listing checks flag more than 15 tags and tags longer than 50 characters.
-- The existing Create, Optimize and Results workflows are retained while the next milestone builds the candidate-specific 30-design production engine.
+- Radar candidates require a celebrity, a specific event, an official HTTPS event-source URL, a factual event note, a Redbubble search URL, and an observed marketplace note.
+- Records the Redbubble result count, event certainty/date, visible Redbubble interest signal and user-entered rights evidence.
+- Calculates an explainable 0–100 research-priority score: competition 30%, Redbubble interest 30%, event certainty 25%, timing 15%. It is a prioritisation aid, not a demand or sales forecast.
+- Prioritises under 100 results, then under 250, then under 500; 500–999 is secondary; 1,000+ is normally rejected.
+- Expands search phrases around the selected celebrity, event and product directly on Redbubble. No Google Trends workflow and no generic niche generator is part of the strategy.
+- Generates 30 distinct event-specific design briefs only when the user records a written commercial licence that expressly covers the celebrity name, likeness, event terms and merchandise use. Fan Art Program partner access or approval of one work does not unlock a 30-work celebrity batch.
+- The 30 briefs use five creative lanes and distinct compositions, with product-fit recommendations, artwork prompts and listing-pack fields. They are briefs, not finished image files; artwork still needs to be created, checked and uploaded manually.
+- Archives separate batches by celebrity/event candidate. Switching candidates preserves the previous 30 briefs; workspace backup/restore includes the candidate list and all archived batches.
+- Adds a six-stage event campaign calendar: early teaser, design reveal, product spotlight, event day, post-event thanks and follow-up. Copy is drafted for manual posting; no automated X/social posting.
+- Rights status is user-attested, not legally verified by the website. A reference field does not create permission. Redbubble Fan Art Program licences are partner/property-specific, require guideline compliance and per-work review, and are limited to Redbubble.
+- No Redbubble scraping, no private search-volume or competitor-sales claims, no automated uploads, no bots and no ranking/sales guarantees.
+- Listing checks flag more than 15 tags and tags longer than 50 characters. Search visibility and sales remain uncertain.
 
 ### Current Redbubble operating limits (checked 10 December 2026)
 
-- Maximum upload allowance: **30 works per day per artist account**, across all accounts. Treat this as a ceiling, not a target to fill with repetitive work.
-- Redbubble prohibits uploads or account management through bots, scrapers, scripts or other automated means. CICAN prepares drafts and checklists only; the artist performs the upload manually.
+- Maximum upload allowance: **30 works per day total across all of your Redbubble accounts**. Creating extra accounts to exceed the limit can result in closure. Treat 30 as a hard ceiling, not a quota to fill.
+- Redbubble prohibits uploads, listings or account management using bots, scrapers, scripts or other automated means. CICAN prepares briefs and checklists only; the artist performs the upload manually.
 - Current tagging guidance: up to **15 relevant tags per work**, with a maximum of **50 characters per tag**. Avoid irrelevant, repeated, numbered or misleading tags and never use other artists' names as tags.
 - Redbubble says search inclusion is not guaranteed. A low result count does not guarantee visibility, ranking or sales.
-- Redbubble's account-tier guidance identifies high volumes of low-effort or repetitive designs and inaccurate tags as negative quality signals. The 30-design daily target therefore means 30 genuinely distinct, quality-reviewed briefs—not minor variations.
+- The 30-design daily target means 30 genuinely distinct, quality-reviewed briefs—not minor variations or repetitive uploads.
 
 ## Redbubble compliance references
 
