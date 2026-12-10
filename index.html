@@ -76,7 +76,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Redbubble top selling ↗</a>
 
 </div><div class="tiny">When checking a candidate, record what you observed, the date and the source. Search position is not proof of sales volume.</div></div>
-<div class="panel"><div class="eyebrow">BUYER-INTENT RESEARCH ENGINE</div><h2>Search like a buyer, not just an artist</h2><p class="muted">Generate phrase angles around audience, gift purpose, product and subject. Open the public searches, inspect what appears, and record only what you can actually verify.</p><div class="note">Keyword phrases below are research prompts, not measured search volumes or guaranteed ranking terms. Validate each phrase in the live marketplace before using it.</div><div class="sources"><a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Trending searches ↗</a><a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Top selling ↗</a></div><div class="formgrid"><div><label for="researchNiche">Subject or audience</label><input id="researchNiche" placeholder="e.g. fox, book lover, gardener"></div><div><label for="researchProduct">Product focus</label><select id="researchProduct"><option>Sticker</option><option>T-shirt</option><option>Art print</option><option>Phone case</option><option>Mug</option><option>Greeting card</option></select></div></div><button class="btn red" id="buildKeywords" style="margin-top:10px">BUILD BUYER SEARCH PHRASES</button><div id="keywordResults"></div></div>\n<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count" role="status" aria-live="polite">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
+<div class="panel"><div class="eyebrow">REDBUBBLE CELEBRITY SEARCH RESEARCH</div><h2>Predict the phrases fans may search</h2><p class="muted">Select a saved celebrity + event candidate. Generate exact Redbubble search phrases around that name, event and product intent, then inspect the marketplace results manually.</p><div class="note">Keyword phrases below are research prompts, not measured search volumes or guaranteed ranking terms. Validate each phrase in the live marketplace before using it.</div><div class="sources"><a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Trending searches ↗</a><a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Top selling ↗</a></div><div class="formgrid"><div><label for="researchNiche">Selected celebrity / search subject</label><input id="researchNiche" placeholder="Select an opportunity in the Radar first" readonly></div><div><label for="researchProduct">Product focus</label><select id="researchProduct"><option>Sticker</option><option>T-shirt</option><option>Art print</option><option>Phone case</option><option>Mug</option><option>Greeting card</option></select></div></div><button class="btn red" id="buildKeywords" style="margin-top:10px">BUILD CELEBRITY SEARCH PHRASES</button><div id="keywordResults"></div></div>\n<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count" role="status" aria-live="polite">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
 <div id="ideas" class="grid"><div class="panel muted">Press “Generate today's 30” to create your first batch of original design directions.</div></div>
 </section>
 <section id="create" class="view" role="tabpanel" aria-labelledby="tab-create" tabindex="0" aria-hidden="true">
@@ -579,17 +579,18 @@ $("newRadarCandidate").addEventListener("click",()=>{activeRadarId=null;["radarC
 loadRadar();read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();renderListingOptimizer();renderRadar();
 
 /* V31: buyer intent, quality gate, promotion and period analysis */
-function buildKeywordAngles(subject,product){
- const n=(subject||"original design").trim();
- const clean=n.replace(/[^a-z0-9 -]/gi," ").replace(/\\s+/g," ").trim();
+function buildKeywordAngles(subject,product,event){
+ const n=(subject||"").trim();
+ const clean=n.replace(/[^a-z0-9 -]/gi," ").replace(/\s+/g," ").trim();
+ const e=(event||"").replace(/[^a-z0-9 -]/gi," ").replace(/\s+/g," ").trim();
  const p=product||"Sticker";
  const rows=[
- ["CORE SUBJECT",clean+" "+p.toLowerCase()],
- ["GIFT INTENT","gift for "+clean+" lover"],
- ["AUDIENCE",""+clean+" lover gift"],
- ["STYLE / USE","cute "+clean+" illustration"],
- ["PRODUCT SEARCH",""+clean+" "+p.toLowerCase()+" design"],
- ["OCCASION","unique gift for "+clean+" fans"]
+ ["CELEBRITY NAME",clean],
+ ["NAME + EVENT",e?clean+" "+e:clean+" event"],
+ ["MERCHANDISE INTENT",clean+" merchandise"],
+ ["EVENT GIFT",e?clean+" "+e+" gift":clean+" event gift"],
+ ["PRODUCT SEARCH",clean+" "+p.toLowerCase()],
+ ["COLLECTOR INTENT",clean+" collectible"]
  ];
  return rows.filter(x=>x[1].length>2);
 }
@@ -597,11 +598,11 @@ function showKeywordAngles(target,subject,product){
  const rows=buildKeywordAngles(subject,product);
  $(target).innerHTML=rows.map(x=>'<div class="keyword"><b>'+esc(x[0])+'</b>'+esc(x[1])+' <a class="tiny" target="_blank" rel="noopener" href="https://www.redbubble.com/shop/?query='+encodeURIComponent(x[1])+'">Check phrase ↗</a></div>').join("");
 }
-$("buildKeywords").addEventListener("click",()=>showKeywordAngles("keywordResults",$("researchNiche").value,$("researchProduct").value));
+$("buildKeywords").addEventListener("click",()=>{const c=radarCandidates.find(x=>x.id===activeRadarId);if(!c){alert("Select a celebrity + event candidate in the Radar first.");return;}$("researchNiche").value=c.celebrity;showKeywordAngles("keywordResults",c.celebrity,$("researchProduct").value,c.event);});
 function updateSelectedKeywords(){
  if(!selected)return;
- const subject=selected.main.split(" ")[0]||selected.title;
- showKeywordAngles("keywordCluster",subject,productProfiles[$("productType").value].label);
+ const subject=selected.candidateName||selected.main.split(" ")[0]||selected.title;
+ showKeywordAngles("keywordCluster",subject,productProfiles[$("productType").value].label,selected.eventName||"");
 }
 $("refreshKeywords").addEventListener("click",updateSelectedKeywords);
 let previewUrl=null;
