@@ -50,21 +50,21 @@ This is the active user-approved strategy and supersedes the older general-niche
 
 ## Initial example screen — Joseph Zada (10 December 2026)
 
-- Live Redbubble search: [Joseph Zada results](https://www.redbubble.com/shop/joseph%2Bzada) currently displays **661 items** and sorts by “Most Relevant”. This is above the preferred 500-result ceiling, so exclude it from the first production batch. The page shows marketplace supply/visibility, not verified sales.
+- Live Redbubble search: [Joseph Zada results](https://www.redbubble.com/shop/joseph%2Bzada) latest indexed search snapshot shows **624 items** (another page snapshot showed 661) and sorts by “Most Relevant”. This is above the preferred 500-result ceiling, so exclude it from the first production batch. The page shows marketplace supply/visibility, not verified sales.
 - The obvious event trigger, *The Hunger Games: Sunrise on the Reaping*, had its official release date on **20 November 2026**; that launch has passed as of this review. A new future event would need independent confirmation before reconsidering the candidate.
 - The current [Redbubble Fan Art partner list](https://help.redbubble.com/hc/en-us/articles/360001021543-Current-Brand-Partnerships) does not list The Hunger Games/Lionsgate. No written commercial licence for Joseph Zada's name/likeness has been recorded. Keep this candidate research-only.
 - Redbubble's [IP/Publicity Rights Policy](https://help.redbubble.com/hc/en-us/articles/201579195-Redbubble-IP-Publicity-Rights-Policy) says publicity rights protect an individual's name, image and likeness and require consent for commercial use. Do not prepare or publish direct celebrity merchandise without the appropriate permission.
 
 ## Initial Redbubble-first opportunity scan — 10 December 2026
 
-These are first-pass candidates, not approved production batches. Result counts are live Redbubble marketplace supply snapshots; they are not sales figures or proof of demand.
+These are first-pass candidates, not approved production batches. Redbubble page snapshots can differ by crawl date, locale and filters; some counts below are several months old. Treat them as screening signals only and recheck the live page immediately before a decision. Result counts are marketplace supply, not sales figures or proof of demand.
 
 | Celebrity | Redbubble results | Verified upcoming trigger | Rights route | Decision |
 |---|---:|---|---|---|
-| Isabel May | 9 | Lionsgate lists *Karoshi* for 5 February 2027; its official trailer identifies Isabel May in the cast. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Highest upside to monitor**, but no batch until rights are secured. |
-| Madelyn Cline | 207 | Lionsgate lists *Day Drinker* for 26 March 2027; official teaser names Madelyn Cline. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Strong watchlist candidate**, rights hold. |
-| Chris Farley | 210 | 30th anniversary of his death falls on 18 December 2027. This is a confirmed calendar milestone, not an announced public event. | Current Redbubble Fan Art partner with specific guidelines and per-work review. | **Best existing partner route to investigate**, but no assumption of a large anniversary spike. |
-| Joseph Zada | 661 | *The Hunger Games: Sunrise on the Reaping* released 20 November 2026; the main launch is past. | Not found on current Fan Art partner list; written name/likeness and film rights required. | **Reject for first batch**: above 500-result threshold and late to the release trigger. |
+| Isabel May | 9 (older indexed snapshot) | Lionsgate lists *Karoshi* for 5 February 2027; its official trailer identifies Isabel May in the cast. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Highest upside to monitor**, but no batch until rights are secured. |
+| Madelyn Cline | 207 (older indexed snapshot) | Lionsgate lists *Day Drinker* for 26 March 2027; official teaser names Madelyn Cline. | Not found on current Fan Art partner list; written name/likeness and relevant film rights required. | **Strong watchlist candidate**, rights hold. |
+| Chris Farley | about 138–210 across snapshots | 30th anniversary of his death falls on 18 December 2027. This is a confirmed calendar milestone, not an announced public event. | Current Redbubble Fan Art partner with specific guidelines and per-work review. | **Best existing partner route to investigate**, but no assumption of a large anniversary spike. |
+| Joseph Zada | 624–661 across page snapshots | *The Hunger Games: Sunrise on the Reaping* released 20 November 2026; the main launch is past. | Not found on current Fan Art partner list; written name/likeness and film rights required. | **Reject for first batch**: above 500-result threshold and late to the release trigger. |
 
 ### Partner-specific warning: Chris Farley
 
