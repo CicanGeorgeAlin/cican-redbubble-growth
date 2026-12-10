@@ -144,7 +144,8 @@ test('browser backup export and import restores the saved workspace', async () =
     prepared: localStorage.getItem('cican29_prepared'),
     saved: localStorage.getItem('cican29_saved'),
     performance: localStorage.getItem('cican29_performance'),
-    radar: localStorage.getItem('cican43_radar')
+    radar: localStorage.getItem('cican43_radar'),
+    batches: localStorage.getItem('cican43_batches')
   }));
 
   await page.locator('#intelligence').evaluate(el => el.classList.add('active'));
@@ -160,10 +161,12 @@ test('browser backup export and import restores the saved workspace', async () =
   assert.equal(exported.saved.length, 1, 'backup should include saved designs');
   assert.equal(exported.performance.length, 1, 'backup should include performance records');
   assert.ok(Array.isArray(exported.prepared), 'backup should include prepared design IDs');
-  assert.equal(exported.radarCandidates.length, 1, 'backup should include celebrity event candidates');
+  assert.equal(exported.radarCandidates.length, 2, 'backup should include all celebrity event candidates');
+  assert.equal(Object.keys(exported.radarBatches).length, 1, 'backup should include archived candidate batches');
+  assert.equal(Object.values(exported.radarBatches)[0].length, 30, 'archived candidate batch should retain all 30 briefs');
 
   await page.evaluate(() => {
-    for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance', 'cican43_radar', 'cican43_active_radar']) localStorage.removeItem(key);
+    for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance', 'cican43_radar', 'cican43_active_radar', 'cican43_batches']) localStorage.removeItem(key);
   });
   await page.locator('#importFile').setInputFiles({
     name: 'cican-backup.json',
