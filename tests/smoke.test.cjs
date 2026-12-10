@@ -43,14 +43,27 @@ test('the four product workflow areas are present', () => {
   }
 });
 
-test('the visible workflow uses Discover, Create, Optimize and Grow without changing legacy section IDs', () => {
-  assert.match(html, /Discover\. Create\. Optimize\. Grow\./);
-  assert.match(html, />03 OPTIMIZE<small>Improve listing decisions<\/small>/);
-  assert.match(html, />04 GROW<small>Track real results<\/small>/);
+test('the visible workflow is centred on the celebrity event strategy and preserves legacy section IDs', () => {
+  assert.match(html, /ONE STRATEGY · EVENT-LED REDBUBBLE GROWTH/);
+  assert.match(html, />01 RADAR<small>Find the next event<\/small>/);
+  assert.match(html, />02 PRODUCE<small>Build 30 design briefs<\/small>/);
+  assert.match(html, />03 RIGHTS &amp; LISTING<small>Clear before publishing<\/small>/);
+  assert.match(html, />04 RESULTS<small>Measure what sells<\/small>/);
   for (const legacyId of ['learn', 'intelligence']) {
     assert.match(html, new RegExp('data-tab="' + legacyId + '"'));
     assert.match(html, new RegExp('id="' + legacyId + '"'));
   }
+});
+
+test('celebrity event radar captures Redbubble evidence, competition and rights status', () => {
+  for (const id of ['radarCelebrity', 'radarEvent', 'radarDate', 'radarCount', 'radarSignal', 'radarRights', 'radarSource', 'radarEvidence', 'saveRadarCandidate', 'radarCandidates']) {
+    assert.match(html, new RegExp('id="' + id + '"'));
+  }
+  assert.match(inlineScripts[0], /function radarScore/);
+  assert.match(inlineScripts[0], /function radarRightsReady/);
+  assert.match(inlineScripts[0], /competition\*30\+demand\*30\+certainty\*25\+timing\*15/);
+  assert.match(inlineScripts[0], /cican43_radar/);
+  assert.doesNotMatch(html, /trends\.google\.com/);
 });
 
 test('Optimize includes a saved-listing editor and explicit local quality checks', () => {
