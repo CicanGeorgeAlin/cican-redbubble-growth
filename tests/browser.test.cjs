@@ -84,11 +84,20 @@ test('browser backup export and import restores the saved workspace', async () =
     JSON.parse(localStorage.getItem('cican29_saved') || '[]').length === 1 &&
     JSON.parse(localStorage.getItem('cican29_performance') || '[]').length === 1
   );
+  await page.locator('#radarCelebrity').fill('Backup Actor');
+  await page.locator('#radarEvent').fill('Upcoming anniversary');
+  await page.locator('#radarDate').fill(new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10));
+  await page.locator('#radarCount').fill('120');
+  await page.locator('#radarSource').fill('https://www.redbubble.com/shop/?query=Backup%20Actor');
+  await page.locator('#radarEvidence').fill('Manual result count and listing observation.');
+  await page.locator('#saveRadarCandidate').click();
+
   const workspaceBefore = await page.evaluate(() => ({
     ideas: localStorage.getItem('cican29_ideas'),
     prepared: localStorage.getItem('cican29_prepared'),
     saved: localStorage.getItem('cican29_saved'),
-    performance: localStorage.getItem('cican29_performance')
+    performance: localStorage.getItem('cican29_performance'),
+    radar: localStorage.getItem('cican43_radar')
   }));
 
   await page.locator('#intelligence').evaluate(el => el.classList.add('active'));
@@ -104,9 +113,10 @@ test('browser backup export and import restores the saved workspace', async () =
   assert.equal(exported.saved.length, 1, 'backup should include saved designs');
   assert.equal(exported.performance.length, 1, 'backup should include performance records');
   assert.ok(Array.isArray(exported.prepared), 'backup should include prepared design IDs');
+  assert.equal(exported.radarCandidates.length, 1, 'backup should include celebrity event candidates');
 
   await page.evaluate(() => {
-    for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance']) localStorage.removeItem(key);
+    for (const key of ['cican29_ideas', 'cican29_prepared', 'cican29_saved', 'cican29_performance', 'cican43_radar', 'cican43_active_radar']) localStorage.removeItem(key);
   });
   await page.locator('#importFile').setInputFiles({
     name: 'cican-backup.json',
@@ -122,7 +132,8 @@ test('browser backup export and import restores the saved workspace', async () =
     ideas: localStorage.getItem('cican29_ideas'),
     prepared: localStorage.getItem('cican29_prepared'),
     saved: localStorage.getItem('cican29_saved'),
-    performance: localStorage.getItem('cican29_performance')
+    performance: localStorage.getItem('cican29_performance'),
+    radar: localStorage.getItem('cican43_radar')
   }));
   assert.deepEqual(workspaceAfter, workspaceBefore, 'restore must preserve every workspace category exactly');
   assert.equal(await page.locator('#ideas .idea').count(), 30);
@@ -485,7 +496,7 @@ test('workflow tabs expose tab semantics, keyboard navigation and visible focus'
   const tabs = page.getByRole('tab');
   assert.equal(await tabs.count(), 4);
   assert.equal(await page.getByRole('tablist', { name: 'Workflow' }).count(), 1);
-  assert.equal(await page.getByRole('tabpanel', { name: /01 DISCOVER/i }).getAttribute('aria-hidden'), 'false');
+  assert.equal(await page.getByRole('tabpanel', { name: /01 RADAR/i }).getAttribute('aria-hidden'), 'false');
 
   await page.locator('#tab-discover').focus();
   await page.keyboard.press('ArrowRight');
