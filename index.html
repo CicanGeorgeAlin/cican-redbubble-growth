@@ -25,35 +25,58 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 .recommend{border:1px solid #553138;background:#1a1012;border-radius:10px;padding:9px;margin:9px 0}.recommend b{display:block;color:#ff9aa1;font-size:11px}.recommend span{display:block;color:#eee;font-size:11px;margin-top:3px}.recommend small{display:block;color:#aaa;font-size:10px;margin-top:4px}
 /* V36 Design Intelligence */
 .intelrow{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid #333}.intelrow:last-child{border-bottom:0}.intelrow b{display:block}.intelmeta{font-size:11px;color:#aaa;margin-top:4px}.intelbadge{display:inline-block;border:1px solid #555;border-radius:99px;padding:3px 8px;font-size:10px;color:#ddd;white-space:nowrap}.intelgood{border-color:#376b4a;color:#9be0b2}.intelwarn{border-color:#735b32;color:#e8c98c}.intelgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.intelcard{background:#101010;border:1px solid #333;border-radius:11px;padding:12px}.intelcard h3{font-size:13px;margin:0 0 5px}.intelcard p{font-size:11px;color:#aaa;margin:0}@media(max-width:520px){.intelgrid{grid-template-columns:1fr}}
+
+/* V43 — celebrity event opportunity radar */
+.radar-panel{border-color:#71313a;background:linear-gradient(145deg,#211114,#151515 60%)}
+.radar-panel .wide{grid-column:1/-1}.radar-list{display:grid;gap:10px}.radar-card{background:#101010;border:1px solid #383838;border-radius:12px;padding:13px}.radar-card h3{margin:0 0 4px;font-size:16px}.radar-meta{font-size:11px;color:#aaa;margin:4px 0}.radar-score{font-size:24px;font-weight:900;color:#ff9299}.radar-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.radar-actions .btn{font-size:11px;padding:8px 10px}.radar-hold{color:#f0c17a;border-color:#735b32}.radar-ready{color:#9be0b2;border-color:#376b4a}.radar-links a{color:#ff9299;font-size:11px;margin-right:10px}.radar-chip{display:inline-block;border:1px solid #555;border-radius:99px;padding:3px 7px;font-size:9px;color:#ccc;margin-right:5px}
 </style></head>
 <body><main>
-<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">30-DESIGN STUDIO · V42</div></header>
-<section class="hero"><div class="eyebrow">A DAILY CREATIVE PRODUCTION SYSTEM</div><h1>Discover. Create. Optimize. Grow.</h1><p>Find promising buyer interests, create product-fit artwork, optimize listings and grow through your own recorded results.</p><div class="target"><b>30</b> original design opportunities · daily target</div></section>
+<header><div class="brand">CICAN <span>GROWTH</span></div><div class="status">CELEBRITY EVENT RADAR · V43</div></header>
+<section class="hero"><div class="eyebrow">ONE STRATEGY · EVENT-LED REDBUBBLE GROWTH</div><h1>Spot the event.<br>Prepare before the peak.</h1><p>Find celebrities with upcoming attention events, measure competition directly on Redbubble, verify buyer signals, clear rights, then prepare a focused catalogue.</p><div class="target"><b>30</b> original design briefs · daily production target</div></section>
 <nav class="tabs" role="tablist" aria-label="Workflow">
-<button class="tab" id="tab-discover" role="tab" aria-controls="discover" tabindex="0" data-tab="discover" aria-selected="true">01 DISCOVER<small>Find opportunities</small></button>
-<button class="tab" id="tab-create" role="tab" aria-controls="create" tabindex="-1" data-tab="create" aria-selected="false">02 CREATE<small>Build listing packs</small></button>
-<button class="tab" id="tab-intelligence" role="tab" aria-controls="intelligence" tabindex="-1" data-tab="intelligence" aria-selected="false">03 OPTIMIZE<small>Improve listing decisions</small></button>
-<button class="tab" id="tab-learn" role="tab" aria-controls="learn" tabindex="-1" data-tab="learn" aria-selected="false">04 GROW<small>Track real results</small></button>
+<button class="tab" id="tab-discover" role="tab" aria-controls="discover" tabindex="0" data-tab="discover" aria-selected="true">01 RADAR<small>Find the next event</small></button>
+<button class="tab" id="tab-create" role="tab" aria-controls="create" tabindex="-1" data-tab="create" aria-selected="false">02 PRODUCE<small>Build 30 design briefs</small></button>
+<button class="tab" id="tab-intelligence" role="tab" aria-controls="intelligence" tabindex="-1" data-tab="intelligence" aria-selected="false">03 RIGHTS & LISTING<small>Clear before publishing</small></button>
+<button class="tab" id="tab-learn" role="tab" aria-controls="learn" tabindex="-1" data-tab="learn" aria-selected="false">04 RESULTS<small>Measure what sells</small></button>
 </nav>
 <section id="discover" class="view active" role="tabpanel" aria-labelledby="tab-discover" tabindex="0" aria-hidden="false">
+<div class="panel radar-panel">
+ <div class="spread"><div><div class="eyebrow">CICAN CELEBRITY EVENT RADAR</div><h2>Find the next low-competition opportunity</h2><p class="muted">One candidate = one celebrity + one real event + one Redbubble search record. Prioritise under 500 results; investigate under 100 first.</p></div><span class="pill">REDBUBBLE-FIRST</span></div>
+ <div class="formgrid">
+  <div><label for="radarCelebrity">CELEBRITY / PUBLIC FIGURE</label><input id="radarCelebrity" placeholder="e.g. Joseph Zada"></div>
+  <div><label for="radarEvent">MAJOR EVENT / ATTENTION TRIGGER</label><input id="radarEvent" placeholder="e.g. confirmed film release, tour, award"></div>
+  <div><label for="radarDate">EVENT DATE</label><input id="radarDate" type="date"></div>
+  <div><label for="radarType">EVENT TYPE</label><select id="radarType"><option value="film-tv">Film / TV release</option><option value="music">Tour / album / music event</option><option value="awards">Awards / nomination</option><option value="career">Career milestone / comeback</option><option value="documentary">Documentary / biography</option><option value="reunion">Reunion / anniversary</option><option value="other">Other confirmed event</option></select></div>
+  <div><label for="radarCertainty">EVENT CERTAINTY</label><select id="radarCertainty"><option value="confirmed">Officially confirmed</option><option value="reported">Credibly reported, not confirmed</option><option value="rumour">Rumour / speculation</option></select></div>
+  <div><label for="radarCount">REDBUBBLE RESULT COUNT</label><input id="radarCount" type="number" min="0" step="1" placeholder="Count shown on Redbubble"></div>
+  <div><label for="radarSignal">REDBUBBLE INTEREST SIGNAL</label><select id="radarSignal"><option value="top-selling">Visible in Redbubble top-selling</option><option value="trending">Visible in Redbubble trending searches</option><option value="active">Relevant active listings / engagement observed</option><option value="weak">Weak or no visible marketplace signal</option><option value="unknown">Not checked yet</option></select></div>
+  <div><label for="radarRights">RIGHTS / FAN ART STATUS</label><select id="radarRights"><option value="unverified">Not checked — research only</option><option value="partner">Current Fan Art partner — guidelines checked; approval still required</option><option value="licensed">Written commercial licence verified</option><option value="approved">This exact work approved by rights holder / Redbubble</option><option value="none">No permission / not authorised</option></select></div>
+  <div class="wide"><label for="radarSource">REDBUBBLE SEARCH URL YOU CHECKED</label><input id="radarSource" type="url" placeholder="https://www.redbubble.com/shop/..."></div>
+  <div class="wide"><label for="radarEvidence">WHAT YOU ACTUALLY OBSERVED</label><textarea id="radarEvidence" placeholder="Record the result count, visible products, trend placement, relevant product types and why buyers may search this person now. Separate facts from guesses."></textarea></div>
+ </div>
+ <div class="row" style="margin-top:12px"><button class="btn red" id="saveRadarCandidate" type="button">SAVE OPPORTUNITY</button><button class="btn" id="openRadarSearch" type="button">OPEN THIS SEARCH ON REDBUBBLE</button></div>
+ <div class="note"><b>Scoring:</b> Redbubble competition 30%, observed marketplace interest 30%, event certainty 25%, timing 15%. A score ranks research priority only; it is not a sales forecast. Counts and interest must be checked and entered manually—no scraping or invented Redbubble data.</div>
+</div>
+<div class="panel"><div class="spread"><div><div class="eyebrow">LIVE OPPORTUNITY PIPELINE</div><h2>Candidate shortlist</h2><p class="muted">Saved locally on this device. Recheck Redbubble counts and dates before producing a batch.</p></div><span class="pill" id="radarCountLabel">0 CANDIDATES</span></div><div id="radarCandidates" class="radar-list"><p class="muted">Add the first celebrity and event above.</p></div></div>
+
 <div class="panel" id="nextAction"><div class="eyebrow">YOUR NEXT BEST ACTION</div><h2>Start today's production batch</h2><p class="muted">CICAN will guide you through the next decision, one step at a time.</p><button class="btn red" id="nextActionButton">GENERATE 30 IDEAS</button></div>
-<div class="panel"><div class="spread"><div><div class="eyebrow">DAILY OPPORTUNITY BOARD</div><h2>Today's 30 design directions</h2><div class="muted">CICAN proposes concepts. You validate demand using the source links before treating a concept as a market opportunity.</div></div><button class="btn red" id="generate">GENERATE TODAY'S 30</button></div>
+<div class="panel"><div class="spread"><div><div class="eyebrow">DAILY OPPORTUNITY BOARD</div><h2>Today's 30 design directions</h2><div class="muted">The daily batch should be tied to a saved celebrity + event opportunity. Validate the Redbubble marketplace before producing.</div></div><button class="btn red" id="generate">GENERATE TODAY'S 30</button></div>
 <div class="lanes">
-<div class="lane"><b>06</b><strong>Animals & pets</strong><span>Companion and wildlife themes</span></div>
-<div class="lane"><b>06</b><strong>Hobbies & identity</strong><span>Passions and communities</span></div>
-<div class="lane"><b>06</b><strong>Lifestyle & humour</strong><span>Relatable moments and gifts</span></div>
-<div class="lane"><b>06</b><strong>Nature & aesthetics</strong><span>Visual styles and places</span></div>
-<div class="lane"><b>06</b><strong>Seasonal & occasions</strong><span>Gift timing and celebrations</span></div>
+<div class="lane"><b>06</b><strong>Film / TV events</strong><span>Cast, release and audience moments</span></div>
+<div class="lane"><b>06</b><strong>Music / live events</strong><span>Tours, albums and career milestones</span></div>
+<div class="lane"><b>06</b><strong>Awards / recognition</strong><span>Nominations, wins and public moments</span></div>
+<div class="lane"><b>06</b><strong>Documentaries / biographies</strong><span>Career stories and legacy</span></div>
+<div class="lane"><b>06</b><strong>Reunions / anniversaries</strong><span>Confirmed dates and fan attention</span></div>
 </div>
 <div class="note"><b>Evidence boundary:</b> Redbubble does not publish a verified global daily/monthly sales feed. This tool does not scrape Redbubble or invent sales counts. These 30 are creative hypotheses until you check current public demand signals and record evidence.</div>
 </div>
-<div class="panel"><div class="spread"><div><h2>Research sources</h2><div class="muted">Open these public sources to validate the search phrase and competition.</div></div><span class="pill">MANUAL SOURCE CHECK</span></div><div class="sources">
+<div class="panel"><div class="spread"><div><h2>Redbubble marketplace sources</h2><div class="muted">Open Redbubble directly to inspect search results, trending searches and top-selling pages.</div></div><span class="pill">MANUAL SOURCE CHECK</span></div><div class="sources">
 <a href="https://www.redbubble.com/shop/?query=fox%20sticker" target="_blank" rel="noopener">Redbubble search ↗</a>
 <a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Redbubble trending ↗</a>
 <a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Redbubble top selling ↗</a>
-<a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Google Trends ↗</a>
+
 </div><div class="tiny">When checking a candidate, record what you observed, the date and the source. Search position is not proof of sales volume.</div></div>
-<div class="panel"><div class="eyebrow">BUYER-INTENT RESEARCH ENGINE</div><h2>Search like a buyer, not just an artist</h2><p class="muted">Generate phrase angles around audience, gift purpose, product and subject. Open the public searches, inspect what appears, and record only what you can actually verify.</p><div class="note">Keyword phrases below are research prompts, not measured search volumes or guaranteed ranking terms. Validate each phrase in the live marketplace before using it.</div><div class="sources"><a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Trending searches ↗</a><a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Top selling ↗</a><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Google Trends ↗</a></div><div class="formgrid"><div><label for="researchNiche">Subject or audience</label><input id="researchNiche" placeholder="e.g. fox, book lover, gardener"></div><div><label for="researchProduct">Product focus</label><select id="researchProduct"><option>Sticker</option><option>T-shirt</option><option>Art print</option><option>Phone case</option><option>Mug</option><option>Greeting card</option></select></div></div><button class="btn red" id="buildKeywords" style="margin-top:10px">BUILD BUYER SEARCH PHRASES</button><div id="keywordResults"></div></div>\n<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count" role="status" aria-live="polite">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
+<div class="panel"><div class="eyebrow">BUYER-INTENT RESEARCH ENGINE</div><h2>Search like a buyer, not just an artist</h2><p class="muted">Generate phrase angles around audience, gift purpose, product and subject. Open the public searches, inspect what appears, and record only what you can actually verify.</p><div class="note">Keyword phrases below are research prompts, not measured search volumes or guaranteed ranking terms. Validate each phrase in the live marketplace before using it.</div><div class="sources"><a href="https://www.redbubble.com/shop/trending-searches" target="_blank" rel="noopener">Trending searches ↗</a><a href="https://www.redbubble.com/shop/top-selling" target="_blank" rel="noopener">Top selling ↗</a></div><div class="formgrid"><div><label for="researchNiche">Subject or audience</label><input id="researchNiche" placeholder="e.g. fox, book lover, gardener"></div><div><label for="researchProduct">Product focus</label><select id="researchProduct"><option>Sticker</option><option>T-shirt</option><option>Art print</option><option>Phone case</option><option>Mug</option><option>Greeting card</option></select></div></div><button class="btn red" id="buildKeywords" style="margin-top:10px">BUILD BUYER SEARCH PHRASES</button><div id="keywordResults"></div></div>\n<div class="spread"><h2>Opportunity shortlist <span class="tiny" id="count" role="status" aria-live="polite">Not generated yet</span></h2><button class="btn" id="exportIdeas">EXPORT IDEAS JSON</button></div>
 <div id="ideas" class="grid"><div class="panel muted">Press “Generate today's 30” to create your first batch of original design directions.</div></div>
 </section>
 <section id="create" class="view" role="tabpanel" aria-labelledby="tab-create" tabindex="0" aria-hidden="true">
@@ -102,7 +125,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:40px}
 <div class="panel"><h2>Patterns and repetition watch</h2><div id="intelPatterns"></div></div>
 <div class="panel"><h2>What the engine knows — and doesn't know</h2><div id="intelConfidence"></div></div>
 </section>
-<footer>CICAN GROWTH · Evidence first · Original work only · No automated uploads or unauthorised scraping</footer>
+<footer>CICAN GROWTH · Redbubble-first research · Rights-first publishing · No scraping or automated uploads</footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -485,7 +508,48 @@ function renderGrowProductBreakdown(){
  $("growProductNote").textContent=rows.length?rows.reduce((n,[,x])=>n+x.records,0)+" manually entered records across "+rows.length+" product groups. Conversion is undefined when views are zero.":"Only manually entered records are included. Records without a product type are grouped as Not specified.";
 }
 function renderPerformance(){refreshRecentWindows();if($("intelligence"))renderIntelligence();const sum=k=>performance.reduce((a,x)=>a+(+x[k]||0),0);$("totalViews").textContent=sum("views");$("totalSales").textContent=sum("sales");$("totalEarn").textContent="€"+sum("earnings").toFixed(2);$("records").innerHTML=performance.length?performance.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.name)+'</td><td>'+x.views+'</td><td>'+x.sales+'</td><td>€'+(+x.earnings).toFixed(2)+'</td><td>'+esc(x.product||"—")+'</td></tr>').join(""):'<tr><td colspan="6" class="muted">No performance records yet.</td></tr>';renderGrowProductBreakdown()}
-read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();renderListingOptimizer();
+
+/* V43 — event-led Redbubble opportunity radar */
+let radarCandidates=[],activeRadarId=null;
+function radarScore(c){
+ const count=Number(c.redbubbleCount);
+ const competition=Number.isFinite(count)?(count<100?5:count<250?4:count<500?3:count<1000?2:1):1;
+ const demand={ "top-selling":5,trending:4,active:3,weak:1,unknown:1 }[c.signal]||1;
+ const certainty={confirmed:5,reported:3,rumour:1}[c.certainty]||1;
+ const days=c.eventDate?Math.ceil((new Date(c.eventDate+"T23:59:59").getTime()-Date.now())/86400000):null;
+ const timing=days===null?1:days<0?1:days<=14?5:days<=60?4:days<=180?3:2;
+ return Math.round((competition*30+demand*30+certainty*25+timing*15)/5);
+}
+function radarRightsReady(c){return c.rights==="licensed"||c.rights==="approved"||c.rights==="partner";}
+function persistRadar(){localStorage.setItem("cican43_radar",JSON.stringify(radarCandidates));localStorage.setItem("cican43_active_radar",activeRadarId||"");}
+function renderRadar(){
+ const host=$("radarCandidates");if(!host)return;
+ $("radarCountLabel").textContent=radarCandidates.length+" CANDIDATES";
+ if(!radarCandidates.length){host.innerHTML='<p class="muted">Add the first celebrity and event above.</p>';return;}
+ const sorted=[...radarCandidates].sort((a,b)=>radarScore(b)-radarScore(a));
+ host.innerHTML=sorted.map(c=>{
+  const ready=radarRightsReady(c),count=Number(c.redbubbleCount);
+  const band=Number.isFinite(count)?(count<100?"UNDER 100":count<250?"UNDER 250":count<500?"UNDER 500":count<1000?"UNDER 1,000":"1,000+"):"COUNT MISSING";
+  return '<article class="radar-card"><div class="spread"><div><h3>'+esc(c.celebrity)+'</h3><div class="radar-meta">'+esc(c.event)+' · '+esc(c.eventDate||"Date not recorded")+'</div></div><div class="radar-score">'+radarScore(c)+'/100</div></div><div class="radar-meta"><span class="radar-chip">'+band+'</span><span class="radar-chip">'+esc(c.certainty.toUpperCase())+'</span><span class="radar-chip">'+esc(c.signal.toUpperCase())+'</span><span class="radar-chip '+(ready?"radar-ready":"radar-hold")+'">'+(ready?"RIGHTS ROUTE RECORDED":"RIGHTS HOLD")+'</span></div><div class="radar-meta">Redbubble results recorded: '+(Number.isFinite(count)?count:"Not checked")+' · checked '+esc(c.checkedAt||"date not recorded")+'</div><div class="radar-meta">'+esc(c.evidence||"No marketplace observation recorded.")+'</div><div class="radar-links"><a href="'+esc(c.source||("https://www.redbubble.com/shop/?query="+encodeURIComponent(c.celebrity)))+'" target="_blank" rel="noopener">Open checked Redbubble search ↗</a><a href="https://www.redbubble.com/shop/?query='+encodeURIComponent(c.celebrity+" "+c.event)+'" target="_blank" rel="noopener">Check celebrity + event ↗</a></div><div class="radar-actions"><button class="btn '+(activeRadarId===c.id?"red":"")+'" data-radar-select="'+esc(c.id)+'" type="button">SELECT OPPORTUNITY</button><button class="btn" data-radar-refresh="'+esc(c.id)+'" type="button">EDIT / RECHECK</button></div></article>';
+ }).join("");
+ host.querySelectorAll("[data-radar-select]").forEach(b=>b.addEventListener("click",()=>{activeRadarId=b.dataset.radarSelect;persistRadar();renderRadar();}));
+ host.querySelectorAll("[data-radar-refresh]").forEach(b=>b.addEventListener("click",()=>{const c=radarCandidates.find(x=>x.id===b.dataset.radarRefresh);if(!c)return;$("radarCelebrity").value=c.celebrity;$("radarEvent").value=c.event;$("radarDate").value=c.eventDate||"";$("radarType").value=c.type;$("radarCertainty").value=c.certainty;$("radarCount").value=c.redbubbleCount??"";$("radarSignal").value=c.signal;$("radarRights").value=c.rights;$("radarSource").value=c.source||"";$("radarEvidence").value=c.evidence||"";activeRadarId=c.id;persistRadar();renderRadar();}));
+}
+function saveRadarCandidate(){
+ const celebrity=$("radarCelebrity").value.trim(),event=$("radarEvent").value.trim(),source=$("radarSource").value.trim(),evidence=$("radarEvidence").value.trim();
+ if(!celebrity||!event||!source||!evidence){alert("Add the celebrity, a specific event, the Redbubble search URL and what you actually observed.");return;}
+ let candidate=activeRadarId?radarCandidates.find(x=>x.id===activeRadarId):null;
+ const record={id:candidate?.id||("radar-"+Date.now()),celebrity,event,eventDate:$("radarDate").value,type:$("radarType").value,certainty:$("radarCertainty").value,redbubbleCount:$("radarCount").value===""?null:Number($("radarCount").value),signal:$("radarSignal").value,rights:$("radarRights").value,source,evidence,checkedAt:new Date().toISOString().slice(0,10),updatedAt:new Date().toISOString()};
+ if(candidate)radarCandidates=radarCandidates.map(x=>x.id===candidate.id?record:x);else radarCandidates.push(record);
+ activeRadarId=record.id;persistRadar();renderRadar();
+}
+$("saveRadarCandidate").addEventListener("click",saveRadarCandidate);
+$("openRadarSearch").addEventListener("click",()=>{const name=$("radarCelebrity").value.trim();if(!name){alert("Enter a celebrity name first.");return;}window.open("https://www.redbubble.com/shop/?query="+encodeURIComponent(name),"_blank","noopener");});
+function loadRadar(){
+ try{radarCandidates=JSON.parse(localStorage.getItem("cican43_radar")||"[]");if(!Array.isArray(radarCandidates))radarCandidates=[];activeRadarId=localStorage.getItem("cican43_active_radar")||null;}catch(e){radarCandidates=[];activeRadarId=null;}
+}
+
+loadRadar();read();if(ideas.length)renderIdeas();populatePerformanceDesigns();refreshCounts();renderPerformance();refreshRecentWindows();$("perfDate").value=new Date().toISOString().slice(0,10);refreshNextAction();renderIntelligence();renderListingOptimizer();renderRadar();
 
 /* V31: buyer intent, quality gate, promotion and period analysis */
 function buildKeywordAngles(subject,product){
