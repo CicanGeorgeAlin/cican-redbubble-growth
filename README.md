@@ -17,8 +17,8 @@ The website is being redesigned around this strategy. It is not a general niche-
 
 ## Verification status
 
-- Automated regression suite: **62 passed, 0 failed** on code commit `522f718`.
-- GitHub Pages deployment: succeeded for `522f718`.
+- Automated regression suite: **62 passed, 0 failed** on code commit `e14f961`.
+- GitHub Pages deployment: succeeded for `847f438`.
 - Mobile browser emulation: Pixel 6-sized viewport (412 × 915 CSS px, DPR 2.625), touch navigation and 30-brief generation passed.
 - This is browser emulation, not a physical-device test. Actual Pixel 6 Chrome testing, screen-reader sampling and high-resolution export/memory profiling remain outstanding.
 
