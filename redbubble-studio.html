@@ -105,9 +105,9 @@ $("generate").onclick=async()=>{if(!source||!selected.size)return;const ids=[...
 $("download").onclick=()=>{if(!outputs.length)return;const blob=zipStore(outputs),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="CICAN-Redbubble-Studio-"+outputs.length+"-PNG-300DPI.zip";a.click();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 renderProducts();
 
-function cleanWords(v){return (v||"").toLowerCase().replace(/[^a-z0-9\\s-]/g," ").replace(/\\s+/g," ").trim()}
+function cleanWords(v){return (v||"").toLowerCase().replace(/[^a-z0-9\s-]/g," ").replace(/\s+/g," ").trim()}
 function uniqueTags(arr){const seen=new Set();return arr.map(x=>cleanWords(x)).filter(x=>x&&x.length<=50&&!seen.has(x)&&seen.add(x))}
-function titleCase(s){return s.replace(/\\b[a-z]/g,c=>c.toUpperCase())}
+function titleCase(s){return s.replace(/\b[a-z]/g,c=>c.toUpperCase())}
 function buildSeo(){if(!source){$("seoStatus").textContent="Upload an image first.";return}const subject=$("seoSubject").value.trim(),style=$("seoStyle").value.trim(),aud=$("seoAudience").value.trim(),mood=$("seoMood").value.trim(),brand=$("seoBrand").value.trim();if(!subject){$("seoStatus").textContent="Describe what is actually visible in the image first.";return}
 const sub=cleanWords(subject),sty=cleanWords(style),audience=cleanWords(aud),vibe=cleanWords(mood),words=sub.split(" ").filter(w=>w.length>2),styleWords=sty.split(" ").filter(w=>w.length>2),audWords=audience.split(" ").filter(w=>w.length>2);
 const main=sub.split(" ").slice(0,5).join(" ");
@@ -120,7 +120,7 @@ let tags=uniqueTags(candidates).filter(t=>t!==main);
 const fallbacks=["original art","artwork gift","creative design","graphic illustration","visual art print","decorative artwork","unique illustration","art lover gift","artist collection","statement design","modern artwork","creative wall decor","illustration art","graphic print","design gift","independent art","visual design","artistic expression","collectible print","creative decor","bold illustration","minimal art design","contemporary art","home art decor","wearable artwork","gift for artists","unique wall art","original illustration","art print gift","creative poster","graphic artwork","art collection","design lover gift","visual storytelling art","decorative print","artist made design","inspiring artwork","stylish illustration","creative graphic","distinctive artwork"];
 for(const t of fallbacks){if(tags.length>=40)break;if(t!==main&&!tags.includes(t))tags.push(t)}
 tags=tags.slice(0,40);
-let title=titleCase([subject,style].filter(Boolean).join(" | "));if(brand)title=title+" | "+brand;if(title.length>78)title=title.slice(0,78).replace(/\\s+\\S*$/,"");
+let title=titleCase([subject,style].filter(Boolean).join(" | "));if(brand)title=title+" | "+brand;if(title.length>78)title=title.slice(0,78).replace(/\s+\\S*$/,"");
 const desc=[subject+".",style?"Created in a "+style+" style.":"",mood?"Featuring "+mood+".":"",aud?"Made for "+aud+".":"","A distinctive original design for people who appreciate thoughtful artwork. Review the product preview and choose the format that suits your space or style."].filter(Boolean).join(" ");
 $("seoTitle").value=title;$("seoMain").value=main;$("seoSecondary").value=tags.join(", ");$("seoDescription").value=desc;$("seoOutput").style.display="block";$("copySeo").disabled=false;$("seoStatus").textContent="SEO draft created: 1 main tag + "+tags.length+" additional tags. Check relevance and edit before publishing."}
 $("makeSeo").onclick=buildSeo;$("copySeo").onclick=()=>copySeoFields(["seoTitle","seoMain","seoSecondary","seoDescription"].map(id=>$(id).value).join("\\n\\n"));document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copySeoFields($(b.dataset.copy).value));async function copySeoFields(t){try{await navigator.clipboard.writeText(t);$("seoStatus").textContent="Copied to clipboard."}catch(e){$("seoStatus").textContent="Clipboard unavailable in this browser. Select and copy the text manually."}}
