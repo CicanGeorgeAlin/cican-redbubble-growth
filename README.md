@@ -494,3 +494,8 @@ Open the dedicated [CICAN REDBUBBLE STUDIO](https://cicangeorgealin.github.io/ci
 - Extra canvas area can be transparent, white or black. Existing background pixels inside the source image are preserved.
 - ZIP packaging and image processing run in the browser. Large all-product batches may require substantial device memory; generate smaller selections if the browser runs out of memory.
 - Product dimensions are based on the supplied screenshots and should be rechecked against Redbubble's current templates. The 300 DPI metadata does not add detail beyond the source image's actual resolution. Always inspect the Redbubble product preview before publishing.
+
+
+### Listing SEO generator
+
+The studio also creates an editable Redbubble listing draft with one SEO title, one main tag, exactly 14 secondary tags, and a product description. The user supplies a factual description of the image subject, plus optional style, audience/niche, mood/details and brand. The generator uses those inputs and the uploaded filename to assemble relevant keyword suggestions; it is a lightweight offline generator, not an AI vision model or live keyword-volume/ranking research service. Review all suggestions for accuracy and remove irrelevant terms before publishing.
