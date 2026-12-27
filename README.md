@@ -499,3 +499,12 @@ Open the dedicated [CICAN REDBUBBLE STUDIO](https://cicangeorgealin.github.io/ci
 ### Listing SEO generator
 
 The studio also creates an editable Redbubble listing draft with one SEO title, one main tag, exactly 14 secondary tags, and a product description. The user supplies a factual description of the image subject, plus optional style, audience/niche, mood/details and brand. The generator uses those inputs and the uploaded filename to assemble relevant keyword suggestions; it is a lightweight offline generator, not an AI vision model or live keyword-volume/ranking research service. Review all suggestions for accuracy and remove irrelevant terms before publishing.
+
+
+## CICAN Redbubble Studio — public product tool
+
+The standalone artwork-preparation page is branded **CICAN Redbubble Studio** with the tagline **One design. Every product. Ready to sell.** It provides browser-local image resizing for the listed product pixel dimensions, downloadable PNG packs, and an editable listing SEO draft (title, one main tag, 14 secondary tags and description). SEO metadata, Open Graph/Twitter metadata, SoftwareApplication structured data, a sitemap and robots.txt are included for search-engine discovery. The page links to [Buy Me a Coffee](https://buymeacoffee.com/cican) for optional support.
+
+Public page: https://cicangeorgealin.github.io/cican-redbubble-growth/redbubble-studio.html
+
+Search indexing is not automatic or guaranteed. After GitHub Pages publishes the commit, submit the sitemap in Google Search Console and request indexing for the page URL. Product dimensions should be checked against Redbubble's current official guidance before publishing; the tool prepares files but does not upload to Redbubble.
