@@ -483,3 +483,14 @@ The Grow breakdown change exposed a parse issue in the new Optimize subject matc
 - CI [46621456580](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621456580) passed **59 tests, 0 failed**.
 - GitHub Pages deployment [46621454204](https://github.com/CicanGeorgeAlin/cican-redbubble-growth/actions/runs/46621454204) succeeded for commit `78ee747`.
 - This is Pixel 6-sized browser emulation, not a test on the physical handset.
+
+
+## CICAN REDBUBBLE STUDIO — all-product image exporter
+
+Open the dedicated [CICAN REDBUBBLE STUDIO](https://cicangeorgealin.github.io/cican-redbubble-growth/redbubble-studio.html) page or select it from the main website. Choose one JPG, PNG or WebP artwork file, select the required Redbubble product dimensions, choose contain (no crop) or cover (crop to fill), and export a ZIP of individually named PNGs. The exporter includes the product dimensions supplied in the artist's Redbubble Help Center screenshots across Apparel, Wall Art, Stationery, Home Decor, Bags and Device Cases. PNG exports include 300 DPI (11811 pixels/metre) metadata.
+
+- Runs locally in the browser; artwork is not uploaded to a CICAN server.
+- Generates product-specific pixel canvases; contain preserves the entire source image, while cover fills the canvas and may crop.
+- Extra canvas area can be transparent, white or black. Existing background pixels inside the source image are preserved.
+- ZIP packaging and image processing run in the browser. Large all-product batches may require substantial device memory; generate smaller selections if the browser runs out of memory.
+- Product dimensions are based on the supplied screenshots and should be rechecked against Redbubble's current templates. The 300 DPI metadata does not add detail beyond the source image's actual resolution. Always inspect the Redbubble product preview before publishing.
