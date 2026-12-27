@@ -110,13 +110,13 @@ function uniqueTags(arr){const seen=new Set();return arr.map(x=>cleanWords(x)).f
 function titleCase(s){return s.replace(/\b[a-z]/g,c=>c.toUpperCase())}
 function buildSeo(){if(!source){$("seoStatus").textContent="Upload an image first.";return}const subject=$("seoSubject").value.trim(),style=$("seoStyle").value.trim(),aud=$("seoAudience").value.trim(),mood=$("seoMood").value.trim(),brand=$("seoBrand").value.trim();if(!subject){$("seoStatus").textContent="Describe what is actually visible in the image first.";return}
 const sub=cleanWords(subject),sty=cleanWords(style),audience=cleanWords(aud),vibe=cleanWords(mood),words=sub.split(" ").filter(w=>w.length>2),styleWords=sty.split(" ").filter(w=>w.length>2),audWords=audience.split(" ").filter(w=>w.length>2);
-const main=sub.split(" ").slice(0,5).join(" ");
+const main=sub.split(" ").slice(0,5).join(" ").slice(0,50);
 let candidates=[sub,sub+" art",sub+" design",sub+" artwork",sub+" illustration",sub+" print",sub+" graphic",sub+" aesthetic",sub+" gift",sub+" decor",sty,sty+" art",sty+" illustration",sty+" design",sty+" print",sty+" artwork",audience,audience+" gift",audience+" art",audience+" design",audience+" decor",vibe,vibe+" art",vibe+" design",vibe+" illustration",vibe+" gift"];
 for(const w of words)candidates.push(w+" art",w+" design",w+" illustration",w+" print",w+" gift",w+" decor",w+" graphic");
 for(const w of styleWords)candidates.push(w+" artwork",w+" poster",w+" illustration",w+" graphic");
 for(const w of audWords)candidates.push(w+" lover gift",w+" fan art",w+" collection");
 candidates.push("original artwork","unique art gift","creative visual art","decorative wall art","collectible design","statement artwork","artist gift idea","visual storytelling","modern art design","illustration print","graphic art design","home decor art","wearable art design","creative gift idea","art lover present","independent artist design","bold visual design","contemporary illustration","art collection piece","unique graphic design","creative expression","decorative illustration","original graphic art","design enthusiast gift","art print collection");
-let tags=uniqueTags(candidates).filter(t=>t!==main);
+let tags=uniqueTags(candidates).filter(t=>t!==main&&t.length<=50);
 const fallbacks=["original art","artwork gift","creative design","graphic illustration","visual art print","decorative artwork","unique illustration","art lover gift","artist collection","statement design","modern artwork","creative wall decor","illustration art","graphic print","design gift","independent art","visual design","artistic expression","collectible print","creative decor","bold illustration","minimal art design","contemporary art","home art decor","wearable artwork","gift for artists","unique wall art","original illustration","art print gift","creative poster","graphic artwork","art collection","design lover gift","visual storytelling art","decorative print","artist made design","inspiring artwork","stylish illustration","creative graphic","distinctive artwork"];
 for(const t of fallbacks){if(tags.length>=40)break;if(t!==main&&!tags.includes(t))tags.push(t)}
 tags=tags.slice(0,40);
